@@ -1,449 +1,394 @@
-# Citizen — Bescheide verstehen, Fristen halten, gut vorbereitet zum Anwaltstermin
+# Citizen — Schreiben verstehen, Fristen prüfen, Beratung vorbereiten
 
-**Current status (2026-11-28, D-082):** Owner-evaluated, approved and supported within the documented scope. Legal-area modules use tier `verified`; `andere` remains an approved routing-only catch-all at tier `experimental`. Earlier implementation snapshots below describe pre-approval status. This approval does not assert deployment ingestion, live-inference measurements, GUI acceptance or a processing lawful basis.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](pyproject.toml)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115.0-009688.svg)](pyproject.toml)
 
+Citizen ist ein freies, MIT-lizenziertes Python/FastAPI-Backend für Menschen,
+die **ihre eigene rechtliche Angelegenheit** verstehen und einen Termin bei
+einer Beratungsstelle oder einer Anwältin bzw. einem Anwalt vorbereiten.
+Die Software verbindet Dokumentaufnahme, evidenzgebundene KI-Analyse,
+deterministische Frist- und Rechenprüfungen sowie Dokumententwürfe und
+Termin-Dossiers. Citizen bereitet vor; Menschen prüfen und entscheiden.
 
-## Rechtsinformation, keine Rechtsberatung — siehe [DISCLAIMER_DE.md](DISCLAIMER_DE.md)
+**Rechtsinformation, keine Rechtsberatung:** Maßgeblich sind die Hinweise,
+Grenzen und Datenschutzanforderungen in [DISCLAIMER_DE.md](DISCLAIMER_DE.md)
+(englisch: [DISCLAIMER_EN.md](DISCLAIMER_EN.md)). Erzeugte Aktionsdokumente
+bleiben Entwürfe. Nicht bestätigte Angaben behalten `[BITTE PRÜFEN]`-Platzhalter;
+Citizen reicht nichts automatisch ein und wahrt durch einen Entwurf keine Frist.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115.0-009688.svg)](https://fastapi.tiangolo.com)
+## Aktueller Stand
 
-**Nächster Schritt — blockierendes TODO:** Vor jeder weiteren
-Implementierungsarbeit, insbesondere an weiteren Rechtsgebiets-Modulen,
-müssen die implizite Standardmodul-Logik entfernt und
-Modulauswahl sowie Sitzungswiederherstellung in Backend und GUI/Desktop
-umgesetzt und geprüft werden. Verbindliche Reihenfolge und Prüfpunkte:
-[TODO.md](TODO.md), Schritt 1; Entscheidung
-[D-069](docs/decisions/D-069-module-selection-and-session-restore.md).
+Stand: **2026-11-28**. Die Modulfreigabe ist in
+[D-082](docs/decisions/D-082-owner-module-approval.md) dokumentiert.
 
-Citizen ist eine freie (MIT), nicht-kommerzielle, lokale und evidenzgebundene
-Analyse-Engine für Menschen, die ein Schreiben in **ihrer eigenen
-Angelegenheit** bekommen haben — einen Bescheid, eine Kündigung, einen
-Mahnbescheid. Die Software liest die Korrespondenz ein und beantwortet vier
-Fragen: **Was steht da drin? Stimmt das? Bis wann muss ich reagieren? Was
-mache ich jetzt?** Jede Aussage wird an den Gesetzestext gebunden, jede
-Berechnung deterministisch nachgerechnet, jede Frist auf den Tag genau
-bestimmt — und die Qualität wird gegen ein öffentliches, versioniertes Golden
-Set gemessen statt behauptet.
-
-Das Ziel: Wer zur Anwältin, zum Anwalt oder zur Beratungsstelle geht, bringt
-dieselbe Informationsqualität mit, mit der dort effizient gearbeitet werden
-kann — als strukturiertes **Mandatsvorbereitungs-Dossier**. Citizen bereitet
-vor; es berät nicht. Entschieden wird von Menschen.
-
-**Warum es dieses Projekt gibt:** [DISCLAIMER_DE.md](DISCLAIMER_DE.md),
-Teil A („Projektstatement")
-
-## Ausrichtung und Stand
-
-| | |
+| Bereich | Implementierter Stand |
 |---|---|
-| **Weg** | Freier öffentlicher Pfad: MIT, kostenlos, nicht-kommerziell, nicht als Kanzlei-Software gebaut (Entscheidung **D-034**) |
-| **Architektur (Ziel)** | Domänenneutraler Kern + gleichberechtigte **Rechtsgebiets-Module**; kein Standardmodul. Auswahl beim GUI-/Desktop-Start oder ausdrückliche Wiederherstellung der letzten Sitzung (**D-069**) |
-| **Roadmap** | [docs/roadmap-v3.0.0.md](docs/roadmap-v3.0.0.md): Modul-Architektur → Dossier → Modul-Plattform → Bürger-Oberfläche → zehn weitere Module |
-| **Stand des Codes** | Kern `3.4.0`, Sozialrecht-Modul `1.5.0`, sieben experimentelle Stub-Module. Die alte Backend-Fallback-Logik besteht noch; ihre Ablösung einschließlich Startauswahl und Sitzungswiederherstellung ist das erste blockierende TODO vor der Implementierung weiterer Module |
+| **Backend** | Kern `3.14.0`, Modul-API bis `3.12`; REST/SSE unter `/api/v1` und lokaler, ausschließlich lesender stdio-MCP-Server |
+| **Module** | Elf implementierte, vom Projekteigentümer evaluierte und freigegebene/unterstützte Rechtsgebietsmodule, alle Stufe `verified`; zusätzlich `andere`, freigegeben nur als Routing-Auffangbereich |
+| **Modulauswahl** | Kein Standardmodul, kein implizites Laden von Sozialrecht. Der Backend-Fallback wurde entfernt; Anfragen verwenden die ausdrücklich gewählten Bereiche (D-070) |
+| **Dossier und Bürgersprache** | Implementiert: Chronologie, Checklisten, Fragen für den Termin, JSON/PDF-Dossiers und statische mehrsprachige Erklärungen |
+| **Modulplattform** | Implementiert: Modulvalidierung, versionierte Parameter, Errata, signierte Parameterupdates, Korpus-Änderungserkennung und Zitierprüfung |
+| **Disclaimer** | Aktuelle Bestätigungsfassung: `v3.12.0` |
+| **Oberfläche** | Separates Repository [playa77/citizen-gui](https://github.com/playa77/citizen-gui); kein Frontend in diesem Backend-Repository |
 
-## Rechtlicher Status
-
-Die rechtliche Einordnung von Citizen unter der KI-Verordnung (VO (EU)
-2024/1689) ist in [DISCLAIMER_DE.md](DISCLAIMER_DE.md), Teil C, dokumentiert
-(kanonisch, deutsch; englischer Spiegel: [DISCLAIMER_EN.md](DISCLAIMER_EN.md),
-Part C). Kurzfassung:
-
-* **`dev`** — nur Entwicklungs-/Testbetrieb mit synthetischen Daten:
-  Entwicklungsphasen-Freistellung (Art. 2(8) KI-VO), keine Pflichten ausgelöst.
-* **`self`** — nur eigene, persönliche Nutzung: kein Bereitstellen an Dritte,
-  keine Pflichten ausgelöst.
-* **`provider`** — Dritte können Analysen erhalten: der Autor wird **Anbieter**
-  (Art. 3(3) KI-VO); die Transparenzpflichten nach Art. 50
-  (KI-Interaktionshinweis, maschinenlesbare Kennzeichnung) sowie die
-  DSGVO- und RDG-Auflagen werden aktiv (siehe DISCLAIMER_DE.md, Teil C).
-
-Der jeweils aktive Modus wird über die Einstellung `DEPLOYMENT_MODE` bestimmt
-(Entscheidung **D-019** im [Entscheidungs-Ledger](DECISIONS.md)); im Modus
-`dev` verweigert die Instanz ohne `CITIZEN_SYNTHETIC_DATA_ONLY=true` den Start.
+Die Backend-Voraussetzung für ausdrückliche Modulauswahl ist abgeschlossen.
+GUI-Startauswahl, ausdrückliches **„Letzte Sitzung wiederherstellen“** und
+gemeinsame Backend-/GUI-Abnahme sind in [TODO.md](TODO.md), Schritt 1,
+weiterhin separat offen. Nach der Fortsetzungsentscheidung des Eigentümers
+wurden WP-130 bis WP-139 dennoch umgesetzt; diese Module sind inzwischen
+evaluiert und freigegeben. Sie sind keine geplanten Stub-Module mehr.
+Siehe [D-069](docs/decisions/D-069-module-selection-and-session-restore.md),
+[D-070](docs/decisions/D-070-explicit-backend-module-scope.md) und den
+[Modulkatalog](docs/module-catalog.md).
 
 ## Rechtsgebiete und Module
 
-Jedes Rechtsgebiet wird ein eigenes, versioniertes Modul (Gesetzeskorpus,
-Parameter, Fristen, Rechenwerke, Entwürfe, Dossier-Checkliste,
-Bürgersprache, Golden Set) hinter derselben API. **Kein Modul ist Standard;
-Sozialrecht ist eines unter allen anderen.** Beim ersten Start von GUI/Desktop
-werden alle Module zur Auswahl angezeigt; kein Modul ist vorausgewählt oder
-wird automatisch geladen. Wer die Anwendung schon genutzt hat, erhält
-zusätzlich die Option **„Letzte Sitzung wiederherstellen“** („Restore last
-session“) oder kann für eine neue Sitzung erneut Module auswählen. Nur eine
-ausdrückliche Auswahl bzw. Wiederherstellung bestimmt die geladenen Module.
-Verfügbarkeit und Modul-Reife werden separat ausgewiesen; noch geplante
-Module sind dadurch nicht bereits implementiert. Dieser Startablauf ist das
-erste [blockierende TODO](TODO.md), danach folgen die übrigen Module.
-Profile und Implementierungsreihenfolge:
-[docs/module-catalog.md](docs/module-catalog.md).
+Alle Rechtsgebietsmodule sind gleichberechtigt. Installation, Betriebsfreigabe
+und Reifegrad bestimmen **nicht** die Modulauswahl einer Sitzung. Clients
+übergeben die gewählten oder ausdrücklich wiederhergestellten Bereiche.
+Eine leere oder fehlende Auswahl lädt kein Ersatzmodul; ohne nutzbares
+Prompt-Profil bleibt die Vorbereitung deterministisch und verlangt eine Auswahl.
+Unbekannte oder deaktivierte Module werden nicht stillschweigend ersetzt.
 
-| # | Modul | Inhalt | Stand |
+| Modul | Version | Unterstützter Schwerpunkt | Status |
 |---|---|---|---|
-| M0 | `sozialrecht` | Bürgergeld/Grundsicherungsgeld (SGB II), SGB X, SGG | ✅ **unterstützt** — goldset-verifiziert, gleichberechtigtes Modul |
-| M1 | `schuldnerrecht` | Mahnbescheid, Inkasso, Pfändung, P-Konto, Weg in die Verbraucherinsolvenz | 🗓️ geplant |
-| M2 | `mietrecht` | Mieterhöhung, Betriebskosten, Mängel, Kündigung | ⚠️ experimentell → geplant als Modul |
-| M3 | `arbeitsrecht` | Kündigung (3-Wochen-Frist), Lohn, Urlaub, Zeugnis | ⚠️ experimentell → geplant als Modul |
-| M4 | `vertragsrecht` | Verbraucher- und Vertragsrecht, Widerruf, Gewährleistung, Fluggastrechte | ⚠️ experimentell → geplant als Modul |
-| M5 | `verkehrsrecht` | Bußgeldbescheid, Punkte, Fahrverbot | 🗓️ geplant |
-| M6 | `familienrecht` | Unterhalt, Trennung, Unterhaltsvorschuss | ⚠️ experimentell → geplant als Modul |
-| M7 | `aufenthaltsrecht` | Aufenthaltstitel, Asylverfahren (Fristschutz), Einbürgerung | 🗓️ geplant |
-| M8 | `steuerrecht` | Einkommensteuerbescheid, Einspruch (nur eigene Angelegenheit) | 🗓️ geplant |
-| M9 | `erbrecht` | Erbfolge, Ausschlagung, Pflichtteil, Erbschaft- und Schenkungsteuer | ⚠️ experimentell → geplant als Modul |
-| M10 | `strafrecht` | Beschuldigte und Verletzte: Strafbefehl, Anhörung, Rechte — Verweis auf Verteidigung zuerst | ⚠️ experimentell → geplant als Modul |
+| [`sozialrecht`](modules/sozialrecht/module.yaml) | `1.5.1` | SGB-II-Bescheide, SGB X/SGG, qualifizierte Fristen und Leistungsberechnung | Freigegeben/unterstützt (`verified`) |
+| [`schuldnerrecht`](modules/schuldnerrecht/module.yaml) | `0.2.1` | Gerichtliche Reaktionsfristen, Pfändung/P-Konto, begrenzte Inkasso- und Verjährungsprüfungen | Freigegeben/unterstützt (`verified`) |
+| [`mietrecht`](modules/mietrecht/module.yaml) | `0.2.1` | Wohnraummiete: qualifizierte Fristen, Mieterhöhung, Betriebskosten und vorbereitende Entwürfe | Freigegeben/unterstützt (`verified`) |
+| [`arbeitsrecht`](modules/arbeitsrecht/module.yaml) | `0.2.1` | Eigene Angelegenheit als beschäftigte Person: Kündigung, Meldetermine, Lohn und Urlaub | Freigegeben/unterstützt (`verified`) |
+| [`vertragsrecht`](modules/vertragsrecht/module.yaml) | `0.2.1` | Verbraucherverträge: Widerruf, Mängel, Kündigung, Zinsen und Fluggastrechte | Freigegeben/unterstützt (`verified`) |
+| [`verkehrsrecht`](modules/verkehrsrecht/module.yaml) | `0.1.1` | Eigene Verkehrsordnungswidrigkeit: Einspruch und ausgewählte Bußgeld-/Fahrverbotsprüfungen | Freigegeben/unterstützt (`verified`) |
+| [`familienrecht`](modules/familienrecht/module.yaml) | `0.3.1` | Qualifizierte FamFG-Beschwerde, gesetzlicher Mindestunterhalt und Unterhaltsvorschuss | Freigegeben/unterstützt (`verified`) |
+| [`aufenthaltsrecht`](modules/aufenthaltsrecht/module.yaml) | `0.1.1` | Eigener Aufenthalt, Asyl-Fristschutz und dringende Verweisung an fachliche Hilfe | Freigegeben/unterstützt (`verified`) |
+| [`steuerrecht`](modules/steuerrecht/module.yaml) | `0.1.1` | Eigene Einkommensteuerangelegenheit: qualifizierte AO-Fristen und begrenzte 2026-Rechenprüfungen | Freigegeben/unterstützt (`verified`) |
+| [`erbrecht`](modules/erbrecht/module.yaml) | `0.3.1` | Erbschaft/Schenkung: Ausschlagung, begrenzte Erbquoten-, Pflichtteils- und Steuerprüfungen | Freigegeben/unterstützt (`verified`) |
+| [`strafrecht`](modules/strafrecht/module.yaml) | `0.3.1` | Eigene Strafsache: qualifizierte Verfahrensfristen und Vorbereitung fachlicher Hilfe; nur lokale KI | Freigegeben/unterstützt (`verified`) |
+| [`andere`](modules/andere/module.yaml) | `0.1.2` | Routing für Anliegen ohne eigenes Fachmodul; keine Frist- oder Rechenengines | Routing freigegeben; technische Stufe `experimental` |
 
-Experimentelle Gebiete sind heute funktionsfähig, aber nicht verifiziert
-(nur Prompt-Profile, keine eigenen Fristen- oder Rechenwerke); sie sind in den
-API-Ausgaben entsprechend gekennzeichnet. Die Altschlüssel `schenkungsrecht`,
-`verwaltungsrecht` und `andere` werden beim Umbau auf Module abgebildet
-(D-038).
+Die Freigabe gilt innerhalb der jeweils dokumentierten Grenzen. Sie ist kein
+Nachweis vollständiger Quellenabdeckung, erfolgter Korpusbefüllung einer
+Installation, neuer Live-Inferenzmessungen oder einer Rechtsgrundlage für die
+Verarbeitung konkreter Daten. Sonderfälle, fehlende Voraussetzungen und
+unbestätigte Angaben können eine Berechnung ausschließen. Fachliche Hilfe
+bleibt insbesondere bei kritischen Fristen erforderlich.
 
-## Kernfunktionen
+Statische Modultexte sind als `reviewed`, Modulparameter als `verified`
+gekennzeichnet. Erzeugte Dokumente und fallbezogene vorläufige Ergebnisse
+behalten ihre eigenen Prüf- und Bestätigungsvorbehalte. Die statischen
+Kernzusammenfassungen des Disclaimers behalten ihren separaten Review-Status.
 
-* **Fall-Journey:** Upload → OCR-Bestätigung → Analyse → Fristen-Banner →
-  Befund-Report → Aktionsdokumente. Echtzeit-Fortschritt per SSE.
-* **Evidenzgebundene Ausgaben:** Jede Tatsachen- und Rechtsaussage wird über
-  `pgvector`-Ähnlichkeitssuche an Gesetzes-Chunks gebunden — mit
-  Konfidenzwert, wörtlichem Belegzitat und deterministischer
-  Zitat-Verifikation (String-Prüfung gegen den Quell-Chunk; nicht
-  verifizierbare Bindungen werden sichtbar als „unverifiziert" markiert).
-* **Deterministische Fristen-Engine:** Bekanntgabefiktion (§ 37 Abs. 2 SGB X,
-  4 Tage), Widerspruchsfrist (§ 84 SGG), Fristberechnung mit
-  Werktag-Rollover (§ 64 SGG), Feiertagskalender je Bundesland, Jahresfrist
-  bei fehlerhafter Rechtsbehelfsbelehrung (§ 66 Abs. 2 SGG), Erkennung von
-  Nicht-Verwaltungsakten. Vollständig LLM-frei und unit-getestet.
-* **Deterministisches Rechenwerk (SGB II):** Vollständige § 11b-Kaskade
-  (Brutto-Bemessung, Netto-Absetzung), Bedarf-/Einkommensabgleich,
-  Gegenüberstellung „Jobcenter hat gerechnet / korrekt wäre" mit
-  centgenauer Differenz. Alle gesetzlichen Beträge stammen aus einem
-  versionierten Parameterspeicher mit Geltungszeiträumen.
-* **Intertemporale Rechtsauswahl:** Automatische Auswahl alter/neuer
-  Rechtslage je Leistungszeitraum (u.a. Reform zum 01.07.2026,
-  „Grundsicherungsgeld"), inklusive zeitraumgetrennter Prüfung bei
-  Rechtswechseln innerhalb eines Antrags.
-* **Golden Set & Prüfstand:** Versioniertes Set verifizierter Prüffälle
-  (synthetische Bescheide mit erwarteten Befunden, Berechnungen und
-  Fristen) — über die Goldset-API abrufbar (`/api/v1/goldset/...`), inklusive
-  Demo-Modus (Prüffall live durch die Pipeline schicken) und
-  Eval-Ergebnis-Endpunkten.
-* **Eval-Harness:** `python -m eval.runner` führt die echte Pipeline gegen das
-  Goldset aus und misst Befund-Erkennung, Zitatpräzision,
-  Halluzinationsrate, Rechen- und Fristgenauigkeit. Versionierte Reports;
-  Regressions-Gate per `--baseline`.
-* **Aktionsdokumente:** Widerspruch, Überprüfungsantrag (§ 44 SGB X) und
-  Akteneinsichtsantrag (§ 25 SGB X) als Baustein-Entwürfe — jede
-  Rechtsbehauptung im Dokument ist an verifizierte, vom Nutzer bestätigte
-  Befunde gebunden; Unbelegtes erscheint als `[BITTE PRÜFEN]`-Platzhalter.
-  Unterschrieben wird vom Menschen.
-* **Pseudonymisierung & Inferenzprofile:** Direkte Identifikatoren (Namen,
-  Adressen, Kennnummern, Kontodaten …) werden vor jeder externen
-  Verarbeitung lokal durch typisierte Platzhalter ersetzt und erst in den
-  fertigen Dokumenten wieder eingesetzt. Externe Inferenz läuft
-  ausschließlich über versionierte Profile (`eu-avv` als Standard für
-  Organisationen: nur freigegebene EU-Endpunkte mit AVV; technischer
-  Egress-Guard blockiert alles andere). Das aktive Profil wird über die
-  Meta-API ausgewiesen und in Dokumenten angegeben.
-* **Adversariale Rechtsprüfung:** Mehrperspektivische Gegenprüfung
-  („Rechtsprüfungsrat") aus Verteidigungs-, Behörden- und Gerichtssicht.
-* **Lokale OCR-Pipeline:** Vollständig lokale Dokumentaufnahme
-  (PDF/JPG/PNG/TXT/HTML/EML, bis 25 MB) mit deterministischer
-  Fallback-Kette (`pdfplumber` → `PyMuPDF` → `Tesseract`) und
-  verpflichtender Nutzer-Bestätigung des erkannten Textes vor der Analyse.
-* **Hierarchischer Gesetzeskorpus:** Automatisierter Abruf von 16
-  Quelltypen (gesetze-im-internet.de, arbeitsagentur.de, bsg.bund.de),
-  gechunkt auf vier Ebenen (Gesetz → § → Absatz → Satz), zur Laufzeit
-  auswählbar; „Rechtsstand"-Anzeige mit Aktualitätswarnung.
-* **First-Run-Bestätigung:** Analyse erst nach ausdrücklicher Kenntnisnahme
-  des rechtlichen Hinweises (Header `X-Disclaimer-Ack` mit der aktuellen
-  Fassungsnummer); API-seitig durchgesetzt.
-* **Audit-Trail:** Jeder Lauf, jede Pipeline-Stufe, jeder Befund und jede
-  Evidenzbindung wird in PostgreSQL persistiert.
-* **API-only:** Kein Web-UI, kein GUI-Client in diesem Repository — die
-  versionierte REST-API unter `/api/v1` ist die einzige externe Schnittstelle
-  (D-025), dokumentiert in [API_DOCUMENTATION.md](API_DOCUMENTATION.md).
-  Die Bürger-Oberfläche liegt in `playa77/citizen-gui` (D-067); ihre
-  Modulauswahl und Sitzungswiederherstellung gehören zum ersten TODO (D-069).
+`schenkungsrecht` ist ein Alias von `erbrecht`. `verwaltungsrecht` bezeichnet
+die Verfahrensbibliothek des Kerns und ist kein eigenes Rechtsgebietsmodul.
 
-### Geplant (Roadmap v3.0.0 — noch nicht implementiert)
+## Implementierte Funktionen
 
-* **Zuerst: Modulauswahl und Sitzungswiederherstellung:** Alle Module sind
-  gleichberechtigt. Neue Sitzung mit ausdrücklicher Auswahl, bei vorhandener
-  Sitzung zusätzlich „Letzte Sitzung wiederherstellen“. Die bereits
-  vorhandene Modul-API dient dem Katalog; `ENABLED_MODULES` beschreibt die
-  Freigabe durch die Installation, nicht die Auswahl der Sitzung. Vor der
-  Implementierung weiterer Module muss [TODO.md](TODO.md), Schritt 1,
-  vollständig abgeschlossen sein.
-* **Mandatsvorbereitungs-Dossier:** Chronologie, Dokumenten-Checkliste,
-  Fristen, Rechenergebnisse, belegte Fundstellen, Fragenliste für den Termin,
-  Entwürfe — als druckfertiges PDF und als maschinenlesbares JSON.
-* **Bürgersprache:** verständliche Erklärung je Befund, Leichte Sprache für
-  Fristen, mehrere Sprachen — wie jede andere Ausgabe gegen das Golden Set
-  geprüft.
-* **Signierte Aktualisierungen** für Parameter und Gesetzesstände, ohne
-  Telemetrie und ohne gehosteten Dienst.
+- **Dokumentaufnahme und OCR:** PDF, JPG/PNG, TXT, HTML und EML, standardmäßig
+  bis 25 MB; lokale Textextraktion bzw. OCR mit pdfplumber, PyMuPDF und
+  Tesseract. Erkannten Text vor der Analyse prüfen und bestätigen; direkte
+  Textanfragen an die Analyse-API erzwingen diesen Client-Schritt nicht.
+- **Analyse mit SSE-Fortschritt:** fallbezogene Einordnung, Recherche,
+  belegte Befunde, Gegenprüfung und weitere fallgebundene Rückfragen.
+  Zitatbindungen werden gegen Quelltext geprüft; nicht verifizierbare
+  Bindungen werden gekennzeichnet. KI-Ausgaben können Fehler enthalten.
+- **Deterministische Engines:** modulbezogene Fristregeln, Feiertage und
+  Rollover sowie reine, parameterbasierte Rechenwerke. Fehlende oder nicht
+  unterstützte Voraussetzungen führen zu Prüfhinweisen statt geratenen Daten.
+- **Aktionsdokumente:** modulbezogene Vorlagen als prüfbedürftige Entwürfe,
+  mit Provenienz, bestätigten Befunden und Platzhaltern für offene Angaben.
+- **Termin-Dossier:** editierbare Chronologie, Dokumenten-Checkliste,
+  Fristen, Befunde, Rechenergebnisse, Fragen und Entwürfe; JSON und PDF.
+- **Bürgersprache:** statische Texte pro Modul, Befund und Frist, mit
+  deterministisch gefüllten Platzhaltern. DE, EN und Leichte Sprache sind
+  vorhanden; Aufenthaltsrecht bietet zusätzlich AR, FA, UK, TR und RU.
+- **Gesetzeskorpus:** hierarchische Chunks, PostgreSQL/pgvector-Suche,
+  Keyword-Fallback, explizite Quellenauswahl und Rechtsstand-/Frischeanzeigen.
+- **Prüfstand:** synthetische Modul-Goldsets, Offline-Dossier-/Textprüfungen,
+  Live-Pipeline-Evaluation und gespeicherte Reports. Offline-Prüfungen belegen
+  keine Live-Inferenzqualität.
+- **Modulwartung:** Manifestvalidierung, Errata, signierte Parameterupdates
+  mit Replay-/Rollback-Schutz, Korpus-Änderungserkennung und getrennte
+  Aktualisierungsprotokolle. Der mitgelieferte Update-Vertrauensspeicher ist
+  leer; ohne eingerichteten öffentlichen Schlüssel verifiziert kein Feed.
+- **Lesender MCP-Zugang:** `python -m app.mcp` stellt Modul- und Fristenkataloge,
+  Korpusstatus, gespeicherte Gesetzestexte und Zitierprüfungen über stdio bereit, ohne Netzwerkport und
+  ohne Analyse-, Upload- oder Schreibwerkzeuge.
 
-## Architektur
+## Architektur und Daten
 
-| Ebene | Technologie |
+| Ebene | Umsetzung |
 |---|---|
-| **Backend** | FastAPI, Uvicorn (SSE-Streaming) |
-| **Datenbank** | PostgreSQL 16 + `pgvector` (Vektorsuche, ILIKE-Keyword-Fallback) |
-| **ORM / Migrationen** | SQLAlchemy 2.0 (async), Alembic (8 Migrationen, eine lineare DAG — PostgreSQL-only, D-024) |
-| **LLM-Anbindung** | Versionierte Inferenzprofile (`eu-avv` Standard, `extern-openrouter`, `on-prem`-Slot); Modell je Pipeline-Stufe konfigurierbar; Fallback-Kette |
-| **OCR** | pdfplumber → PyMuPDF → Tesseract (deutsch) |
-| **Tooling** | ruff (Format & Lint), mypy (strict), pytest (Unit + Integration) |
-| **Module (Ziel)** | Kern + Rechtsgebiets-Module mit Manifest, versioniert und getrennt vom Kern — siehe [ARCHITECTURE.md](ARCHITECTURE.md) |
+| Backend | Python 3.11+, FastAPI, Uvicorn, REST/SSE |
+| Datenbank | Ausschließlich PostgreSQL 16 mit pgvector; Embeddings `Vector(1536)` |
+| Persistenz | SQLAlchemy 2 async; eine Alembic-Kette mit 20 Revisionsdateien, aktuell bis `024_criminal_sources` |
+| Module | Manifest, SDK, modulbezogene Quellen, Fristen, Parameter, Rechner, Vorlagen und Goldsets |
+| Inferenz | Profilbasierte Egress-Prüfung, Pseudonymisierung, konfigurierbare Modelle und harte Zeitlimits |
+| Qualitätswerkzeuge | Ruff, striktes mypy, pytest, Modulvalidator und deterministische Evaluatoren |
 
-## Datenbankschema (14 Tabellen)
+[app/db/models.py](app/db/models.py) definiert 18 Anwendungstabellen:
 
-| # | Tabelle | Zweck |
-|---|---|---|
-| 1 | `legal_source` | Wurzeldatensatz eines Rechtsdokuments |
-| 2 | `legal_chunk` | Hierarchische Gesetzeseinheit (Gesetz→§→Absatz→Satz), mit `legal_area` |
-| 3 | `chunk_embedding` | Dichter Vektor (1536d, Cosinus) |
-| 4 | `case_run` | Analyse-Sitzung mit Verlauf, Nutzerkorrekturen und PII-Mapping |
-| 5 | `pipeline_stage_log` | Unveränderliches Audit je Pipeline-Stufe |
-| 6 | `claim` | Atomare Rechtsaussage mit Nutzer-Adjudikation |
-| 7 | `evidence_binding` | Verknüpfung Claim ↔ LegalChunk mit Stärke & Zitat |
-| 8 | `cache_entry` | Key-Value-Cache (Embeddings, Triage) |
-| 9 | `legal_parameter` | Versionierte Rechtsparameter (Regelbedarf, Freibeträge …) mit Geltungszeitraum und Rechtslage |
-| 10 | `conversation` | Mehrschrittige Chat-Sitzung |
-| 11 | `conversation_message` | Einzelnachricht (user/assistant/system) |
-| 12 | `conversation_document` | An Konversation angehängtes Dokument |
-| 13 | `intake_session` | Mehrschrittiges Aufnahme-Interview |
-| 14 | `case_run_area` | m:n case_run ↔ legal_area |
+| Bereich | Tabellen |
+|---|---|
+| Korpus | `legal_source`, `legal_chunk`, `chunk_embedding` |
+| Fälle und Belege | `case_run`, `case_run_area`, `pipeline_stage_log`, `claim`, `evidence_binding` |
+| Parameter und Cache | `legal_parameter`, `cache_entry` |
+| Gespräche und Aufnahme | `conversation`, `conversation_message`, `conversation_document`, `intake_session` |
+| Module und Dossiers | `legal_module`, `case_dossier`, `module_update`, `corpus_source_watch` |
 
-## 16 unterstützte Gesetzes-Quelltypen
+Der Quellkatalog enthält **55 Quellschlüssel**. Diese Zahl bezeichnet den
+Katalog, keine Zusicherung vollständiger Abrufbarkeit oder gespeicherter
+Inhalte. Adapter, Quellenabdeckung und ausgeschlossene Tabellen/Anhänge
+unterscheiden sich je Quelle. Maßgeblich sind
+[app/services/corpus.py](app/services/corpus.py), die Moduldateien und
+`GET /api/v1/corpus/available-sources` bzw. `/api/v1/corpus/health`.
 
-sgb1, sgb2, sgb3, sgb9, sgb12, sgbx, bgb, vwvfg, sgg, weisung, bsg, erbstg,
-hoefev, kschg, burlg, tvg
+## Modulauswahl, Datenschutz und Inferenz
 
-## Voraussetzungen
+`ENABLED_MODULES` kann die verfügbaren Module ausdrücklich begrenzen. Ohne
+diese Einstellung aktiviert die bestehende Tier-Regel in `dev`/`self`
+`experimental` und `verified`, in `provider` nur `verified`. Durch die
+Freigabe sind daher alle elf Rechtsgebietsmodule in `provider` standardmäßig
+verfügbar. Die Auswahl für eine Anfrage bleibt davon unabhängig.
 
-### Docker-Deployment (empfohlen)
+Die Betriebsmodi `dev`, `self` und `provider` und ihre rechtliche Einordnung
+sind in [DISCLAIMER_DE.md](DISCLAIMER_DE.md), Teil C, beschrieben. In `dev`
+verlangt der Start `CITIZEN_SYNTHETIC_DATA_ONLY=true`; Dokumentuploads benötigen
+zusätzlich `X-Document-Tag: synthetic` oder `goldset`.
 
-* [Docker](https://docs.docker.com/engine/install/) & [Docker Compose](https://docs.docker.com/compose/install/)
-* API-Zugang gemäß gewähltem Inferenzprofil (EU-Anbieter mit AVV für
-  `eu-avv`, OpenRouter-Key für `extern-openrouter`)
+Dokumente und Falldaten liegen in der Datenbank der Installation. Externe
+Inferenz und Embeddings sind separate Datenübermittlungen und hängen vom
+aktiven Profil ab. Direkte Identifikatoren werden vor externer Verarbeitung
+lokal pseudonymisiert; ein Egress-Guard prüft erlaubte Ziele und
+Profilvoraussetzungen. Profilangaben ersetzen weder tatsächliche Verträge noch
+die Prüfung der Datenverarbeitung. Profile stehen in
+[config/inference_profiles.yaml](config/inference_profiles.yaml):
+
+| Profil | Mitgelieferte Konfiguration |
+|---|---|
+| `eu-avv` | Standardprofil; EU-/AVV-Metadaten, erforderliche Pseudonymisierung und Host-Allowlist |
+| `extern-openrouter` | Externes Entwicklungsprofil; kein als unterzeichnet deklarierter AVV, daher standardmäßig durch die AVV-Prüfung blockiert |
+| `on-prem` | Lokaler OpenAI-kompatibler Kandidat; mitgeliefert deaktiviert, nicht durch die Modulfreigabe aktiviert |
+
+**Strafrecht verlangt lokale KI**, auch bei gemischter Modulauswahl:
+geeignetes aktiviertes lokales Analyse- **und** Embeddingprofil, ohne externe
+Fallbacks oder Einwilligungs-Override. Ohne geeignete Konfiguration bleibt die
+Vorbereitung deterministisch. Unzureichend zugeordnete Gesprächs-/Dokumentpfade
+sind ebenfalls auf lokale Verarbeitung beschränkt. Die technische Sperre
+schafft keine Rechtsgrundlage nach Art. 10 DSGVO; siehe
+[D-081](docs/decisions/D-081-wp139-criminal-implementation.md).
+
+Geschützte HTTP-Anfragen benötigen `X-Disclaimer-Ack: v3.12.0`.
+Dieser Header dokumentiert Kenntnisnahme und ist keine Benutzeranmeldung.
+Die vorhandene Rate-Limit-Middleware ist derzeit nicht eingebunden.
+Betrieb, Zugangsschutz und Sicherung beschreibt [DEPLOYMENT.md](DEPLOYMENT.md).
+
+## Einrichtung
+
+Benötigt werden Python 3.11+ und PostgreSQL 16 mit pgvector. Für lokale OCR
+sind Tesseract einschließlich deutscher Sprachdaten nötig; die
+Pseudonymisierung verwendet spaCy mit `de_core_news_lg`. Der Docker-Build
+installiert Tesseract, provisioniert dieses spaCy-Modell aber nicht automatisch.
+Inferenzzugang und Embedding-Endpunkt müssen zum gewählten Profil passen.
 
 ### Lokale Entwicklung
 
-| Abhängigkeit | Installation (Ubuntu/Debian) |
-|---|---|
-| Python 3.11+ | `sudo apt install python3.11 python3.11-venv` |
-| Tesseract OCR 5.x | `sudo apt install tesseract-ocr libtesseract-dev tesseract-ocr-deu` |
-| PostgreSQL 16 + pgvector | `sudo apt install postgresql-16 postgresql-16-pgvector` |
-| API-Schlüssel | je nach Inferenzprofil (siehe `.env.example`) |
-
----
-
-## Schnellstart: Docker Compose
+Eine vorhandene Projektumgebung wiederverwenden. Bei einer neuen Installation:
 
 ```bash
-# 1. Repository klonen
 git clone https://github.com/playa77/citizen.git
 cd citizen
-
-# 2. Umgebungsdatei anlegen
+uv venv .venv
+source .venv/bin/activate
+uv pip install -e ".[dev]"
+python -m spacy download de_core_news_lg
 cp .env.example .env
-
-# 3. .env bearbeiten — mindestens:
-#    INFERENCE_PROFILE=eu-avv                (oder extern-openrouter)
-#    + Zugangsdaten des gewählten Profils (siehe .env.example)
-
-# 4. Stack bauen und starten
-docker compose up -d --build
-
-# 5. Nach Health-Check Migrationen ausführen
-docker compose exec citizen-app alembic upgrade head
-
-# 6. Gesetzeskorpus laden (Abruf + Embedding)
-#    Quellenauswahl ausdrücklich passend zu den gewählten Modulen setzen;
-#    bis TODO.md Schritt 1 abgeschlossen ist, besteht noch ein Backend-Fallback.
-#    Hinweis: erfordert bestätigten Disclaimer; Version siehe
-#    GET /api/v1/meta/disclaimer/version
-#    Beispiel nur bei ausdrücklich gewähltem Sozialrecht; für andere oder
-#    mehrere Module die Quellenliste entsprechend ersetzen/ergänzen:
-curl -X PUT http://localhost:8000/api/v1/corpus/sources \
-  -H "X-Disclaimer-Ack: v3.0.0" \
-  -H "Content-Type: application/json" -d '{"sources":["sgb2","sgbx"]}'
-
-curl -X POST http://localhost:8000/api/v1/corpus/update \
-  -H "X-Disclaimer-Ack: v3.0.0" \
-  -H "Content-Type: application/json" -d '{}'
-
-# 7. API nutzen — geschützte Endpunkte verlangen den Header
-#    X-Disclaimer-Ack mit der aktuellen Fassungsnummer
-#    Interaktive Doku: http://localhost:8000/docs
 ```
 
-Stoppen:
-```bash
-docker compose down
-```
-
----
-
-## API-Endpunkte (Auswahl)
-
-| Gruppe | Methode | Pfad | Beschreibung |
-|---|---|---|---|
-| **ingest** | `POST` | `/api/v1/ingest` | Dokument hochladen und per OCR erfassen |
-| **analyze** | `POST` | `/api/v1/analyze` | Vollständige Pipeline ausführen (SSE) |
-| **cases** | `GET` | `/api/v1/cases` | Alle Fall-Läufe auflisten |
-| **cases** | `GET` | `/api/v1/cases/{id}` | Fall mit Befunden und Evidenz abrufen |
-| **cases** | `DELETE` | `/api/v1/cases/{id}` | Fall löschen |
-| **cases** | `POST` | `/api/v1/cases/{id}/chat` | Fallgebundener Chat (SSE) |
-| **cases** | `POST` | `/api/v1/cases/{id}/reevaluate` | Gezielte Neubewertung einzelner Befunde (SSE) |
-| **cases** | `POST` | `/api/v1/cases/{id}/claims` | Befund ergänzen |
-| **cases** | `PATCH` | `/api/v1/cases/{id}/claims/{cid}` | Befund bearbeiten |
-| **cases** | `POST` | `/api/v1/cases/{id}/adjudicate` | Nutzer-Adjudikation (bestätigen/markieren/korrigieren) |
-| **cases** | `GET` | `/api/v1/cases/{id}/export` | Fall exportieren (JSON/Markdown) |
-| **documents** | `GET` | `/api/v1/documents/generator-options/{case_run_id}` | Verfügbare Aktionsdokumente + Fristdaten je Fall |
-| **documents** | `POST` | `/api/v1/documents/generate` | Aktionsdokument erzeugen (Widerspruch, § 44, § 25) |
-| **goldset** | `GET` | `/api/v1/goldset` | Goldset-Manifest und Fallliste (Prüfstand) |
-| **goldset** | `GET` | `/api/v1/goldset/{case_id}` | Vollständiger Prüffall |
-| **goldset** | `POST` | `/api/v1/goldset/{case_id}/analyze` | Prüffall live durch die Pipeline schicken (Demo-Modus) |
-| **eval** | `GET` | `/api/v1/eval/reports` | Versionierte Eval-Läufe auflisten |
-| **eval** | `GET` | `/api/v1/eval/reports/{id}` | Ergebnisse je Fall/Metrik |
-| **conversations** | `GET`,`POST` | `/api/v1/conversations` | Konversationen auflisten/anlegen |
-| **conversations** | `GET`,`DELETE` | `/api/v1/conversations/{id}` | Konversation abrufen/löschen |
-| **conversations** | `POST` | `/api/v1/conversations/{id}/messages` | Chat-Nachricht senden (SSE) |
-| **conversations** | `POST`,`GET` | `/api/v1/conversations/{id}/documents` | Dokumente anhängen/auflisten |
-| **corpus** | `POST` | `/api/v1/corpus/update` | Gesetzestexte abrufen + einbetten |
-| **corpus** | `GET` | `/api/v1/corpus/status/{job_id}` | Fortschritt der Aktualisierung |
-| **corpus** | `GET` | `/api/v1/corpus/health` | Korpus-Zustand (Chunks, Warnungen, Rechtsstand) |
-| **corpus** | `GET` | `/api/v1/corpus/available-sources` | Alle Quelltypen auflisten |
-| **corpus** | `GET`,`PUT` | `/api/v1/corpus/sources` | Laufzeit-Quellauswahl lesen/setzen |
-| **intake** | `POST` | `/api/v1/intake/start` | Aufnahme-Interview starten |
-| **intake** | `GET` | `/api/v1/intake/{id}` | Interview-Status abrufen |
-| **intake** | `POST` | `/api/v1/intake/{id}/message` | Interview-Antwort senden (SSE) |
-| **intake** | `POST` | `/api/v1/intake/{id}/confirm` | Interview-Ergebnis bestätigen |
-| **presets** | `GET` | `/api/v1/presets` | Pipeline-Presets auflisten |
-| **presets** | `POST` | `/api/v1/presets/suggest` | Preset aus Szenario vorschlagen |
-| **presets** | `POST` | `/api/v1/presets/apply` | Preset-Konfiguration anwenden |
-| **meta** | `GET` | `/api/v1/meta/disclaimer/version` | Disclaimer-Version |
-| **meta** | `GET` | `/api/v1/meta/disclaimer/text` | Vollständiger Disclaimer-Text |
-| **meta** | `GET` | `/api/v1/meta/version` | API- und Disclaimer-Versionen |
-| **meta** | `GET` | `/api/v1/meta/legal-timestamp` | Rechtsstand-Frischedaten (Parameter & Korpus) |
-| **meta** | `GET` | `/api/v1/meta/active-profile` | Aktives Inferenzprofil (Name, AVV-Status, Pseudonymisierung) |
-| **meta** | `GET` | `/api/v1/meta/deployment-mode` | Aktiver Betriebsmodus (`dev`/`self`/`provider`, D-019) + Dev-Banner |
-| **health** | `GET` | `/health` | Liveness-Probe |
-
-Vollständige, interaktive Dokumentation nach dem Start unter `/docs`
-(Swagger) und `/redoc`.
-
-## Verzeichnisstruktur
-
-```
-citizen/
-├── alembic/                              # 8 Migrationen (eine lineare PG-DAG)
-├── app/
-│   ├── api/routes/                       # 12 Routenmodule (analyze, cases,
-│   │                                     #  conversations, corpus, documents,
-│   │                                     #  eval_reports, goldset, ingest,
-│   │                                     #  intake, meta, ocr, presets)
-│   ├── core/                             # config, pipeline (SSE), router
-│   ├── db/                               # 14 ORM-Modelle, Session, Vektor-Backend
-│   ├── middleware/                       # Disclaimer-Durchsetzung, Noindex-Header
-│   ├── fristen/                          # Fristen-Kern (Kalender, Fiktionen, Spec-Evaluator)
-│   ├── modules/                          # Modul-Registry, SDK, Inhalts-Loader,
-│   │                                     #  Bereichstabellen, Verfahrensbibliothek
-│   ├── services/                         # 22 Kern-Servicemodule, u.a.:
-│   │                                     #  calculation (Harness), parameter_store,
-│   │                                     #  prompts (Stufen-Templates), pseudonymization,
-│   │                                     #  inference_profiles, verification,
-│   │                                     #  document_generators, retrieval
-│   └── utils/                            # image, pdf, text, tokens
-├── modules/                              # 11 gleichberechtigte freigegebene Rechtsgebietsmodule
-│                                         #  (verified: Fristen, Rechner, Parameter, Vorlagen,
-│                                         #  Goldsets) + andere (freigegeben nur für Routing, experimental)
-├── eval/                                 # Eval-Harness, Reports
-├── tests/                                # 37 Testdateien (~12.600 Zeilen)
-├── docs/                                 # Roadmap v3.0.0 (aktuell), Modul-Katalog,
-│                                         #  Roadmap v2.0.0 (abgelöst; von
-│                                         #  DISCLAIMER_*.md referenziert)
-├── devdocs/                              # Betriebsdokumentation (Dev-Instanz)
-├── scripts/                              # Wartungs-Skripte (Purpose-Drift-Lint,
-│                                         #  Parameter-Seeding, Benchmark)
-├── API_DOCUMENTATION.md                  # Vollständiger API-Vertrag (D-025)
-├── ARCHITECTURE.md                       # Ziel-Architektur: Kern + Module
-├── docker-compose.yml
-├── Dockerfile
-├── pyproject.toml
-└── .env.example
-```
-
-## Wichtige Konfiguration
-
-| Kategorie | Einstellung | Standard | Beschreibung |
-|---|---|---|---|
-| **Inferenz** | `INFERENCE_PROFILE` | `eu-avv` | Aktives Inferenzprofil (`eu-avv` / `extern-openrouter` / `on-prem`) |
-| | Profildefinitionen | `config/inference_profiles.yaml` | Endpunkte, AVV-Status, Modell je Stufe, Egress-Allowlist |
-| **Betriebsmodus** | `DEPLOYMENT_MODE` | `dev` | Posture (`dev`/`self`/`provider`, D-019); `dev` verlangt zusätzlich `CITIZEN_SYNTHETIC_DATA_ONLY=true` |
-| **Pipeline** | `ENABLE_CALCULATION_CHECK` | `True` | Deterministische SGB-II-Rechenprüfung |
-| | `PIPELINE_TIMEOUT_SEC` | `480` | Hartes Pipeline-Timeout (Timeout-Kette D-017) |
-| **Retrieval** | `RETRIEVAL_MODE` | `per_question` | Embedding-Strategie (`per_question` / `combined`) |
-| | `TOP_K_RETRIEVAL` | `10` | Max. Chunks je Anfrage |
-| **Korpus** | `CORPUS_SOURCES` | Explizite Quellenauswahl; bislang ungesetzt → alter Backend-Fallback | Quellen an den gewählten Modulen ausrichten; Entfernung des impliziten Fallbacks ist Teil des ersten TODO |
-| | `GOLDSET_PATH` | `modules/sozialrecht/goldset/goldset-v0.1.0.yaml` | Bestehender Sozialrecht-Prüfdatensatz des Legacy-Endpunkts; keine Modulauswahl. Modulbezogen `/api/v1/modules/{module_id}/goldset` verwenden |
-| **Rate-Limit** | `RATE_LIMIT_REQUESTS` / `_WINDOW` | `0` / `60` | In-Memory-Limiter existiert, ist aber nicht eingebunden (`0` = deaktiviert) |
-| **OCR** | `ENABLE_OCR_LLM_SYNTHESIS` | `False` | LLM-Synthese der Dual-OCR-Ergebnisse |
-
-Vollständige Liste in `.env.example`.
-
-## Tests ausführen
+`.env` anhand von [.env.example](.env.example) bearbeiten: mindestens die
+Datenbank und die benötigten Inferenzzugänge konfigurieren. Für synthetische
+Entwicklung bleiben `DEPLOYMENT_MODE=dev` und
+`CITIZEN_SYNTHETIC_DATA_ONLY=true` gesetzt. `.env` und `.secret_salt` nicht
+veröffentlichen. Danach:
 
 ```bash
-# Unit-Tests (ohne Datenbank)
-pytest tests/unit/ -v
-
-# Integrationstests (PostgreSQL 16 + pgvector erforderlich)
 alembic upgrade head
-pytest tests/integration/ -v
+python -m scripts.seed_module_parameters
+uvicorn app.main:app --reload
+```
 
-# Eval gegen das Goldset (echte Pipeline; DB + API-Schlüssel nötig)
-python -m eval.runner modules/sozialrecht/goldset/goldset-v0.2.0.yaml --save
-# mit Regressions-Gate gegen einen Baseline-Report (Exit 1 bei Verschlechterung):
-python -m eval.runner modules/sozialrecht/goldset/goldset-v0.2.0.yaml \
-  --baseline eval/results/<baseline>.json --save
+Das Parameter-Seeding schreibt die Modulwerte und Review-Metadaten in die
+konfigurierte Datenbank; es befüllt keinen Gesetzeskorpus.
 
-# Codequalität (CI-Umfang)
+### Docker Compose
+
+Die mitgelieferte Compose-Datei stellt App und PostgreSQL/pgvector bereit.
+Sie ist eine Entwicklungsbasis; vor dauerhafter Nutzung insbesondere
+Datenpersistenz, Backups und Zugriffsschutz gemäß Deployment-Anleitung prüfen.
+Nach Erstellen und Konfigurieren der `.env`:
+
+```bash
+docker compose up -d --build
+docker compose exec citizen-app alembic upgrade head
+docker compose exec citizen-app python -m scripts.seed_module_parameters
+```
+
+Das spaCy-Modell muss auch im verwendeten Container verfügbar sein.
+`docker compose down` stoppt den Stack. Die API bietet `/health`, `/docs`,
+`/redoc` und `/openapi.json`; der normale lokale Einstieg ist Port 8000.
+
+### Korpus ausdrücklich befüllen
+
+Ohne Laufzeit-Auswahl, `CORPUS_SOURCES` oder einmalige Job-Auswahl ist die
+Quellenliste **leer**. Es gibt keinen Sozialrecht-Fallback. Eine gespeicherte
+leere Auswahl bleibt leer. Quellen werden getrennt von der Sitzungsauswahl
+verwaltet; ein Korpusupdate wählt keine Module für eine Person.
+
+Korpusabruf und Embeddings erzeugen Netzwerkverkehr und können Inferenzkosten
+verursachen. Nur die ausdrücklich benötigten Quellen auswählen. Beispiel für
+eine einmalige Befüllung bei **ausdrücklich gewähltem Sozialrecht**:
+
+```bash
+curl -X POST http://localhost:8000/api/v1/corpus/update \
+  -H 'X-Disclaimer-Ack: v3.12.0' \
+  -H 'Content-Type: application/json' \
+  -d '{"sources":["sgb2","sgbx"]}'
+```
+
+Die Antwort liefert eine Job-ID. Fortschritt über
+`GET /api/v1/corpus/status/{job_id}`, Ergebnis über `/api/v1/corpus/health`
+prüfen. Für dauerhafte Quellenauswahl dient `PUT /api/v1/corpus/sources`.
+
+## API und MCP
+
+Vollständige Anfragen, SSE-Ereignisse und Fehlerverträge:
+[API_DOCUMENTATION.md](API_DOCUMENTATION.md). Wichtige Einstiegspunkte:
+
+| Zweck | Methode und Pfad |
+|---|---|
+| Modulkatalog und Moduldetails | `GET /api/v1/modules`, `GET /api/v1/modules/{module_id}` |
+| Aufnahme und OCR | `POST /api/v1/ingest`, `GET /api/v1/ocr/assess` |
+| Analyse mit ausdrücklicher Bereichsauswahl | `POST /api/v1/analyze` mit `legal_areas` |
+| Fälle, Befunde und Bestätigungen | `/api/v1/cases`, `/api/v1/cases/{case_id}/adjudicate` |
+| Fallgebundener Chat / Neubewertung | `POST /api/v1/cases/{case_id}/chat`, `POST /api/v1/cases/{case_id}/reevaluate` |
+| Gespräche | `/api/v1/conversations` und untergeordnete Nachrichten-/Dokumentpfade |
+| Aufnahmeinterview | `/api/v1/intake/start` und zugehörige Interviewpfade |
+| Aktionsdokumente | `GET /api/v1/documents/generator-options/{case_run_id}`, `POST /api/v1/documents/generate` |
+| Dossier und Chronologie | `GET`/`POST /api/v1/cases/{case_id}/dossier`, `GET`/`PUT /api/v1/cases/{case_id}/dossier/chronology` |
+| Bürgersprache | `GET /api/v1/cases/{case_id}/plain`, `GET /api/v1/modules/{module_id}/plain` |
+| Modulprüffälle und Errata | `GET /api/v1/modules/{module_id}/goldset`, `GET /api/v1/modules/{module_id}/errata/{erratum_id}/cases` |
+| Zitierprüfung | `POST /api/v1/citations/verify` |
+| Korpusverwaltung | `/api/v1/corpus/available-sources`, `/sources`, `/update`, `/status/{job_id}`, `/health` |
+| Hinweise und Betriebszustand | `/api/v1/meta/disclaimer/version`, `/disclaimer/plain`, `/privacy`, `/active-profile`, `/deployment-mode` |
+
+`/api/v1/goldset` bleibt ein Legacy-Zugang zum konfigurierten
+Sozialrecht-Prüfdatensatz; er ist keine Standardmodulauswahl. Neue Clients
+verwenden die modulbezogenen Goldset-Endpunkte.
+
+Für den lokalen, lesenden MCP-Server in der konfigurierten Projektumgebung:
+
+```bash
+python -m app.mcp
+```
+
+stdout ist für das MCP-Protokoll reserviert; Logs gehen nach stderr.
+Korpuswerkzeuge benötigen die konfigurierte Datenbank.
+
+## Konfiguration
+
+[app/core/config.py](app/core/config.py) definiert die tatsächlichen
+Einstellungsstandards; [.env.example](.env.example) ist die Einrichtungsvorlage.
+
+| Einstellung | Standard | Bedeutung |
+|---|---|---|
+| `DEPLOYMENT_MODE` | `dev` | Betriebsmodus; `dev` verlangt zusätzlich die explizite Synthetikfreigabe |
+| `CITIZEN_SYNTHETIC_DATA_ONLY` | `false` | Startschutz; die Entwicklungsvorlage setzt den Wert auf `true` |
+| `INFERENCE_PROFILE` | `eu-avv` | Aktives Inferenzprofil |
+| `ENABLED_MODULES` | ungesetzt | Tier-Regel; ausdrücklich gesetzte Liste überschreibt sie, auch `[]` |
+| `CORPUS_SOURCES` | ungesetzt → `[]` | Keine implizite Korpusbefüllung; gespeicherte Auswahl bzw. Job-Auswahl hat Vorrang |
+| `DISCLAIMER_VERSION` | `v3.12.0` | Erforderliche Kenntnisnahmefassung |
+| `ENABLE_CALCULATION_CHECK` | `true` | Modulbezogene deterministische Rechenprüfung |
+| `PIPELINE_TIMEOUT_SEC` | `480` | Hartes Pipeline-Zeitlimit; Proxy-/Stufenbudgets müssen dazu passen |
+| `RETRIEVAL_MODE` / `TOP_K_RETRIEVAL` | `per_question` / `10` | Retrievalstrategie und Chunk-Limit |
+| `ENABLE_OCR_LLM_SYNTHESIS` | `false` | Optionale KI-Synthese von OCR-Ergebnissen; Inferenzrichtlinien gelten weiter |
+| `GOLDSET_PATH` | `modules/sozialrecht/goldset/goldset-v0.1.0.yaml` | Datensatz des Legacy-Prüfstandszugangs; keine Sitzungsauswahl |
+| `RATE_LIMIT_REQUESTS` / `RATE_LIMIT_WINDOW` | `0` / `60` | Vorhandene, derzeit nicht eingebundene Rate-Limit-Komponente |
+| `UPDATE_TRUST_FILE` | `config/update-trust.yaml` | Öffentliche Vertrauensschlüssel für signierte Parameterupdates |
+
+## Prüfung und Tests
+
+Die Unit- **und** Integrationstests benötigen PostgreSQL 16/pgvector.
+Ohne gesetzte `DATABASE_URL` startet `tests/conftest.py` einen Testcontainer
+und migriert ihn; dafür werden Docker und die Dev-Abhängigkeiten benötigt.
+Eine explizite `DATABASE_URL` darf für Tests nur auf eine entbehrliche
+Testdatenbank zeigen; diese vorher mit `alembic upgrade head` migrieren.
+
+```bash
 ruff check app/
 ruff format --check app/
 mypy app/
+python scripts/check_purpose_drift.py
+pytest tests/unit/
+pytest tests/integration/
 ```
 
-## Sicherheit & Datenschutz
+CI prüft Python 3.11 und 3.12. Unter Python 3.12 verwendet CI
+`mypy app/ --python-version 3.12`, damit die NumPy-Stubs zum Ziel passen.
 
-* **Datenhaltung lokal:** Dokumente, Fälle, Befunde, Mappings und Audit-Trail
-  verbleiben in der lokalen Datenbank.
-* **Pseudonymisierung vor Inferenz:** Direkte Identifikatoren werden lokal
-  ersetzt, bevor Daten das System verlassen, und erst in den fertigen
-  Artefakten reinjiziert. Rechtlich tragende Angaben (Daten, Beträge, §§)
-  bleiben erhalten.
-* **EU-Inferenz unter AVV (`eu-avv`, Standard):** Übermittlung ausschließlich
-  an freigegebene EU-Endpunkte; ein technischer Egress-Guard blockiert
-  nicht freigegebene Ziele und erkannte Klartext-Identifikatoren.
-* **Protokollierte Kenntnisnahme:** Geschützte Endpunkte verlangen den
-  Header `X-Disclaimer-Ack` mit der aktuellen Fassungsnummer des rechtlichen
-  Hinweises; die bestätigte Fassung wird je Analyse-Lauf im lokalen
-  Audit-Protokoll festgehalten.
-* **Datenminimierung:** IP-Adressen werden weder verarbeitet noch gespeichert;
-  automatisch erzeugtes `.secret_salt` beim ersten Start; Logs enthalten
-  Platzhalter statt personenbezogener Klartextdaten.
-* **Kein Rate-Limiting aktiv:** Der in `app/middleware/rate_limit.py`
-  vorhandene Sliding-Window-Limiter ist standardmäßig nicht eingebunden
-  (`RATE_LIMIT_REQUESTS=0`); Deployments hinter nginx können dort eigene
-  Limits setzen.
+Offline-Prüfungen ohne Datenbank, API-Schlüssel oder Inferenz:
+
+```bash
+python -m scripts.validate_module --all
+python -m pytest --noconftest tests/offline/
+python -m eval.dossier_eval --module sozialrecht
+python -m eval.plain_eval --module sozialrecht
+```
+
+`sozialrecht` ist hier nur ein ausdrücklich gewähltes Beispiel; die Evaluatoren
+nehmen jedes entsprechende Rechtsgebietsmodul über `--module` an.
+
+**Live-Evaluation ist separat:** `python -m eval.runner --module <modul> --save`
+führt die echte Pipeline mit Datenbank und Inferenz aus. Vorher einen eigenen
+Testschlüssel, explizit erlaubte Umgebungsvariablen, begrenzte Aufrufzahl,
+Parallelität, Zeit und Kosten sowie eine Abbruchmöglichkeit festlegen.
+Keine Entwickler-Agent-Zugangsdaten verwenden. Mit `--rescore <outputs.json>`
+können gespeicherte Ausgaben ohne neue Pipeline-/Inferenzaufrufe bewertet werden.
+
+Die lokale Verifikation der Modulfreigabe vom 2026-11-28 ergab 2.429 bestandene
+Unit-/Integrationstests bei vier Skips, 23 bestandene Offline-Regressionen und
+22 bestandene Dossier-/Bürgersprache-Gates. Reports für die Modulversionen
+liegen unter `modules/<id>/goldset/reports/`; Kontext und Grenzen stehen in D-082.
+Das ist ein datierter Prüfstand, keine Zusage über beliebige Installationen.
+
+## Orientierung im Repository
+
+```text
+app/api/routes/       REST-/SSE-Endpunkte
+app/core/             Konfiguration, Pipeline und Modellrouting
+app/modules/          Registry, Manifestvertrag, SDK und Modulauflösung
+app/services/         Retrieval, OCR, Pseudonymisierung, Inferenz und Dokumente
+app/fristen/          Deterministischer Fristenkern
+app/dossier/          Dossieraufbau und JSON-/PDF-Ausgabe
+app/plain/            Statische Bürgersprache und deterministisches Rendering
+app/citations/        Zitierprüfung
+app/updates/          Signierte Parameterupdates
+app/mcp/              Lesender stdio-MCP-Server
+app/db/               PostgreSQL-Modelle und Sessions
+alembic/versions/     Eine lineare Migrationskette
+modules/              Elf Rechtsgebietsmodule plus Routing-Auffangbereich
+config/               Inferenzprofile und Update-Vertrauensspeicher
+eval/                 Offline-/Live-Evaluatoren
+tests/                Unit-, Integrations- und Offline-Prüfungen
+scripts/              Validierung, Seeding und Wartung
+docs/decisions/       Aktuelle Entscheidungsnachweise
+docs/                 Modulkatalog, Authoring-Anleitung und Roadmaps
+```
+
+Weiterführend: [API-Vertrag](API_DOCUMENTATION.md),
+[Betrieb](DEPLOYMENT.md), [Module schreiben](docs/MODULE-AUTHORING.md),
+[Modulkatalog](docs/module-catalog.md), [offene Aufgaben](TODO.md) und
+[Roadmap](docs/roadmap-v3.0.0.md).
 
 ## Lizenz
 
-MIT-Lizenz — siehe [LICENSE](LICENSE).
-
-**Rechtlicher Hinweis:** Diese Software liefert automatisierte
-Rechtsinformation. Sie stellt keine Rechtsberatung dar — maßgeblich ist
-[DISCLAIMER_DE.md](DISCLAIMER_DE.md) in der jeweils bestätigten Fassung.
+[MIT-Lizenz](LICENSE). Zweck und Hinweise:
+[DISCLAIMER_DE.md](DISCLAIMER_DE.md) / [DISCLAIMER_EN.md](DISCLAIMER_EN.md).
