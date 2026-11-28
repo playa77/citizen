@@ -26,7 +26,7 @@ TEXT = (
 )
 
 
-@pytest.mark.parametrize("scope", [[], ["verwaltungsrecht"], ["strafrecht"], ["sozialrecht", "strafrecht"]])
+@pytest.mark.parametrize("scope", [[], ["verwaltungsrecht"], ["andere"], ["sozialrecht", "andere"]])
 def test_preparation_keeps_privacy_and_reload_snapshot_without_legal_work(
     monkeypatch: pytest.MonkeyPatch, scope: list[str],
 ) -> None:

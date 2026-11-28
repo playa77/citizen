@@ -1,54 +1,67 @@
 # Disclaimer addendum — module `strafrecht`
 
-Area-specific limits of the module (ARCHITECTURE.md § 7). The `## DE` and
-`## EN` bodies are copied verbatim into Part D of `DISCLAIMER_DE.md` /
-`DISCLAIMER_EN.md`; `tests/unit/test_disclaimer_addenda.py` enforces the
-copy. Any change here requires the same change there and a
-`DISCLAIMER_VERSION` bump (ARCHITECTURE.md § 6.3).
+The DE/EN bodies are copied verbatim into the canonical disclaimers. Changes
+require matching canonical text and DISCLAIMER_VERSION pins (D-081).
 
 ## DE
 
-**Status.** Experimentelles Modul (Stufe `experimental`): keine
-Fristen-Engine, keine Berechnungen, kein Golden Set. Ausgaben sind
-ausschließlich allgemeine, KI-erzeugte Rechtsinformation zur eigenen
-Angelegenheit der betroffenen Person (beschuldigte, angeklagte oder verletzte
-Person).
+**Zuerst Hilfe suchen.** Holen Sie unverzüglich Strafverteidigung oder, als
+verletzte Person, Opferberatung. Das Modul unterstützt nur die Vorbereitung
+der eigenen Angelegenheit; es ist kein Notdienst und keine Verteidigung.
+Beschuldigte Personen dürfen zur Sache schweigen und eine Verteidigung
+befragen (§136 StPO).
 
-**Kurze Fristen.** Im Strafverfahren laufen teils sehr kurze Fristen, die
-das Modul nicht berechnet — etwa zwei Wochen für den Einspruch gegen einen
-Strafbefehl (§ 410 Abs. 1 StPO) und eine Woche für Berufung oder Revision
-(§ 314 Abs. 1, § 341 Abs. 1 StPO). Wer ein Schreiben von Polizei,
-Staatsanwaltschaft oder Gericht erhalten hat, sollte unverzüglich
-anwaltlichen Rat einholen; in Fällen notwendiger Verteidigung (§ 140 StPO)
-wird eine Pflichtverteidigung bestellt, die auch beantragt werden kann.
+**Experimenteller Umfang.** Qualifizierte kritische Fristen zu Strafbefehl,
+Berufung, Revision und den getrennten Stufen des §172 StPO verlangen bestätigte
+Auslöser, Rolle und Regelvoraussetzungen. Dokumentdatum allein genügt nicht.
+Jugendverfahren, Auslandsbezug, Streit und Sonderregime sind nicht automatisch
+berechenbar. Andere Fristen können trotzdem laufen. Form und rechtzeitigen
+Eingang persönlich klären. Ein Entwurf oder Termin wahrt keine Frist.
 
-**Zweckbindung.** Das Modul ist kein Werkzeug der Strafverfolgung (Anhang III
-Nr. 6 KI-VO): Es ist nicht dazu bestimmt, von Polizei, Staatsanwaltschaft
-oder Gerichten oder in deren Auftrag eingesetzt zu werden.
+**Bedingte Rechnungen und Entwürfe.** §40 StGB wird nur als bedingter
+Tagessatzvergleich mit bestätigten Einkommensdaten unterstützt, nicht als
+Strafzumessung. Notwendiger Lebensbedarf ist individuell zu prüfen.
+Verjährung bleibt Information ohne definitives Ablaufdatum. Der Einspruchsentwurf
+enthält keine Begründung oder Einlassung; notwendige Verteidigung wird nur
+vorbereitet, nicht zugesagt. Nichts wird automatisch eingereicht. Parameter
+bleiben vorgeschlagen, Texte Entwürfe und menschliche Prüfung offen.
 
-**Besondere Daten.** Angaben zu Straftaten und strafrechtlichen
-Verurteilungen unterliegen Art. 10 DSGVO; für die Verarbeitung gelten B.4
-und C.6.1.
+**Daten und Zweck.** Strafverfolgung und Tätigkeiten in deren Auftrag sind
+ausgeschlossen. Art.10 DSGVO bedarf gesonderter rechtlicher Prüfung; die
+technische Beschränkung schafft keine Rechtsgrundlage. Das Modul erlaubt
+nur lokale KI mit geeignetem aktiviertem lokalem Profil, auch bei gemischter
+Modulauswahl. Keine externe KI, kein Einwilligungs-Override und kein externer
+Fallback. Das Modul aktiviert kein lokales Profil. Ohne geeignete lokale KI
+bleibt deterministische Vorbereitung verfügbar. Nur nötige geschwärzte Auszüge
+verwenden, keine ausführliche Tatschilderung oder unnötigen Drittdaten.
 
 ## EN
 
-**Status.** Experimental module (tier `experimental`): no deadline engine,
-no calculations, no golden set. Outputs are exclusively general, AI-generated
-legal information on the affected person's own matter (accused, defendant or
-injured person).
+**Seek help first.** Contact defence counsel or, as an injured person, victim
+support without delay. The module only helps prepare your own matter; it is
+neither an emergency service nor your defence. Accused persons may remain silent
+about the accusation and consult defence counsel (§136 StPO).
 
-**Short deadlines.** Criminal proceedings have some very short deadlines that
-the module does not compute — for example two weeks for an objection to a
-penal order (§ 410(1) StPO) and one week for an appeal on fact and law or on
-points of law (§ 314(1), § 341(1) StPO). Anyone who has received a letter
-from the police, the public prosecutor's office or a court should seek legal
-advice without delay; where defence is mandatory (§ 140 StPO), a defence
-counsel is appointed and can also be applied for.
+**Experimental scope.** Qualified critical deadlines for penal orders, appeals,
+revision and the separate §172 StPO stages require confirmed triggers, role and
+procedural conditions. A document date alone is insufficient. Youth proceedings,
+foreign connections, disputes and special regimes are not automatically computed.
+Other deadlines may still run. Personally confirm form and timely receipt.
+A draft or appointment preserves no deadline.
 
-**Purpose limitation.** The module is not a law-enforcement tool (Annex III
-point 6 AI Act): it is not intended to be used by the police, prosecution
-services or courts, or on their behalf.
+**Conditional calculations and drafts.** §40 StGB is supported only as a
+conditional daily-rate comparison using confirmed income data, not as sentencing.
+Essential subsistence needs require individual assessment. Limitation remains
+information without a definitive expiry date. The objection draft contains no
+reasoning or statement on the accusation; mandatory defence is only prepared,
+not promised. Nothing is automatically filed. Parameters remain proposed, copy
+is draft and human review is pending.
 
-**Special categories of data.** Data relating to criminal offences and
-convictions is subject to Art. 10 GDPR; processing is governed by B.4 and
-C.6.1.
+**Data and purpose.** Law-enforcement use and acting on its behalf are excluded.
+Art.10 GDPR requires separate legal review; the technical restriction establishes
+no lawful basis. The module permits only local AI with a suitable enabled local
+profile, including mixed-module selections. No external AI, consent override or
+external fallback is available. The module enables no local profile. Without
+suitable local AI, deterministic preparation remains available. Use only needed
+redacted excerpts, without detailed offence narratives or unnecessary third-party
+data.

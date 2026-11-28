@@ -1,6 +1,7 @@
 # Writing a Citizen module
 
-<!-- Version: 1.10.0 | 2026-11-28 — WP-138 BGB civil rollover and inheritance source identities.
+<!-- Version: 1.11.0 | 2026-11-28 — WP-139 local-only inference and criminal sources.
+     1.10.0 | 2026-11-28 — WP-138 BGB civil rollover and inheritance source identities.
      1.9.0 | 2026-11-28 — WP-137 AO safeguards and assistance scope metadata.
      1.6.0 | 2026-11-27 — WP-134: traffic/procedural sources and StPO rollover.
      1.5.0 | 2026-11-27 — WP-133: official EU article corpus support.
@@ -415,3 +416,27 @@ ordinary limitation and donee claims under §2332 BGB are different regimes.
 An information request alone does not suspend limitation. A disclaimer
 preparation sheet must explain court/notarial form and timely effective receipt;
 it must never present itself as a formally effective declaration or a will.
+
+
+## 19. Local-only criminal preparation (module API 3.12, WP-139)
+
+A module may declare `inference_policy: local-only` (D-081). The absence of the
+field adds no module restriction. Mixed selections inherit the strictest policy.
+The service boundary binds context for each async stream resume, restoring it
+before yielding to callers; child tasks inherit it and nested scopes cannot
+weaken it. Every chat/embedding send rechecks policy and its actual destination.
+Local-only requires an enabled on-prem profile with loopback chat and embedding
+URLs. No automatic profile enablement, external fallback or consent override.
+Unscoped history/document paths require local inference; keep deterministic
+fallbacks and do not infer privacy scope from model output or keywords.
+
+Criminal module rules use `CITIZEN_CRIMINAL_FACTS:` with explicitly confirmed,
+minimal facts. No offence narrative or direct identifiers belong in this block.
+Use separate pronouncement/receipt/service facts and qualification guards; youth,
+foreign, disputed and unsupported regimes yield referral without dates. §172(1)
+complaint and §172(2) judicial application are distinct; the latter requires
+confirmed admissibility and absence of statutory exclusions, and is referred
+for legal assistance. §40 comparison uses confirmed net cents and actual period days, not an
+unqualified monthly/30 sentencing rule. Limitation has no computed expiry date.
+StGB/JGG/SGB XIV use existing federal paragraph/source adapters and migration024.
+Keep every static output referral-first and all review metadata draft/proposed.

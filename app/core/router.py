@@ -174,9 +174,11 @@ def _egress_check(url: str, payload: dict[str, Any]) -> None:
         EgressBlockedError: If either check fails.
     """
     # Import here to avoid circular imports at module level
+    from app.services.inference_policy import enforce_outbound_policy
     from app.services.inference_profiles import get_active_profile
     from app.services.pseudonymization import get_known_values
 
+    enforce_outbound_policy(url)
     profile = get_active_profile()
 
     # ── 1. Host check ──────────────────────────────────────────────────────

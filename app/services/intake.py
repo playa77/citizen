@@ -37,6 +37,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.router import get_shared_client
 from app.db.models import IntakeSession
 from app.modules.areas import area_tables
+from app.services.inference_policy import inference_bound
 from app.services.prompts import (
     JSON_OBJECT_ONLY,
     STRICT_SUFFIX,
@@ -275,9 +276,16 @@ def build_intake_messages(
     ]
 
 
+@inference_bound(unscoped=True)
 async def _call_llm(messages: list[dict[str, str]]) -> dict[str, Any]:
     """Call the LLM and parse the response into a dict."""
     from app.core.config import settings as s
+    from app.services.inference_policy import InferencePolicyRequired, require_local_inference
+
+    try:
+        require_local_inference(None)
+    except InferencePolicyRequired as exc:
+        raise IntakeError(str(exc)) from exc
 
     client = get_shared_client()
     raw = await client.chat_completion(

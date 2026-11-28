@@ -1,0 +1,182 @@
+- id: st_einspruch
+  label_de: Einspruch gegen Strafbefehl
+  trigger: zustellung
+  duration:
+    days: 14
+  basis: §410 Abs.1 StPO; §43 StPO
+  fristbeginn_basis: §43 Abs.1 StPO; ausschließlich gesondert bestätigter gesetzlicher
+    Fristbeginn
+  severity: critical
+  applies_when:
+    document_type: strafbefehl
+    zustellungsart: inland
+  requires_confirmed:
+  - strafrecht_eigene_rolle_bestaetigt
+  - strafrecht_erwachsenenverfahren_bestaetigt
+  - strafrecht_regelverfahren_bestaetigt
+  - strafbefehl_bestaetigt
+  - zustellung_wirksam_bestaetigt
+  - einspruch_statthaft_bestaetigt
+  excludes_confirmed:
+  - strafrecht_jugendverfahren
+  - strafrecht_sonderregime
+  - strafrecht_auslandsbezug
+  - strafrecht_fristbeginn_streitig
+  rollover: stpo_43
+- id: st_berufung_verkuendung
+  label_de: Berufung nach Verkündung in Anwesenheit
+  trigger: ereignis
+  duration:
+    days: 7
+  basis: §314 Abs.1 StPO; §43 StPO
+  fristbeginn_basis: §43 Abs.1 StPO; ausschließlich gesondert bestätigter gesetzlicher
+    Fristbeginn
+  severity: critical
+  applies_when:
+    document_type: urteil
+  requires_confirmed:
+  - strafrecht_eigene_rolle_bestaetigt
+  - strafrecht_erwachsenenverfahren_bestaetigt
+  - strafrecht_regelverfahren_bestaetigt
+  - urteil_bestaetigt
+  - berufung_statthaft_bestaetigt
+  - verkuendung_in_anwesenheit_bestaetigt
+  excludes_confirmed:
+  - strafrecht_jugendverfahren
+  - strafrecht_sonderregime
+  - strafrecht_auslandsbezug
+  - strafrecht_fristbeginn_streitig
+  - abwesenheit_ohne_vertretung_bestaetigt
+  rollover: stpo_43
+- id: st_berufung_zustellung
+  label_de: Berufung nach Zustellung bei Abwesenheit
+  trigger: zustellung
+  duration:
+    days: 7
+  basis: §314 Abs.2 StPO; §43 StPO
+  fristbeginn_basis: §43 Abs.1 StPO; ausschließlich gesondert bestätigter gesetzlicher
+    Fristbeginn
+  severity: critical
+  applies_when:
+    document_type: urteil
+    zustellungsart: inland
+  requires_confirmed:
+  - strafrecht_eigene_rolle_bestaetigt
+  - strafrecht_erwachsenenverfahren_bestaetigt
+  - strafrecht_regelverfahren_bestaetigt
+  - urteil_bestaetigt
+  - berufung_statthaft_bestaetigt
+  - abwesenheit_ohne_vertretung_bestaetigt
+  - zustellung_wirksam_bestaetigt
+  excludes_confirmed:
+  - strafrecht_jugendverfahren
+  - strafrecht_sonderregime
+  - strafrecht_auslandsbezug
+  - strafrecht_fristbeginn_streitig
+  - verkuendung_in_anwesenheit_bestaetigt
+  rollover: stpo_43
+- id: st_revision_verkuendung
+  label_de: Revision nach Verkündung in Anwesenheit
+  trigger: ereignis
+  duration:
+    days: 7
+  basis: §341 Abs.1 StPO; §43 StPO
+  fristbeginn_basis: §43 Abs.1 StPO; ausschließlich gesondert bestätigter gesetzlicher
+    Fristbeginn
+  severity: critical
+  applies_when:
+    document_type: urteil
+  requires_confirmed:
+  - strafrecht_eigene_rolle_bestaetigt
+  - strafrecht_erwachsenenverfahren_bestaetigt
+  - strafrecht_regelverfahren_bestaetigt
+  - urteil_bestaetigt
+  - revision_statthaft_bestaetigt
+  - verkuendung_in_anwesenheit_bestaetigt
+  excludes_confirmed:
+  - strafrecht_jugendverfahren
+  - strafrecht_sonderregime
+  - strafrecht_auslandsbezug
+  - strafrecht_fristbeginn_streitig
+  - abwesenheit_ohne_vertretung_bestaetigt
+  rollover: stpo_43
+- id: st_revision_zustellung
+  label_de: Revision nach Zustellung bei Abwesenheit
+  trigger: zustellung
+  duration:
+    days: 7
+  basis: §341 Abs.2 StPO; §43 StPO
+  fristbeginn_basis: §43 Abs.1 StPO; ausschließlich gesondert bestätigter gesetzlicher
+    Fristbeginn
+  severity: critical
+  applies_when:
+    document_type: urteil
+    zustellungsart: inland
+  requires_confirmed:
+  - strafrecht_eigene_rolle_bestaetigt
+  - strafrecht_erwachsenenverfahren_bestaetigt
+  - strafrecht_regelverfahren_bestaetigt
+  - urteil_bestaetigt
+  - revision_statthaft_bestaetigt
+  - abwesenheit_ohne_vertretung_bestaetigt
+  - zustellung_wirksam_bestaetigt
+  excludes_confirmed:
+  - strafrecht_jugendverfahren
+  - strafrecht_sonderregime
+  - strafrecht_auslandsbezug
+  - strafrecht_fristbeginn_streitig
+  - verkuendung_in_anwesenheit_bestaetigt
+  rollover: stpo_43
+- id: st_beschwerde_einstellung
+  label_de: Beschwerde gegen Einstellung
+  trigger: zugang
+  duration:
+    days: 14
+  basis: §172 Abs.1 StPO; §43 StPO
+  fristbeginn_basis: §43 Abs.1 StPO; ausschließlich gesondert bestätigter gesetzlicher
+    Fristbeginn
+  severity: critical
+  applies_when:
+    document_type: einstellungsbescheid
+  requires_confirmed:
+  - strafrecht_eigene_rolle_bestaetigt
+  - strafrecht_erwachsenenverfahren_bestaetigt
+  - strafrecht_regelverfahren_bestaetigt
+  - verletzten_antragstellerrolle_bestaetigt
+  - bekanntmachung_wirksam_bestaetigt
+  - belehrung_vollstaendig_bestaetigt
+  - beschwerde_172_1_statthaft_bestaetigt
+  excludes_confirmed:
+  - strafrecht_jugendverfahren
+  - strafrecht_sonderregime
+  - strafrecht_auslandsbezug
+  - strafrecht_fristbeginn_streitig
+  - strafrecht_belehrung_fehlt
+  rollover: stpo_43
+- id: st_klageerzwingung
+  label_de: Anwaltlich zu prüfender Antrag auf gerichtliche Entscheidung
+  trigger: zugang
+  duration:
+    months: 1
+  basis: §172 Abs.2–4 StPO; §43 StPO
+  fristbeginn_basis: §43 Abs.1 StPO; ausschließlich gesondert bestätigter gesetzlicher
+    Fristbeginn
+  severity: critical
+  applies_when:
+    document_type: beschwerdebescheid
+  requires_confirmed:
+  - strafrecht_eigene_rolle_bestaetigt
+  - strafrecht_erwachsenenverfahren_bestaetigt
+  - strafrecht_regelverfahren_bestaetigt
+  - verletzten_antragstellerrolle_bestaetigt
+  - bekanntmachung_wirksam_bestaetigt
+  - belehrung_vollstaendig_bestaetigt
+  - antrag_172_2_statthaft_bestaetigt
+  - keine_172_2_ausschlussgruende_bestaetigt
+  excludes_confirmed:
+  - strafrecht_jugendverfahren
+  - strafrecht_sonderregime
+  - strafrecht_auslandsbezug
+  - strafrecht_fristbeginn_streitig
+  - strafrecht_belehrung_fehlt
+  rollover: stpo_43

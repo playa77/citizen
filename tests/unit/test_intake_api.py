@@ -149,6 +149,7 @@ def app(monkeypatch: pytest.MonkeyPatch) -> Any:
 
 
 class TestStartIntake:
+    @pytest.mark.usefixtures("local_inference_profile")
     def test_start_returns_session(self, app: Any) -> None:
         client = TestClient(app)
         resp = client.post(

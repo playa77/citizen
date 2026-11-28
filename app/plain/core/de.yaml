@@ -1,13 +1,14 @@
 # Core plain-language copy, Bürgersprache (WP-125, D-068).
-# A plain rendering of DISCLAIMER_DE.md v3.10.0 (Teil B) and of the Art. 50
+# A plain rendering of DISCLAIMER_DE.md v3.11.0 (Teil B) and of the Art. 50
 # disclosure 1.0 — it summarises, it does not replace them. Pinned to both
 # versions: a disclaimer or disclosure bump fails tests/unit/test_plain_language.py
 # until this copy is re-checked against the new text.
-# Semantic Version: 1.8.0 | 2026-11-27
+# Semantic Version: 1.9.0 | 2026-11-28 — WP-139 local-only privacy summary
 
 format: citizen-plain-core-copy-v1.0
 language: de
-disclaimer_version: v3.10.0
+# D-081: Strafrecht permits only local AI; its module notice explains limits.
+disclaimer_version: v3.11.0
 disclosure_version: "1.0"
 review:
   status: draft
@@ -37,8 +38,8 @@ privacy:
   storage: "Ihre Schreiben und Auswertungen werden in der Datenbank dieser Citizen-Installation gespeichert, bis Sie sie löschen."
   deletion: "Sie können jeden Fall löschen. Unterhaltungen mit hochgeladenen Dokumenten löschen Sie getrennt."
   inference:
-    eu-avv: "Für die Auswertung werden Texte an einen KI-Dienst in der EU geschickt. Vorher werden Namen, Adressen, Nummern und Kontodaten durch Platzhalter ersetzt. Ein Schutz blockiert Übermittlungen an andere Stellen."
-    extern-openrouter: "Für die Auswertung werden Texte an einen externen KI-Dienst geschickt. Der Dienst kann auch außerhalb der EU arbeiten. Vorher werden Namen, Adressen, Nummern und Kontodaten durch Platzhalter ersetzt."
+    eu-avv: "Für die Auswertung werden Texte an einen KI-Dienst in der EU geschickt. Vorher werden Namen, Adressen, Nummern und Kontodaten durch Platzhalter ersetzt. Ein Schutz blockiert Übermittlungen an andere Stellen. Ausnahme: Strafrecht und Unterhaltungen ohne gespeicherten Modulbezug erlauben nur lokale KI. Ohne geeignetes lokales Profil bleibt die Vorbereitung ohne KI."
+    extern-openrouter: "Für die Auswertung werden Texte an einen externen KI-Dienst geschickt. Der Dienst kann auch außerhalb der EU arbeiten. Vorher werden Namen, Adressen, Nummern und Kontodaten durch Platzhalter ersetzt. Ausnahme: Strafrecht und Unterhaltungen ohne gespeicherten Modulbezug erlauben nur lokale KI. Ohne geeignetes lokales Profil bleibt die Vorbereitung ohne KI."
     on-prem: "Die Auswertung läuft auf einem Rechner dieser Installation. Ihre Texte werden nicht an einen externen KI-Dienst geschickt."
     unknown: "Fragen Sie die Stelle, die diese Installation betreibt, wohin Texte für die Auswertung geschickt werden."
   deployment:

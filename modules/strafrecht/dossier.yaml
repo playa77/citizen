@@ -1,0 +1,41 @@
+format: citizen-module-dossier-v1.0
+checklist:
+- id: rolle
+  label_de: Unverzüglich passende Verteidigung oder Opferberatung suchen; eigene Rolle klären
+  why_de: Nur Rolle und Art des Schreibens; keine ausführliche Tatschilderung.
+  topic: rolle
+  required: true
+- id: frist
+  label_de: Zustellung, Verkündung und Zugang getrennt belegen
+  why_de: Originaldatum allein genügt nicht; Frist, Form und zuständige Stelle sofort prüfen.
+  topic: frist
+  required: true
+- id: unterlagen
+  label_de: Nur notwendige geschwärzte Auszüge mitnehmen
+  why_de: Keine vollständigen Ermittlungsakten, Namen Dritter oder unnötigen Gesundheitsdaten hochladen.
+  topic: unterlagen
+  required: true
+- id: hilfe
+  label_de: Unverzüglich Verteidigung oder Opferberatung kontaktieren
+  why_de: Bei Haft, akuter Gefahr oder kurzen Fristen sofort geeignete persönliche Hilfe suchen.
+  topic: hilfe
+  required: true
+questions:
+- id: rolle
+  text_de: Welche Rechte habe ich in meiner bestätigten eigenen Rolle?
+  topic: rolle
+- id: frist
+  text_de: Welcher bestätigte Vorgang löst welche Frist aus und wie muss das Schreiben rechtzeitig eingehen?
+  topic: frist
+- id: unterlagen
+  text_de: Welche wenigen geschwärzten Unterlagen braucht die Beratung wirklich?
+  topic: unterlagen
+- id: hilfe
+  text_de: Brauche ich sofort Verteidigung, notwendige Verteidigung oder besondere Opferhilfe?
+  topic: hilfe
+goldset:
+  path: goldset/dossier-goldset-v1.0.0.yaml
+  gate:
+    deadline_completeness_min: 1.0
+    checklist_recall_min: 1.0
+    chronology_accuracy_min: 1.0

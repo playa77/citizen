@@ -131,6 +131,10 @@ SOURCE_TYPE_ALLOWED = (
     "solzg",
     "fgo",
     "stberg",
+    # D-081 / WP-139: criminal and victim-compensation sources, migration 024.
+    "stgb",
+    "jgg",
+    "sgb14",
 )
 
 

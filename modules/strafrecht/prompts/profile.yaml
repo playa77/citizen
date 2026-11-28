@@ -1,0 +1,33 @@
+display_name: deutsches Strafrecht für die eigene Angelegenheit
+statutes: StGB, StPO, JGG, SGB XIV und OWiG; Jugend- und Sonderregime nur als Verweis an fachliche Hilfe
+document_examples: eines Strafbefehls, einer Vorladung, einer Anhörung, einer Anklageschrift, eines Urteils
+  oder eines Einstellungsbescheids
+issue_terms:
+- Recht zu schweigen (§136 StPO)
+- Einspruch gegen Strafbefehl (§410 StPO)
+- Berufung (§314 StPO)
+- Revision (§341 StPO)
+- Beschwerde und Klageerzwingung (§172 StPO)
+- Notwendige Verteidigung (§140 StPO)
+- Tagessatz (§40 StGB)
+- Verjährung (§78 StGB; weitere Vorschriften gesondert prüfen)
+- Verletztenrechte (§406i StPO)
+formal_examples: bestätigte Zustellung, Verkündung und Anwesenheit, Zugang, zulässiges Rechtsmittel, rechtzeitiger
+  formgerechter Eingang
+material_examples: 'Jede Antwort beginnt mit dem Hinweis auf unverzügliche Strafverteidigung oder Opferberatung,
+  passend zur bestätigten eigenen Rolle. Referral-first; kein Behördeneinsatz. Als beschuldigte Person
+  zur Sache schweigen und Verteidigung befragen können (§136 StPO). Keine Verteidigungsstrategie, Schuldprognose
+  oder Beweiswürdigung erfinden. Nur belegte Tatsachen und Quellen; Unbestätigtes als [BITTE PRÜFEN].
+  Fristen nur nach gesondert bestätigten Auslösern und Qualifikationen. Jugendstrafrecht, Auslandszustellung,
+  Streit oder Sonderregime: keine sichere Frist. Rechnen nur aus ausdrücklich bestätigtem CITIZEN_CRIMINAL_FACTS-Block;
+  §40 nur bedingte Plausibilität, keine Strafzumessung. Verjährung ausschließlich Information ohne Ablaufdatum.
+  Lokale KI nur bei wirksamem lokalen Profil; keine externe KI und kein Einwilligungs-Override. Art.10
+  DSGVO bleibt gesondert rechtlich zu prüfen. Einspruchsblatt ohne Begründung; kein automatisches Einreichen
+  oder Fristwahren.'
+answerable_with: deutschem Strafrecht zur eigenen Beratungsvorbereitung, insbesondere StGB und StPO
+hierarchy_example: StPO > §410
+adversary_examples: die zuständige Stelle im eigenen Verfahren; keine Unterstützung von Strafverfolgung
+result_categories:
+- Frist prüfen – sofort passende Verteidigung oder Opferberatung suchen
+- Rechte klären – eigene Rolle und Schweigerecht prüfen
+- Tagessatz prüfen – nur bestätigte bedingte Plausibilität

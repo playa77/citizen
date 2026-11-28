@@ -9,6 +9,8 @@
 import contextlib
 import os
 
+import pytest
+
 _PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 _TEST_CONTAINER = None  # module-global so pytest_sessionfinish can stop it
@@ -81,7 +83,7 @@ _ensure_pg_database_url()
 os.environ.setdefault("OPENROUTER_API_KEY", "sk-or-test-key-000000")
 
 # Set the disclaimer version so integration tests can send the right header.
-os.environ.setdefault("DISCLAIMER_VERSION", "v3.10.0")
+os.environ.setdefault("DISCLAIMER_VERSION", "v3.11.0")
 
 # WP-62: Dev-instance posture. Tests run with the synthetic-data-only flag
 # enabled so the startup assertion in app.main's lifespan passes whenever the
@@ -115,3 +117,27 @@ def pytest_sessionfinish(session: object, exitstatus: object) -> None:
         # teardown best-effort; never mask the real test result
         with contextlib.suppress(Exception):
             _TEST_CONTAINER.stop()
+
+
+# Local profile for mocked AI-path tests; never enables a runtime or makes live calls.
+
+@pytest.fixture
+def local_inference_profile(monkeypatch):
+    from app.core.config import _get_settings
+    from app.services import inference_profiles
+    from app.services.inference_profiles import InferenceProfile
+
+    profile = InferenceProfile(
+        name="test-local", label="Mocked local runtime", data_residency="on-prem",
+        avv_status="signed", pseudonymization="optional",
+        host_allowlist=["127.0.0.1"],
+        chat_endpoint="http://127.0.0.1:11434/v1/chat/completions",
+    )
+    # Config tests rebuild the lazy settings cache. Keep this mocked profile
+    # bound to the same current settings object as policy preflight.
+    monkeypatch.setattr(inference_profiles, "settings", _get_settings())
+    monkeypatch.setattr(inference_profiles, "_PROFILES_CACHE", {"test-local": profile})
+    monkeypatch.setattr(_get_settings(), "INFERENCE_PROFILE", "test-local")
+    monkeypatch.setattr(_get_settings(), "EMBEDDING_BASE_URL",
+                        "http://127.0.0.1:11434/v1/embeddings")
+    yield profile

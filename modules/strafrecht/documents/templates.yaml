@@ -1,0 +1,130 @@
+selection:
+  no_deadline: beratung_vorbereitung
+  open:
+    default: beratung_vorbereitung
+  lapsed:
+    default: beratung_vorbereitung
+slots: []
+templates:
+  strafbefehl_einspruch:
+    title: 'Strafbefehl: form-only Einspruch vorbereiten'
+    uses_slots: true
+    parts:
+    - text: 'Bitte holen Sie unverzüglich Hilfe bei einer Strafverteidigung oder, als verletzte Person,
+        bei einer Opferberatung.
+
+
+        Entwurf – nur für die eigene Angelegenheit, vor Verwendung prüfen lassen.
+
+
+        {absender}
+
+
+        An [BITTE PRÜFEN: das Gericht, das den Strafbefehl erlassen hat, und Anschrift.]
+
+
+        Betreff: [BITTE PRÜFEN: Strafbefehl, Aktenzeichen und Zustellung.]
+
+
+        [BITTE PRÜFEN: eigene Betroffenheit, zulässiges Rechtsmittel und gewollten Umfang persönlich klären;
+        nur danach verwenden: Gegen den bezeichneten Strafbefehl lege ich Einspruch ein.]
+
+
+        Dieser Formblattentwurf enthält keine Begründung und keine Einlassung zur Sache. Er trifft keine
+        Entscheidung über eine Beschränkung des Einspruchs. Form und Umfang vorher mit Verteidigung prüfen.
+        Keine einfache E-Mail als ausreichend voraussetzen. Ein späteres Urteil kann ungünstiger ausfallen
+        (§411 Abs.4 StPO).
+
+
+        [BITTE PRÜFEN: Name, Datum, vorgeschriebene Form und rechtzeitigen nachweisbaren Eingang bei der
+        zuständigen Stelle.]
+
+
+        Dieses Blatt versendet nichts und reicht nichts ein. Ein gespeicherter Entwurf oder Beratungstermin
+        wahrt keine Frist.
+
+        '
+  pflichtverteidigung_vorbereitung:
+    title: 'Notwendige Verteidigung: Antrag vorbereiten'
+    uses_slots: true
+    parts:
+    - text: 'Bitte holen Sie unverzüglich Hilfe bei einer Strafverteidigung oder, als verletzte Person,
+        bei einer Opferberatung.
+
+
+        Entwurf – nur für die eigene Angelegenheit, vor Verwendung prüfen lassen.
+
+
+        {absender}
+
+
+        Dies ist ein Vorbereitungsblatt, keine Bestellung einer Verteidigung und keine Feststellung eines
+        Anspruchs.
+
+
+        An [BITTE PRÜFEN: zuständiges Gericht oder zuständige Stelle.]
+
+
+        Betreff: [BITTE PRÜFEN: eigenes Verfahren, Aktenzeichen, Rolle und Verfahrensstand.]
+
+
+        [BITTE PRÜFEN: Voraussetzungen notwendiger Verteidigung nach §140 StPO und Zeitpunkt/Form eines
+        Antrags nach §141 StPO anhand des eigenen Verfahrens klären.]
+
+
+        [BITTE PRÜFEN: Nur nach persönlicher Prüfung aufnehmen: Ich beantrage die Bestellung einer Verteidigung;
+        geeignete gewünschte Person und Erreichbarkeit gesondert prüfen.]
+
+
+        Keine ausführliche Tatschilderung oder unbekannten Voraussetzungen einsetzen. §136 StPO: Als beschuldigte
+        Person dürfen Sie zur Sache schweigen und schon vor einer Vernehmung eine Verteidigung befragen.
+
+
+        [BITTE PRÜFEN: Name, Datum, vorgeschriebene Form und rechtzeitigen nachweisbaren Eingang bei der
+        zuständigen Stelle.]
+
+
+        Dieses Blatt versendet nichts und reicht nichts ein. Ein gespeicherter Entwurf oder Beratungstermin
+        wahrt keine Frist.
+
+        '
+  beratung_vorbereitung:
+    title: 'Eigene Strafsache: neutrales Beratungsblatt'
+    uses_slots: true
+    parts:
+    - text: 'Bitte holen Sie unverzüglich Hilfe bei einer Strafverteidigung oder, als verletzte Person,
+        bei einer Opferberatung.
+
+
+        Entwurf – nur für die eigene Angelegenheit, vor Verwendung prüfen lassen.
+
+
+        {absender}
+
+
+        [BITTE PRÜFEN: eigene Rolle als beschuldigte oder verletzte Person, Schriftstück und zuständige
+        Stelle.]
+
+
+        [BITTE PRÜFEN: Zustellung, Verkündung, Anwesenheit und Zugang getrennt belegen; Frist, Form und
+        rechtzeitigen Eingang klären.]
+
+
+        [BITTE PRÜFEN: passende Verteidigung oder Opferberatung und nur nötige geschwärzte Unterlagen
+        auswählen.]
+
+
+        Dieses Blatt enthält keine Rechtsmittelerklärung, keine Einlassung und keine Entscheidung über
+        Schuld oder Strafhöhe. Es erklärt keine Verjährung. Als beschuldigte Person dürfen Sie zur Sache
+        schweigen und eine Verteidigung befragen (§136 StPO). Als verletzte Person können Sie Informationen
+        über Rechte und Unterstützung erfragen (§406i StPO).
+
+
+        [BITTE PRÜFEN: Name, Datum, vorgeschriebene Form und rechtzeitigen nachweisbaren Eingang bei der
+        zuständigen Stelle.]
+
+
+        Dieses Blatt versendet nichts und reicht nichts ein. Ein gespeicherter Entwurf oder Beratungstermin
+        wahrt keine Frist.
+
+        '

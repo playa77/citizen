@@ -346,6 +346,7 @@ class TestAnalyzeTerminalEvent:
 class TestChatDoneEvent:
     """generate_chat_response done event embeds disclosure + provenance."""
 
+    @pytest.mark.usefixtures("local_inference_profile")
     async def test_done_event_contains_both_objects(self, monkeypatch: pytest.MonkeyPatch) -> None:
         from app.services.chat_reasoning import generate_chat_response
 
@@ -674,8 +675,8 @@ class TestOpenApiReflection:
         }
 
 
-@pytest.mark.parametrize("areas", [None, [], ["verwaltungsrecht"], ["strafrecht"],
-                                   ["sozialrecht", "strafrecht"]])
+@pytest.mark.parametrize("areas", [None, [], ["verwaltungsrecht"], ["andere"],
+                                   ["sozialrecht", "andere"]])
 @pytest.mark.parametrize("surface", ["chat", "case_chat"])
 async def test_unusable_chat_scope_returns_selection_before_client_or_retrieval(
     monkeypatch: pytest.MonkeyPatch, areas: list[str] | None, surface: str

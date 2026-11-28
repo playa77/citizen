@@ -27,6 +27,8 @@ module never touches the database or the core's session handling.
 
 Changes
 -------
+0.15.0 (WP-139, core 3.14.0): ``SDK_VERSION`` "3.12" — declarative
+local-only module inference and StGB/JGG/SGB XIV source identities (D-081).
 0.14.0 (WP-138, core 3.13.0): ``SDK_VERSION`` "3.11" — BGB civil
 rollover and repaired inheritance source identities (D-080).
 0.13.0 (WP-137, core 3.12.0): ``SDK_VERSION`` "3.10" — tax corpus,
@@ -77,7 +79,7 @@ from typing import Any, Protocol
 
 from app.fristen.civil_calendar import civil_is_holiday as civil_is_holiday
 
-SDK_VERSION = "3.11"
+SDK_VERSION = "3.12"
 """Core module-contract version; must stay compatible with every manifest's ``core_api``."""
 
 

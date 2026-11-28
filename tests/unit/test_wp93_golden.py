@@ -80,8 +80,9 @@ def results() -> tuple[dict[str, Any], dict[str, Any]]:
         _normalise_area=intake._normalise_area,
     )
     def historical_presets():
-        # Project only WP-138's corrected gift description out of the v2 comparison.
-        rows = list_presets()
+        # Project only WP-138's corrected gift description and WP-139's new
+        # criminal preparation preset out; every historical preset byte remains pinned.
+        rows = [dict(row) for row in list_presets() if row["id"] != "strafrecht_vorbereitung"]
         for row in rows:
             if row["id"] == "schenkung-zu-lebzeiten":
                 row["description"] = (
@@ -97,8 +98,9 @@ def results() -> tuple[dict[str, Any], dict[str, Any]]:
         "list_presets": historical_presets,
         "area_source_types": lambda: {
             # WP-131–133 expand tenancy/employment/contract scope. Project only those
-            # additions out; dedicated module tests cover their new contracts.
-            k: (("bgb",) if k in ("mietrecht", "arbeitsrecht", "vertragsrecht", "familienrecht") else tuple(t for t in v if t != "famfg") if k == "erbrecht" else v)
+            # additions out; WP-139 replaces the criminal empty scope with verified
+            # source identities. Dedicated module/source tests cover these contracts.
+            k: (("bgb",) if k in ("mietrecht", "arbeitsrecht", "vertragsrecht", "familienrecht") else tuple(t for t in v if t != "famfg") if k == "erbrecht" else () if k == "strafrecht" else v)
             for k, v in AREA_TO_SOURCE_TYPES.items() if k not in {"schuldnerrecht", "verkehrsrecht", "aufenthaltsrecht", "steuerrecht"}
         },
         "infer_bgb_area": lambda path: (

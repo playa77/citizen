@@ -110,7 +110,14 @@ direction permits backend step 2 to proceed (D-069, backend continuation directi
   Limits and verification: [D-080](docs/decisions/D-080-wp138-inheritance-implementation.md).
   Unsupported families/regimes, human promotion, deployed corpus population and
   live quality remain unavailable or pending as documented.
-- [ ] With the backend prerequisite complete and continuation approved, implement the remaining modules in the
+- [x] WP-139 experimental backend implementation: `strafrecht` 0.3.0,
+  core 3.14.0/module API 3.12. Qualified critical criminal-procedure dates,
+  bounded §40 comparison, referral-first guarded drafts and mandatory local-only
+  inference including mixed scopes. Unscoped conversation/document paths fail
+  closed. Limits and verification: [D-081](docs/decisions/D-081-wp139-criminal-implementation.md).
+  Limitation remains information-only; human review/promotion,
+  deployment population, lawful-basis review and live quality remain pending.
+- [x] With the backend prerequisite complete and continuation approved, implement the remaining modules in the
   [module catalog](docs/module-catalog.md). Its queue describes implementation
   sequencing, not startup defaults or preselection. Keep the existing
   authoring, legal-source review, goldset and promotion gates.

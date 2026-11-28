@@ -33,6 +33,7 @@ from fastapi import APIRouter, Body, HTTPException, status
 from app.core.router import OpenRouterClient
 from app.modules.areas import area_tables
 from app.modules.runtime import resolved_modules
+from app.services.inference_policy import inference_bound
 from app.services.presets import get_preset, list_presets
 from app.services.prompts import (
     JSON_OBJECT_ONLY,
@@ -121,6 +122,7 @@ def _keyword_suggest(text: str) -> dict[str, Any]:
     }
 
 
+@inference_bound(unscoped=True)
 async def _call_llm_suggest(text: str) -> dict[str, Any]:
     """Call the LLM to suggest a preset. Always uses LLM; on failure falls
     back to keyword matching per the plan (Decision #7)."""

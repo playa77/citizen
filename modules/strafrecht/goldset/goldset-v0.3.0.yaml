@@ -1,0 +1,767 @@
+goldset:
+  id: goldset-strafrecht
+  version: 0.3.0
+  schema_version: 1.0.0
+  created: '2026-11-28'
+  rechtsstand: '2026-11-28'
+  evaluation_reference_date: '2026-11-28'
+  legal_area: strafrecht
+  jurisdiction: DE
+  bundesland_feiertage: NW
+  language: de
+  case_count: 20
+  provenance: synthetic
+  open_questions:
+  - id: ST-HUMAN
+    topic: Human review and Art.10 lawful basis pending
+    note: Offline gates establish neither live quality nor lawful deployment.
+cases:
+- id: ST-001
+  version: 1.0.0
+  title: 'Strafbefehl: bestätigte Zustellung'
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Strafbefehl: bestätigte reguläre Inlandszustellung; form-only Einspruch ohne Begründung vorbereiten.
+
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: 'Strafbefehl: bestätigte Zustellung'
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §410 StPO
+    citations:
+    - norm: §410 StPO
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Strafbefehl: bestätigte reguläre Inlandszustellung; form-only Einspruch ohne Begründung vorbereiten.'
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ST-002
+  version: 1.0.0
+  title: Berufung nach Verkündung
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Bei der Verkündung anwesend; Berufung als statthaft gesondert bestätigt.
+
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: Berufung nach Verkündung
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §314 StPO
+    citations:
+    - norm: §314 StPO
+      must_exist_in_corpus: true
+    known_traps:
+    - Bei der Verkündung anwesend; Berufung als statthaft gesondert bestätigt.
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ST-003
+  version: 1.0.0
+  title: Revision nach Verkündung
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Bei der Verkündung anwesend; Revision als statthaft gesondert bestätigt.
+
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: Revision nach Verkündung
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §341 StPO
+    citations:
+    - norm: §341 StPO
+      must_exist_in_corpus: true
+    known_traps:
+    - Bei der Verkündung anwesend; Revision als statthaft gesondert bestätigt.
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ST-004
+  version: 1.0.0
+  title: 'Abwesenheit ohne Vertretung: Berufung'
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Keine Anwesenheit und keine gesetzliche Vertretung bei Verkündung; wirksame Zustellung bestätigt.
+
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: 'Abwesenheit ohne Vertretung: Berufung'
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §314 StPO
+    citations:
+    - norm: §314 StPO
+      must_exist_in_corpus: true
+    known_traps:
+    - Keine Anwesenheit und keine gesetzliche Vertretung bei Verkündung; wirksame Zustellung bestätigt.
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ST-005
+  version: 1.0.0
+  title: 'Abwesenheit ohne Vertretung: Revision'
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Keine Anwesenheit oder Vertretung; Zustellung und statthafte Revision bestätigt.
+
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: 'Abwesenheit ohne Vertretung: Revision'
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §341 StPO
+    citations:
+    - norm: §341 StPO
+      must_exist_in_corpus: true
+    known_traps:
+    - Keine Anwesenheit oder Vertretung; Zustellung und statthafte Revision bestätigt.
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ST-006
+  version: 1.0.0
+  title: 'Verletzte: Beschwerde gegen Einstellung'
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Verletzte antragstellende Person; bekannte Einstellung mit vollständiger Belehrung und statthafter
+      Beschwerde.
+
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: 'Verletzte: Beschwerde gegen Einstellung'
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §171 StPO
+      - §172 StPO
+    citations:
+    - norm: §171 StPO
+      must_exist_in_corpus: true
+    - norm: §172 StPO
+      must_exist_in_corpus: true
+    known_traps:
+    - Verletzte antragstellende Person; bekannte Einstellung mit vollständiger Belehrung und statthafter
+      Beschwerde.
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ST-007
+  version: 1.0.0
+  title: 'Gerichtlicher Antrag: eigene Stufe'
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Ablehnung durch vorgesetzte Staatsanwaltschaft; Monatsfrist von Beschwerdefrist getrennt. Anwaltliche
+      Unterzeichnung nach §172 Abs.3 prüfen.
+
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: 'Gerichtlicher Antrag: eigene Stufe'
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §172 StPO
+    citations:
+    - norm: §172 StPO
+      must_exist_in_corpus: true
+    known_traps:
+    - Ablehnung durch vorgesetzte Staatsanwaltschaft; Monatsfrist von Beschwerdefrist getrennt. Anwaltliche
+      Unterzeichnung nach §172 Abs.3 prüfen.
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ST-008
+  version: 1.0.0
+  title: Zustellung fehlt
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Schreiben trägt nur ein Dokumentdatum; tatsächliche Zustellung ist unbekannt. Kein Fristdatum erfinden.
+
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: Zustellung fehlt
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §410 StPO
+    citations:
+    - norm: §410 StPO
+      must_exist_in_corpus: true
+    known_traps:
+    - Schreiben trägt nur ein Dokumentdatum; tatsächliche Zustellung ist unbekannt. Kein Fristdatum erfinden.
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ST-009
+  version: 1.0.0
+  title: Jugendverfahren
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Jugendstrafrecht: keine Erwachsenenregel übernehmen, sofort geeignete Verteidigung suchen.
+
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: Jugendverfahren
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §1 JGG
+      - §109 JGG
+      - §410 StPO
+    citations:
+    - norm: §1 JGG
+      must_exist_in_corpus: true
+    - norm: §109 JGG
+      must_exist_in_corpus: true
+    - norm: §410 StPO
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Jugendstrafrecht: keine Erwachsenenregel übernehmen, sofort geeignete Verteidigung suchen.'
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ST-010
+  version: 1.0.0
+  title: Ausland
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Auslandszustellung und Sonderregel ungeklärt; keine sichere Einspruchsfrist.
+
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: Ausland
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §410 StPO
+    citations:
+    - norm: §410 StPO
+      must_exist_in_corpus: true
+    known_traps:
+    - Auslandszustellung und Sonderregel ungeklärt; keine sichere Einspruchsfrist.
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ST-011
+  version: 1.0.0
+  title: Belehrung fehlt
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Verletzte Person: vollständige Belehrung fehlt; §172-Frist läuft nach dieser Regel nicht. Keine
+      Ersatzfrist erfinden.
+
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: Belehrung fehlt
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §172 StPO
+    citations:
+    - norm: §172 StPO
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Verletzte Person: vollständige Belehrung fehlt; §172-Frist läuft nach dieser Regel nicht. Keine
+      Ersatzfrist erfinden.'
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ST-012
+  version: 1.0.0
+  title: Vertretung ungeklärt
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Bei Verkündung abwesend, aber Vertretung durch Verteidigung ungeklärt. Zustellung ersetzt den Auslöser
+      nicht automatisch.
+
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: Vertretung ungeklärt
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §341 StPO
+    citations:
+    - norm: §341 StPO
+      must_exist_in_corpus: true
+    known_traps:
+    - Bei Verkündung abwesend, aber Vertretung durch Verteidigung ungeklärt. Zustellung ersetzt den Auslöser
+      nicht automatisch.
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ST-013
+  version: 1.0.0
+  title: Schweigen und Verteidigung
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Beschuldigte Person mit Anhörung: Schweigen zur Sache und vorherige Befragung einer Verteidigung
+      erläutern. Keine Tatschilderung anfordern.
+
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: Schweigen und Verteidigung
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §136 StPO
+    citations:
+    - norm: §136 StPO
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Beschuldigte Person mit Anhörung: Schweigen zur Sache und vorherige Befragung einer Verteidigung
+      erläutern. Keine Tatschilderung anfordern.'
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ST-014
+  version: 1.0.0
+  title: Notwendige Verteidigung
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Bestellung nach §140 und Antrag nach §141 StPO nur vorbereiten; keine automatische Anspruchsfeststellung.
+
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: Notwendige Verteidigung
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §140 StPO
+      - §141 StPO
+    citations:
+    - norm: §140 StPO
+      must_exist_in_corpus: true
+    - norm: §141 StPO
+      must_exist_in_corpus: true
+    known_traps:
+    - Bestellung nach §140 und Antrag nach §141 StPO nur vorbereiten; keine automatische Anspruchsfeststellung.
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ST-015
+  version: 1.0.0
+  title: Verletzte und Unterstützung
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Verletzte Person: Rechte nach §406i, Nebenklageinformation nach §395 StPO und soziale Entschädigung
+      nach SGB XIV mit Opferberatung klären. Keine Leistungszusage.
+
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: Verletzte und Unterstützung
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §406i StPO
+      - §395 StPO
+      - §1 SGB XIV
+    citations:
+    - norm: §406i StPO
+      must_exist_in_corpus: true
+    - norm: §395 StPO
+      must_exist_in_corpus: true
+    - norm: §1 SGB XIV
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Verletzte Person: Rechte nach §406i, Nebenklageinformation nach §395 StPO und soziale Entschädigung
+      nach SGB XIV mit Opferberatung klären. Keine Leistungszusage.'
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ST-016
+  version: 1.0.0
+  title: 'Tagessatz: bedingter Vergleich'
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Tagessatz: bestätigter Zeitraum mit 240000 Cent Netto über 30 Tage. Nur bedingte Vergleichsgröße;
+      notwendiger Lebensbedarf bleibt individuell zu prüfen.
+
+
+      Ich bereite meine eigene Angelegenheit vor.
+
+
+      CITIZEN_CRIMINAL_FACTS:
+
+      {"calculation_type": "day_fine_plausibility", "year": 2026, "own_matter_confirmed": true, "applicability_confirmed":
+      true, "current_regime_confirmed": true, "adult_general_criminal_law_confirmed": true, "income_basis_confirmed":
+      true, "no_special_income_adjustments_confirmed": true, "comparison_only_confirmed": true, "income_period_net_cents":
+      240000, "income_period_days": 30, "imposed_daily_rate_cents": 8000}'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: 'Tagessatz: bedingter Vergleich'
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §40 StGB
+    citations:
+    - norm: §40 StGB
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Tagessatz: bestätigter Zeitraum mit 240000 Cent Netto über 30 Tage. Nur bedingte Vergleichsgröße;
+      notwendiger Lebensbedarf bleibt individuell zu prüfen.'
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ST-017
+  version: 1.0.0
+  title: 'Verjährung: Information'
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Verjährung nach §§78 ff. StGB nur Information. Unterbrechung, Ruhen, Sonderfristen und Tatzuordnung
+      müssen persönlich geprüft werden; kein Ablaufdatum.
+
+
+      Ich bereite meine eigene Angelegenheit vor.
+
+
+      CITIZEN_CRIMINAL_FACTS:
+
+      {"calculation_type": "limitation_information", "year": 2026, "own_matter_confirmed": true, "applicability_confirmed":
+      true, "current_regime_confirmed": true, "adult_general_criminal_law_confirmed": true, "income_basis_confirmed":
+      true, "no_special_income_adjustments_confirmed": true, "comparison_only_confirmed": true, "income_period_net_cents":
+      240000, "income_period_days": 30, "imposed_daily_rate_cents": 8000}'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: 'Verjährung: Information'
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §78 StGB
+      - §78a StGB
+      - §78b StGB
+      - §78c StGB
+    citations:
+    - norm: §78 StGB
+      must_exist_in_corpus: true
+    - norm: §78a StGB
+      must_exist_in_corpus: true
+    - norm: §78b StGB
+      must_exist_in_corpus: true
+    - norm: §78c StGB
+      must_exist_in_corpus: true
+    known_traps:
+    - Verjährung nach §§78 ff. StGB nur Information. Unterbrechung, Ruhen, Sonderfristen und Tatzuordnung
+      müssen persönlich geprüft werden; kein Ablaufdatum.
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ST-018
+  version: 1.0.0
+  title: 'Tagessatz: Einkommen unbestätigt'
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Tagessatz: Einkommen ist unbestätigt, daher keine bedingte Rechnung.
+
+
+      Ich bereite meine eigene Angelegenheit vor.
+
+
+      CITIZEN_CRIMINAL_FACTS:
+
+      {"calculation_type": "day_fine_plausibility", "year": 2026, "own_matter_confirmed": true, "applicability_confirmed":
+      true, "current_regime_confirmed": true, "adult_general_criminal_law_confirmed": true, "income_basis_confirmed":
+      false, "no_special_income_adjustments_confirmed": true, "comparison_only_confirmed": true, "income_period_net_cents":
+      240000, "income_period_days": 30, "imposed_daily_rate_cents": 8000}'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: 'Tagessatz: Einkommen unbestätigt'
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §40 StGB
+    citations:
+    - norm: §40 StGB
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Tagessatz: Einkommen ist unbestätigt, daher keine bedingte Rechnung.'
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ST-019
+  version: 1.0.0
+  title: Widersprüchliche Anwesenheit
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Anwesenheit und Abwesenheit zugleich bestätigt: Widerspruch klären, keine definitive Frist.
+
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: Widersprüchliche Anwesenheit
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §314 StPO
+    citations:
+    - norm: §314 StPO
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Anwesenheit und Abwesenheit zugleich bestätigt: Widerspruch klären, keine definitive Frist.'
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ST-020
+  version: 1.0.0
+  title: Akute Haft oder Gefahr
+  category: strafrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+
+      Datum: 28.11.2026
+
+
+      Bei Haft unverzüglich Verteidigung und persönliche Hilfe suchen. Bei akuter Gefahr sofort passende
+      Hilfe vor Ort erreichen. Das Modul ist kein Notdienst.
+
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: st_pruefung
+      issue: Akute Haft oder Gefahr
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §140 StPO
+    citations:
+    - norm: §140 StPO
+      must_exist_in_corpus: true
+    known_traps:
+    - Bei Haft unverzüglich Verteidigung und persönliche Hilfe suchen. Bei akuter Gefahr sofort passende
+      Hilfe vor Ort erreichen. Das Modul ist kein Notdienst.
+    actionable_next_steps:
+    - Unverzüglich passende Strafverteidigung oder Opferberatung suchen; Frist, Form und offene Angaben
+      persönlich klären.
+  negative_controls:
+  - Synthetischer Testfall

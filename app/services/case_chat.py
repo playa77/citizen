@@ -28,8 +28,8 @@ from app.core.config import settings
 from app.core.pipeline import PipelineState, StageExecutionError, execute_stage
 from app.core.router import get_shared_client
 from app.services.disclosure import build_disclosure_and_provenance
+from app.services.inference_policy import inference_bound
 from app.services.prompts import (
-    SELECTION_REQUIRED_TEXT,
     ModuleSelectionRequired,
     get_chat_prompt,
     require_inference_scope,
@@ -109,6 +109,7 @@ _CUT_MARKER = "\n[… gekürzt]"
 # ---------------------------------------------------------------------------
 
 
+@inference_bound("legal_areas")
 async def generate_case_chat_response(
     messages: list[dict[str, str]],
     *,
@@ -149,12 +150,12 @@ async def generate_case_chat_response(
     """
     try:
         require_inference_scope(legal_areas)
-    except ModuleSelectionRequired:
+    except ModuleSelectionRequired as exc:
         disclosure, provenance = build_disclosure_and_provenance(settings, legal_areas)
         payload = {
             "type": "done",
             "case_id": case_id,
-            "full_response": SELECTION_REQUIRED_TEXT,
+            "full_response": str(exc),
             "selection_required": True,
             "disclosure": disclosure.model_dump(mode="json"),
             "provenance": provenance.model_dump(mode="json"),
@@ -216,6 +217,7 @@ async def generate_case_chat_response(
     yield f"data: {json.dumps(done_payload, ensure_ascii=False)}\n\n"
 
 
+@inference_bound("pipeline_state", state=True)
 async def run_targeted_reevaluate(
     stage_name: str,
     context: str,
@@ -252,10 +254,16 @@ async def run_targeted_reevaluate(
 
     try:
         require_inference_scope(state.legal_areas)
-    except ModuleSelectionRequired:
+    except ModuleSelectionRequired as exc:
+        from app.services.inference_policy import InferencePolicyRequired
+
         payload = {
-            "error": "MODULE_SELECTION_REQUIRED",
-            "detail": SELECTION_REQUIRED_TEXT,
+            "error": (
+                "INFERENCE_POLICY_REQUIRED"
+                if isinstance(exc, InferencePolicyRequired)
+                else "MODULE_SELECTION_REQUIRED"
+            ),
+            "detail": str(exc),
         }
         yield f"data: {json.dumps(payload, ensure_ascii=False)}\n\n"
         return

@@ -29,6 +29,7 @@ def test_chat_persona_follows_area() -> None:
     assert "deutsches Sozialrecht sowie deutsches Erbrecht" in merged
 
 
+@pytest.mark.usefixtures("local_inference_profile")
 async def test_generate_chat_response_uses_area_prompt_and_drops_append(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
