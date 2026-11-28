@@ -91,7 +91,7 @@ def test_result_categories_render_and_merge() -> None:
     assert "• teilweise rechtswidrig – " in soz_answer
     assert f"• {_OPEN_CATEGORY}" in soz_answer
     merged = get_prompts(["sozialrecht", "erbrecht"])["grounded_answer"]
-    assert "• Position teilweise tragfähig" in merged and "• rechtswidrig" in merged
+    assert "• Erbquote prüfen" in merged and "• rechtswidrig" in merged
     assert merged.count(_OPEN_CATEGORY) == 1
 
 

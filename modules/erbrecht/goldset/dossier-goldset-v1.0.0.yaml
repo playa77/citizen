@@ -1,0 +1,419 @@
+dossier_goldset:
+  id: dossier-goldset-erbrecht
+  version: 1.0.0
+  base_goldset: goldset/goldset-v0.3.0.yaml
+  base_goldset_version: 0.3.0
+  dossier_schema: citizen-dossier-v1.0
+  module: erbrecht
+  provenance: synthetic
+  note: Literal independently derived dates; real guarded drafts checked by content tests.
+cases:
+- id: ERB-001
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_testament_bekanntgabe_geprueft: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_inlandsfrist: true
+    kenntnis_datum: '2026-01-05'
+  expected:
+    deadlines:
+    - spec_id: erbrecht_ausschlagung_inland
+      frist_ende: '2026-02-16'
+    checklist:
+    - kenntnis
+    - familie
+    - nachlass
+    - form
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ERB-002
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_testament_bekanntgabe_geprueft: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_auslandsfrist: true
+    kenntnis_datum: '2026-01-31'
+  expected:
+    deadlines:
+    - spec_id: erbrecht_ausschlagung_ausland
+      frist_ende: '2026-07-31'
+    checklist:
+    - kenntnis
+    - familie
+    - nachlass
+    - form
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ERB-003
+  facts:
+    document_type: erwerbsanzeige
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_erwerbskenntnis_bestaetigt: true
+      erbrecht_anzeigepflicht_bestaetigt: true
+      erbrecht_30_3_ausnahme_ausgeschlossen: true
+      erbrecht_keine_sonderzuwendung: true
+    kenntnis_datum: '2026-01-31'
+  expected:
+    deadlines:
+    - spec_id: erbrecht_erwerbsanzeige
+      frist_ende: '2026-04-30'
+    checklist:
+    - kenntnis
+    - familie
+    - nachlass
+    - form
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ERB-004
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_testament_bekanntgabe_geprueft: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_inlandsfrist: true
+  expected:
+    deadlines: []
+    checklist:
+    - kenntnis
+    - familie
+    - nachlass
+    - form
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ERB-005
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_testament_bekanntgabe_geprueft: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_inlandsfrist: true
+      erbrecht_minderjaehrig: true
+    kenntnis_datum: '2026-01-05'
+  expected:
+    deadlines: []
+    checklist:
+    - kenntnis
+    - familie
+    - nachlass
+    - form
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ERB-006
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_inlandsfrist: true
+    kenntnis_datum: '2026-01-05'
+  expected:
+    deadlines: []
+    checklist:
+    - kenntnis
+    - familie
+    - nachlass
+    - form
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ERB-007
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_testament_bekanntgabe_geprueft: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_inlandsfrist: true
+      erbrecht_kenntnis_streitig: true
+    kenntnis_datum: '2026-01-05'
+  expected:
+    deadlines: []
+    checklist:
+    - kenntnis
+    - familie
+    - nachlass
+    - form
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ERB-008
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_testament_bekanntgabe_geprueft: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_inlandsfrist: true
+      erbrecht_bereits_angenommen: true
+    kenntnis_datum: '2026-01-05'
+  expected:
+    deadlines: []
+    checklist:
+    - kenntnis
+    - familie
+    - nachlass
+    - form
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ERB-009
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_testament_bekanntgabe_geprueft: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_inlandsfrist: true
+      erbrecht_hemmung: true
+    kenntnis_datum: '2026-01-05'
+  expected:
+    deadlines: []
+    checklist:
+    - kenntnis
+    - familie
+    - nachlass
+    - form
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ERB-010
+  facts: {}
+  expected:
+    deadlines: []
+    checklist:
+    - kenntnis
+    - familie
+    - nachlass
+    - form
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ERB-011
+  facts: {}
+  expected:
+    deadlines: []
+    checklist:
+    - kenntnis
+    - familie
+    - nachlass
+    - form
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ERB-012
+  facts: {}
+  expected:
+    deadlines: []
+    checklist:
+    - kenntnis
+    - familie
+    - nachlass
+    - form
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ERB-013
+  facts: {}
+  expected:
+    deadlines: []
+    checklist:
+    - kenntnis
+    - familie
+    - nachlass
+    - form
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ERB-014
+  facts: {}
+  expected:
+    deadlines: []
+    checklist:
+    - kenntnis
+    - familie
+    - nachlass
+    - form
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ERB-015
+  facts: {}
+  expected:
+    deadlines: []
+    checklist:
+    - kenntnis
+    - familie
+    - nachlass
+    - form
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ERB-016
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_testament_bekanntgabe_geprueft: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_auslandsfrist: true
+    kenntnis_datum: '2024-02-29'
+  expected:
+    deadlines:
+    - spec_id: erbrecht_ausschlagung_ausland
+      frist_ende: '2024-08-29'
+    checklist:
+    - kenntnis
+    - familie
+    - nachlass
+    - form
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ERB-017
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_testament_bekanntgabe_geprueft: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_inlandsfrist: true
+    kenntnis_datum: '2026-01-04'
+  expected:
+    deadlines:
+    - spec_id: erbrecht_ausschlagung_inland
+      frist_ende: '2026-02-16'
+    checklist:
+    - kenntnis
+    - familie
+    - nachlass
+    - form
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ERB-018
+  facts:
+    document_type: erwerbsanzeige
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_erwerbskenntnis_bestaetigt: true
+      erbrecht_anzeigepflicht_bestaetigt: true
+      erbrecht_30_3_ausnahme_ausgeschlossen: true
+      erbrecht_keine_sonderzuwendung: true
+      erbrecht_30_3_ausnahme: true
+    kenntnis_datum: '2026-01-31'
+  expected:
+    deadlines: []
+    checklist:
+    - kenntnis
+    - familie
+    - nachlass
+    - form
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ERB-019
+  facts: {}
+  expected:
+    deadlines: []
+    checklist:
+    - kenntnis
+    - familie
+    - nachlass
+    - form
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date

@@ -72,7 +72,8 @@ _STATUTE_TO_SOURCE_TYPE: dict[str, list[str]] = {
     "BetrKV": ["betrkv"],
     "HeizkostenV": ["heizkostenv"],
     "ErbStG": ["erbstg"],
-    "HöfeV": ["hoefev"],
+    "HöfeO": ["hoefev"],
+    "HöfeV": ["hoefev"],  # Historical request spelling retained for compatibility.
     "VwVfG": ["vwvfg"],
     "SGG": ["sgg"],
     "KSchG": ["kschg"],

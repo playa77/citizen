@@ -1,6 +1,6 @@
 # Citizen — Legal Notice, Disclaimer, Project Statement and AI Act Classification
 
-**Version:** 3.9.0 · **Date:** 2026-11-28
+**Version:** 3.10.0 · **Date:** 2026-11-28
 
 **Author:** www.github.com/playa77
 
@@ -37,11 +37,10 @@ Citizen today is a prototype: a domain-neutral core with legal-area modules.
 The first and so far only mature module, social-benefits law (Sozialrecht),
 reads German social-law benefit notices (Bescheide), binds every statement to
 the statutory text, recomputes benefit calculations deterministically, and
-determines deadlines to the exact day. Further legal areas — inheritance, family and criminal law — exist as experimental
-modules: they route concerns and draw on the matching legal sources, but do
-not yet compute deadlines or amounts. The experimental debt, tenancy, employment, contract and traffic
-modules provide bounded, qualified deadline and arithmetic checks with
-explicit prerequisites and limits (Part D). There is a versioned golden set of verified test cases against
+determines deadlines to the exact day. Criminal law remains an experimental routing module. The experimental debt,
+tenancy, employment, contract, traffic, family, residence, tax and inheritance
+modules provide bounded, qualified deadline and arithmetic checks with explicit
+prerequisites and limits (Part D). There is a versioned golden set of verified test cases against
 which every change is measured. Known limitations exist, and they live in the
 repository rather than under the rug. That is the honest current state:
 working, unpolished, measurable — and not yet a product.
@@ -809,11 +808,8 @@ C.6.1.
 
 ### D.4 Further Experimental Modules
 
-For the modules `erbrecht` (inheritance,
-including the legacy key `schenkungsrecht`),
-and `andere` (catch-all),
-D.1 and Parts A to C apply without an area-specific addendum. They compute
-neither deadlines nor amounts; anyone who has a deadline to meet should have
+For the module `andere` (catch-all), D.1 and Parts A to C apply without an
+area-specific addendum. It computes neither deadlines nor amounts; anyone who has a deadline to meet should have
 it checked by a lawyer or an advice center. The general administrative
 procedure (`verwaltungsrecht`) is not a module of its own but part of the
 core's procedural library.
@@ -950,7 +946,36 @@ Drafts preserve no deadline. An extension request cannot extend statutory lawsui
 
 This experimental module helps only with your own income-tax matter. Assistance for others and advice-center operation are unsupported (§2 StBerG). Notification and deadlines need individual verification; other delivery modes and special cases remain open. Tariff and allowance figures are bounded arithmetic, not a complete tax assessment or entitlement. An objection or request generally does not suspend collection (§361 AO). A simple amendment request does not replace an objection. Drafts retain [BITTE PRÜFEN] and are never filed automatically. Do not upload unnecessary tax identifiers, bank details or third-party data. Seek authorised tax advice or a suitable tax assistance association. Human review and promotion remain pending.
 
+### D.11 Inheritance and gifts (`erbrecht`, `schenkungsrecht`)
+
+Experimental support for your own matter only. No will drafting, binding succession decision or tax assessment. Information requests do not suspend limitation. The disclaimer preparation sheet is not a declaration; obtain help with the required court/notarial form and timely effective receipt. Contested, foreign, minor-heir, agricultural and unsupported tax cases require qualified help.
+
+This experimental module helps you prepare your own inheritance or gift matter.
+Each deadline needs its own confirmed knowledge trigger, qualifications and
+holiday calendar. Death or a document date alone does not establish those facts.
+Seek prompt individual advice for uncertain, foreign, minor-heir or special cases;
+a missing date does not mean there is no deadline.
+
+The disclaimer sheet is preparation only. It makes no declaration and meets no
+deadline. Obtain help with court/notarial form, jurisdiction and timely effective
+receipt. An information request alone does not suspend limitation. Ordinary
+compulsory-share claims and claims against donees have different limitation
+regimes; no definitive limitation date is calculated. No will drafting or binding
+testament interpretation is provided.
+
+Shares and compulsory-share amounts are conditional arithmetic for explicitly
+supported family configurations. Tax figures are bounded 2026 arithmetic, not
+estate valuation, entitlement decisions or tax assessments. Prior acquisitions,
+exemptions, special assets and foreign cases need separate review. No automatic
+allowance reset after ten years is assumed. Do not upload unnecessary third-party
+or financial identifiers. Drafts and parameters remain unreviewed; human legal
+and language review and promotion remain pending.
+
 ## Change History
+
+- **3.10.0 (2026-11-28):** Inheritance/gifts: qualified knowledge deadlines, bounded share/tax arithmetic and form-aware preparation; renewed acknowledgement required.
+
+
 
 - **3.9.0 (2026-11-28):** Tax law: own-matter preparation, qualified AO dates, bounded arithmetic and separate payment review; renewed acknowledgement required.
 

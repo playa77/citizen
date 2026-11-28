@@ -1,6 +1,6 @@
 # Citizen — Rechtlicher Hinweis, Haftungsausschluss, Statement und KI-VO-Klassifizierung
 
-**Version:** 3.9.0 · **Stand:** 2026-11-28
+**Version:** 3.10.0 · **Stand:** 2026-11-28
 
 **Autor:** www.github.com/playa77
 
@@ -39,11 +39,11 @@ Citizen ist heute ein Prototyp: ein rechtsgebietsneutraler Kern mit
 Rechtsgebiets-Modulen. Das erste und bislang einzige ausgereifte Modul,
 Sozialrecht, liest deutsche Sozialrechts-Bescheide ein, bindet jede Aussage an
 den Gesetzestext, rechnet Berechnungen deterministisch nach und bestimmt
-Fristen auf den Tag genau. Weitere Rechtsgebiete — Erb-, Familien- und Strafrecht — liegen als experimentelle Module vor: Sie
-ordnen Anliegen zu und beziehen die passenden Rechtsquellen ein, berechnen
-aber noch keine Fristen und keine Beträge. Die experimentellen Module
-Schuldnerrecht, Mietrecht, Arbeitsrecht, Vertragsrecht und Verkehrsrecht bieten begrenzte,
-qualifizierte Frist- und Rechenprüfungen mit ausdrücklichen Voraussetzungen und Grenzen (Teil D). Es gibt ein versioniertes Golden Set mit verifizierten Prüffällen,
+Fristen auf den Tag genau. Strafrecht liegt noch als experimentelles Routing-Modul vor. Die experimentellen
+Module Schuldnerrecht, Mietrecht, Arbeitsrecht, Vertragsrecht, Verkehrsrecht,
+Familienrecht, Aufenthaltsrecht, Steuerrecht und Erbrecht bieten begrenzte,
+qualifizierte Frist- und Rechenprüfungen mit ausdrücklichen Voraussetzungen und
+Grenzen (Teil D). Es gibt ein versioniertes Golden Set mit verifizierten Prüffällen,
 an dem jede Änderung gemessen wird. Es gibt bekannte Grenzen, und sie stehen
 im Repo statt unter dem Teppich. Das ist der ehrliche Ist-Zustand:
 funktionierend, ungeschliffen, messbar — und noch kein Produkt.
@@ -861,10 +861,8 @@ und C.6.1.
 
 ### D.4 Weitere experimentelle Module
 
-Für die Module `erbrecht` (einschließlich des Altschlüssels
-`schenkungsrecht`) und
-`andere` (Auffangbereich) gelten D.1 und die Teile A bis C ohne
-gebietsspezifische Ergänzung. Sie berechnen weder Fristen noch Beträge; wer
+Für das Modul `andere` (Auffangbereich) gelten D.1 und die Teile A bis C ohne
+gebietsspezifische Ergänzung. Es berechnet weder Fristen noch Beträge; wer
 eine Frist zu wahren hat, lässt sie anwaltlich oder durch eine
 Beratungsstelle prüfen. Das allgemeine Verwaltungsverfahren
 (`verwaltungsrecht`) ist kein eigenes Modul, sondern Teil der
@@ -1010,7 +1008,37 @@ Entwürfe wahren keine Frist. Eine Fristverlängerungsbitte verlängert keine ge
 
 Dieses experimentelle Modul hilft Ihnen nur bei Ihrer eigenen Einkommensteuerangelegenheit. Es unterstützt keine Hilfeleistung für andere oder Beratungsstellenarbeit (§2 StBerG). Bestätigte Bekanntgabe und Frist müssen individuell geprüft werden; andere Versandarten und Sonderfälle bleiben offen. Tarif- und Pauschbetragswerte sind begrenzte Rechenprüfungen, keine vollständige Steuerfestsetzung oder Anspruchszusage. Ein Einspruch oder Antrag hemmt die Zahlung grundsätzlich nicht (§361 AO). Schlichte Änderung ersetzt keinen Einspruch. Entwürfe enthalten [BITTE PRÜFEN] und werden nicht automatisch eingereicht. Laden Sie keine unnötigen Steuerkennzeichen, Bank- oder Drittdaten hoch. Befugte Steuerberatung oder geeignete Lohnsteuerhilfe kann Sie beraten. Menschliche Prüfung und Freigabe stehen aus.
 
+### D.11 Erbrecht und Schenkungsrecht (`erbrecht`, `schenkungsrecht`)
+
+Nur Vorbereitung der eigenen Angelegenheit. Keine Testamentserrichtung, verbindliche Erbfolgeentscheidung oder Steuerfestsetzung. Auskunft hemmt keine Verjährung. Das Ausschlagungsblatt ist keine Erklärung; gerichtliche/notarielle Form und rechtzeitiger wirksamer Eingang sind gesondert zu klären. Streit, Ausland, Minderjährigkeit, Höfeordnung und nicht unterstützte Steuersachverhalte benötigen fachliche Hilfe.
+
+Dieses experimentelle Modul unterstützt Sie bei der Vorbereitung Ihrer eigenen
+Erb- oder Schenkungsangelegenheit. Fristen brauchen jeweils bestätigte Kenntnis,
+passende Voraussetzungen und einen bestätigten Feiertagskalender. Der Todestag
+oder das Datum eines Schreibens allein ersetzt diese Angaben nicht. Bei
+ungeklärten, ausländischen, minderjährigen oder besonderen Sachverhalten suchen
+Sie unverzüglich individuelle Hilfe; ein fehlendes Datum bedeutet keine Entwarnung.
+
+Das Ausschlagungsblatt ist nur eine Vorbereitung. Es erklärt keine Ausschlagung
+und wahrt keine Frist. Gerichtliche/notarielle Form, Zuständigkeit und rechtzeitiger
+wirksamer Eingang müssen gesondert geklärt werden. Ein Auskunftsverlangen hemmt
+für sich allein keine Verjährung. Gewöhnlicher Pflichtteil und Ansprüche gegen
+Beschenkte haben unterschiedliche Verjährungsregeln; keine abschließende
+Verjährungsberechnung. Keine Testamentserrichtung oder verbindliche Auslegung.
+
+Erbquoten und Pflichtteilbeträge sind bedingte Rechenhilfen für ausdrücklich
+unterstützte Familienkonstellationen. Steuerwerte sind begrenzte Arithmetik für
+2026, keine Nachlassbewertung, Anspruchsentscheidung oder Steuerfestsetzung.
+Frühere Erwerbe, Befreiungen, Sondervermögen und Ausland erfordern gesonderte
+Prüfung. Kein automatischer Freibetragsneustart nach zehn Jahren. Unnötige Daten
+anderer Personen und Finanzkennzeichen nicht hochladen. Entwürfe und Parameter
+bleiben ungeprüft; menschliche Rechts-/Sprachprüfung und Promotion stehen aus.
+
 ## Änderungshistorie
+
+- **3.10.0 (2026-11-28):** Erb-/Schenkungsangelegenheiten: qualifizierte Kenntnisfristen, begrenzte Erbquoten-/Steuerarithmetik und formbewusste Vorbereitung; erneute Kenntnisnahme erforderlich.
+
+
 
 - **3.9.0 (2026-11-28):** Steuerrecht: eigene Angelegenheit, qualifizierte AO-Fristen, begrenzte Rechenprüfungen und getrennte Zahlung; erneute Kenntnisnahme erforderlich.
 

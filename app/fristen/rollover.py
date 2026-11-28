@@ -11,7 +11,7 @@ AO § 108 Abs. 3 includes Saturdays, Sundays and public holidays; it uses
 our current civil calendar, with confirmed local holidays supplied by the evaluator.
 """
 
-# Semantic Version: 0.2.0 | 2026-11-28 — AO §108 rollover.
+# Semantic Version: 0.3.0 | 2026-11-28 — BGB §193 civil rollover.
 
 from __future__ import annotations
 
@@ -37,6 +37,7 @@ ROLLER_LABELS: dict[str, str] = {
 
 _ROLLERS: dict[str, Roller] = {
     "ao_108": civil_next_workday,
+    "bgb_193": civil_next_workday,
     "sgg_64_3": next_workday,
     "zpo_222": next_workday,
     "stpo_43": civil_next_workday,

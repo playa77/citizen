@@ -1,0 +1,85 @@
+# Separate confirmed knowledge facts required for each rule; never death-date defaults.
+- id: erbrecht_ausschlagung_inland
+  label_de: Ausschlagung vorbereiten (sechs Wochen)
+  trigger: kenntnis
+  duration:
+    days: 42
+  rollover: bgb_193
+  basis: § 1944 BGB; §§ 187, 188, 193 BGB
+  fristbeginn_basis: '§ 1944 Abs. 2 BGB: Kenntnis von Anfall und Berufungsgrund; bei
+    Verfügung nicht vor Bekanntgabe durch Nachlassgericht'
+  severity: critical
+  applies_when:
+    document_type: ausschlagung
+  requires_confirmed:
+  - erbrecht_erwachsen_handlungsfaehig
+  - erbrecht_keine_hemmung
+  - erbrecht_kenntnis_unstreitig
+  - erbrecht_deutsches_recht
+  - erbrecht_anfall_berufungsgrund_bestaetigt
+  - erbrecht_testament_bekanntgabe_geprueft
+  - erbrecht_nicht_angenommen
+  - erbrecht_inlandsfrist
+  excludes_confirmed:
+  - erbrecht_kenntnis_streitig
+  - erbrecht_hemmung
+  - erbrecht_minderjaehrig
+  - erbrecht_auslandsrecht
+  - erbrecht_auslandsfrist
+  - erbrecht_bereits_angenommen
+- id: erbrecht_ausschlagung_ausland
+  label_de: Ausschlagung vorbereiten (sechs Monate)
+  trigger: kenntnis
+  duration:
+    months: 6
+  rollover: bgb_193
+  basis: § 1944 BGB; §§ 187, 188, 193 BGB
+  fristbeginn_basis: '§ 1944 Abs. 2 BGB: Kenntnis von Anfall und Berufungsgrund; bei
+    Verfügung nicht vor Bekanntgabe durch Nachlassgericht'
+  severity: critical
+  applies_when:
+    document_type: ausschlagung
+  requires_confirmed:
+  - erbrecht_erwachsen_handlungsfaehig
+  - erbrecht_keine_hemmung
+  - erbrecht_kenntnis_unstreitig
+  - erbrecht_deutsches_recht
+  - erbrecht_anfall_berufungsgrund_bestaetigt
+  - erbrecht_testament_bekanntgabe_geprueft
+  - erbrecht_nicht_angenommen
+  - erbrecht_auslandsfrist
+  excludes_confirmed:
+  - erbrecht_kenntnis_streitig
+  - erbrecht_hemmung
+  - erbrecht_minderjaehrig
+  - erbrecht_auslandsrecht
+  - erbrecht_inlandsfrist
+  - erbrecht_bereits_angenommen
+- id: erbrecht_erwerbsanzeige
+  label_de: Erwerb beim Finanzamt anzeigen (qualifiziert)
+  trigger: kenntnis
+  duration:
+    months: 3
+  rollover: bgb_193
+  basis: § 30 Abs. 1 ErbStG; § 108 Abs. 1, 3 AO; §§ 187, 188 BGB
+  fristbeginn_basis: '§ 30 Abs. 1 ErbStG: eigenständig bestätigte Kenntnis vom Anfall
+    oder Eintritt der Verpflichtung'
+  severity: high
+  applies_when:
+    document_type: erwerbsanzeige
+  requires_confirmed:
+  - erbrecht_erwachsen_handlungsfaehig
+  - erbrecht_keine_hemmung
+  - erbrecht_kenntnis_unstreitig
+  - erbrecht_deutsches_recht
+  - erbrecht_erwerbskenntnis_bestaetigt
+  - erbrecht_anzeigepflicht_bestaetigt
+  - erbrecht_30_3_ausnahme_ausgeschlossen
+  - erbrecht_keine_sonderzuwendung
+  excludes_confirmed:
+  - erbrecht_kenntnis_streitig
+  - erbrecht_hemmung
+  - erbrecht_minderjaehrig
+  - erbrecht_auslandsrecht
+  - erbrecht_30_3_ausnahme
+  - erbrecht_sonderzuwendung

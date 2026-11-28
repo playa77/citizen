@@ -1,0 +1,57 @@
+format: citizen-plain-copy-v1.0
+module: erbrecht
+language: de-LS
+review:
+  status: draft
+  reviewer: null
+  date: null
+  note: Human legal/language review pending under D-071.
+findings:
+  frist_pruefen:
+    title: Frist prüfen
+    text: Wann wussten Sie von der Erbschaft? Das muss geprüft werden. Der Tod allein reicht nicht.
+    next_step: Holen Sie schnell Hilfe beim Gericht oder Notariat.
+  erbquote_pruefen:
+    title: Erb-Anteil prüfen
+    text: Familien-Beziehungen müssen klar sein. Ein Testament kann die Erbfolge ändern.
+    next_step: Bringen Sie nur nötige geschwärzte Unterlagen zur Beratung mit.
+  steuer_pruefen:
+    title: Steuer prüfen
+    text: Werte und Steuer-Klasse müssen klar sein. Frühere Geschenke können wichtig sein.
+    next_step: Fragen Sie eine befugte Steuer-Beratung.
+  einordnung_offen:
+    title: Angaben fehlen
+    text: Es gibt noch kein sicheres Ergebnis. Ein Brief um Auskunft stoppt keine Verjährung. Das Blatt
+      schlägt keine Erbschaft aus.
+    next_step: Klären Sie schnell die nötige Form beim Gericht oder Notariat.
+deadlines:
+  erbrecht_ausschlagung_inland:
+    title: Ausschlagung vorbereiten (sechs Wochen)
+    action: Nur Vorbereitung. Dieses Blatt reicht nichts ein. Form und rechtzeitig wirksamen Eingang prüfen.
+    referral_when_not_applicable: true
+    texts:
+      computed: 'Berechnetes Ende: {frist_ende}. Grundlage: {basis}. Angaben prüfen lassen.'
+      provisional: 'Vorläufiges Ende: {frist_ende}. Fehlende Angaben rasch prüfen lassen.'
+      missing_input: Bestätigte Angaben fehlen. Kein verlässliches Datum. Holen Sie rasch fachliche Hilfe.
+      not_applicable: Diese Regel passt nicht. Andere Fristen können gelten. Holen Sie rasch fachliche
+        Hilfe.
+  erbrecht_ausschlagung_ausland:
+    title: Ausschlagung vorbereiten (sechs Monate)
+    action: Nur Vorbereitung. Dieses Blatt reicht nichts ein. Form und rechtzeitig wirksamen Eingang prüfen.
+    referral_when_not_applicable: true
+    texts:
+      computed: 'Berechnetes Ende: {frist_ende}. Grundlage: {basis}. Angaben prüfen lassen.'
+      provisional: 'Vorläufiges Ende: {frist_ende}. Fehlende Angaben rasch prüfen lassen.'
+      missing_input: Bestätigte Angaben fehlen. Kein verlässliches Datum. Holen Sie rasch fachliche Hilfe.
+      not_applicable: Diese Regel passt nicht. Andere Fristen können gelten. Holen Sie rasch fachliche
+        Hilfe.
+  erbrecht_erwerbsanzeige:
+    title: Erwerb beim Finanzamt anzeigen (qualifiziert)
+    action: Nur Vorbereitung. Dieses Blatt reicht nichts ein. Form und rechtzeitig wirksamen Eingang prüfen.
+    referral_when_not_applicable: true
+    texts:
+      computed: 'Berechnetes Ende: {frist_ende}. Grundlage: {basis}. Angaben prüfen lassen.'
+      provisional: 'Vorläufiges Ende: {frist_ende}. Fehlende Angaben rasch prüfen lassen.'
+      missing_input: Bestätigte Angaben fehlen. Kein verlässliches Datum. Holen Sie rasch fachliche Hilfe.
+      not_applicable: Diese Regel passt nicht. Andere Fristen können gelten. Holen Sie rasch fachliche
+        Hilfe.

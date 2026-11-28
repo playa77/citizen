@@ -1,0 +1,41 @@
+format: citizen-module-dossier-v1.0
+checklist:
+- id: kenntnis
+  label_de: Kenntnis von Anfall und Berufungsgrund getrennt vom Todesdatum belegen
+  why_de: Fristauslöser und eigene Bestätigung müssen getrennt geprüft werden.
+  topic: kenntnis
+  required: true
+- id: familie
+  label_de: Nur erforderliche Verwandtschaftsbeziehungen, Güterstand und vorhandene Verfügungen
+  why_de: Geschwärzte relevante Auszüge statt vollständiger Familienakten.
+  topic: familie
+  required: true
+- id: nachlass
+  label_de: Belegte Nachlasswerte, Schulden und erforderliche frühere Erwerbe
+  why_de: Keine Bankdaten, Steuer-ID oder unnötigen Drittdaten hochladen.
+  topic: nachlass
+  required: true
+- id: form
+  label_de: Gerichts-/Notariatstermin, Zuständigkeit und rechtzeitigen Eingang klären
+  why_de: Vorbereitungsblatt ersetzt weder Erklärung noch Fristwahrung.
+  topic: form
+  required: true
+questions:
+- id: kenntnis
+  text_de: Wann kann ich welche eigene Kenntnis belegen und welche Frist läuft?
+  topic: kenntnis
+- id: familie
+  text_de: Welche Erbfolge folgt aus bestätigten Beziehungen und vorhandenen Verfügungen?
+  topic: familie
+- id: nachlass
+  text_de: Welche Pflichtteils-, Bewertungs- und Steuerfragen bleiben offen?
+  topic: nachlass
+- id: form
+  text_de: Wie erreiche ich rechtzeitig die vorgeschriebene gerichtliche oder notarielle Form?
+  topic: form
+goldset:
+  path: goldset/dossier-goldset-v1.0.0.yaml
+  gate:
+    deadline_completeness_min: 1.0
+    checklist_recall_min: 1.0
+    chronology_accuracy_min: 1.0
