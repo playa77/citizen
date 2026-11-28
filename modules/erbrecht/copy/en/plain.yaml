@@ -1,0 +1,56 @@
+format: citizen-plain-copy-v1.0
+module: erbrecht
+language: en
+review:
+  status: draft
+  reviewer: null
+  date: null
+  note: Human legal/language review pending under D-071.
+findings:
+  frist_pruefen:
+    title: Check the deadline
+    text: Knowledge and form require separate confirmation. Death alone is not the knowledge date.
+    next_step: Seek prompt help from the court, a notary or inheritance counsel.
+  erbquote_pruefen:
+    title: Check the share
+    text: Only a confirmed supported family structure allows a conditional calculation. A will may change
+      succession.
+    next_step: Bring only necessary redacted extracts to your appointment.
+  steuer_pruefen:
+    title: Check tax
+    text: Confirmed classification and values are required. Earlier gifts and special cases may prevent
+      calculation.
+    next_step: Ask qualified tax advice about valuation and notification duties.
+  einordnung_offen:
+    title: Information missing
+    text: There is no reliable result yet. Information requests do not suspend limitation. The preparation
+      sheet is not an inheritance disclaimer.
+    next_step: Clarify missing facts and timely court or notarial form.
+deadlines:
+  erbrecht_ausschlagung_inland:
+    title: Check the deadline
+    action: Preparation only. This sheet files nothing. Check the required form and timely effective receipt.
+    referral_when_not_applicable: true
+    texts:
+      computed: 'Calculated end: {frist_ende}. Basis: {basis}. Have the facts checked.'
+      provisional: 'Provisional end: {frist_ende}. Have missing facts checked promptly.'
+      missing_input: Confirmed facts are missing. No reliable date. Seek prompt qualified help.
+      not_applicable: This rule does not apply. Other deadlines may exist. Seek prompt qualified help.
+  erbrecht_ausschlagung_ausland:
+    title: Check the deadline
+    action: Preparation only. This sheet files nothing. Check the required form and timely effective receipt.
+    referral_when_not_applicable: true
+    texts:
+      computed: 'Calculated end: {frist_ende}. Basis: {basis}. Have the facts checked.'
+      provisional: 'Provisional end: {frist_ende}. Have missing facts checked promptly.'
+      missing_input: Confirmed facts are missing. No reliable date. Seek prompt qualified help.
+      not_applicable: This rule does not apply. Other deadlines may exist. Seek prompt qualified help.
+  erbrecht_erwerbsanzeige:
+    title: Check the deadline
+    action: Preparation only. This sheet files nothing. Check the required form and timely effective receipt.
+    referral_when_not_applicable: true
+    texts:
+      computed: 'Calculated end: {frist_ende}. Basis: {basis}. Have the facts checked.'
+      provisional: 'Provisional end: {frist_ende}. Have missing facts checked promptly.'
+      missing_input: Confirmed facts are missing. No reliable date. Seek prompt qualified help.
+      not_applicable: This rule does not apply. Other deadlines may exist. Seek prompt qualified help.

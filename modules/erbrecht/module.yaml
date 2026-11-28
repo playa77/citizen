@@ -1,28 +1,51 @@
-# Erbrecht — stub module (WP-93, D-038).
-#
-# Tier `experimental`: carries the v2.0.0 behaviour of the legacy area key
-# (intake routing, corpus mapping, prompt profile) — no deadline specs,
-# no calculators, no goldset. Enabled in dev/self, disabled in provider (D-037).
-#
-# Owns the legacy key `schenkungsrecht` (D-038). Until WP-94 drops the
-# area CHECK constraint, `schenkungsrecht` stays a distinct stored area value
-# with its own intake/corpus rows in this module's files.
-
-# Semantic Version: 0.2.0 | 2026-11-16 — prompt set 3.0.0: prompt profile gains
-# norm anchors in issue_terms and result_categories (D-060).
-# 0.1.1 | 2026-11-16 — WP-94: intake rows declare `order`
-
 id: erbrecht
-version: 0.2.0
-core_api: ">=3.0,<4.0"
+version: 0.3.0
+core_api: '>=3.11,<4.0'
 title:
-  de: "Erbrecht"
-  en: "Inheritance law"
+  de: Erbrecht
+  en: Inheritance law
 tier: experimental
 scope:
-  summary_de: "Erbfolge, Testament, Pflichtteil, Erbschein, Erbschaftsteuer (BGB Buch 5, ErbStG, HöfeO)"
+  summary_de: Eigene Erb- und Schenkungsangelegenheiten verstehen und Beratung vorbereiten.
   own_matter_only: true
+  third_party_assistance: false
+  out_of_scope:
+  - Testamentserrichtung und verbindliche Auslegung streitiger Verfügungen
+  - Wirksame Ausschlagung, automatische Einreichung oder Fristwahrung
+  - Auslandsrecht, Höfeordnung, streitige Erbfolge und nicht unterstützte Steuerregime
 corpus: corpus.yaml
 intake: intake.yaml
 prompts: prompts/profile.yaml
-legacy_aliases: [schenkungsrecht]
+legacy_aliases:
+- schenkungsrecht
+intake_schema: intake-schema.yaml
+dossier: dossier.yaml
+fristen: fristen.yaml
+parameters:
+  domain: erbrecht
+  files:
+  - parameters/*.yaml
+calculators: calculators:CALCULATORS
+document_templates: documents/templates.yaml
+documents:
+- pflichtteil_auskunft
+- ausschlagung_vorbereitung
+- beratung_vorbereitung
+goldset:
+  path: goldset/goldset-v0.3.0.yaml
+plain_language:
+  files:
+    de: copy/de/plain.yaml
+    en: copy/en/plain.yaml
+    de-LS: copy/de-LS/plain.yaml
+  goldset: goldset/plain-v1.0.0.yaml
+errata: errata.yaml
+compliance:
+  disclaimer_addendum: DISCLAIMER_ADDENDUM.md
+  purpose_drift_deny_file: compliance/deny-phrases.json
+  referral:
+    required: true
+    targets:
+    - Rechtsanwalt oder Rechtsanwältin für Erbrecht
+    - Nachlassgericht oder Notariat
+    - Befugte Steuerberatung

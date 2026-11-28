@@ -554,11 +554,11 @@ CORPUS_SOURCE_METADATA: dict[str, dict[str, object]] = {
         "description": (
             "Höfeordnung — Sondererbrecht für landwirtschaftliche "
             "Höfe in einigen Bundesländern: Hofesübergabe, "
-            "Abfindung weichender Erben, Ertragswertverfahren."
+            "Abfindung weichender Erben; besondere Bewertungsvorschriften."
         ),
         "tooltip": (
             "Neu. Regional begrenzt. Relevant für Hofübergaben in "
-            "Bundesländern mit Höfeordnung (z. B. NW, NDS, SH, HE, RP, BY)."
+            "Hamburg, Niedersachsen, Nordrhein-Westfalen und Schleswig-Holstein."
         ),
         "has_scraper": True,
         "checked_by_default": False,
@@ -781,8 +781,8 @@ _SOURCE_TYPE_PREFIX: dict[str, str] = {
     "rvg": "/rvg/",
     "vwvfg": "/vwvfg/",  # VwVfG - Verwaltungsverfahrensgesetz
     "sgg": "/sgg/",  # SGG - Sozialgerichtsgesetz
-    "erbstg": "/erbstg/",  # ErbStG - Erbschaft- und Schenkungsteuergesetz
-    "hoefev": "/hoefeordn_/",  # Höfeordnung (slug varies by BL; fallback)
+    "erbstg": "/erbstg_1974/",  # ErbStG - Erbschaft- und Schenkungsteuergesetz
+    "hoefev": "/h_feo/",  # Federal Höfeordnung; stored key retained.
 }
 
 
@@ -1585,6 +1585,8 @@ def _infer_law_name(element: Tag, source_type: str) -> str:
         "solzg": "SolZG",
         "fgo": "FGO",
         "stberg": "StBerG",
+        "erbstg": "ErbStG",
+        "hoefev": "HöfeO",
         "aufenthg": "AufenthG",
         "asylg": "AsylG",
         "aufenthv": "AufenthV",

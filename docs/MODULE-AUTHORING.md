@@ -1,6 +1,7 @@
 # Writing a Citizen module
 
-<!-- Version: 1.9.0 | 2026-11-28 — WP-137 AO safeguards and assistance scope metadata.
+<!-- Version: 1.10.0 | 2026-11-28 — WP-138 BGB civil rollover and inheritance source identities.
+     1.9.0 | 2026-11-28 — WP-137 AO safeguards and assistance scope metadata.
      1.6.0 | 2026-11-27 — WP-134: traffic/procedural sources and StPO rollover.
      1.5.0 | 2026-11-27 — WP-133: official EU article corpus support.
      1.4.0 | 2026-11-27 — WP-132: knowledge dates and qualified event applicability.
@@ -390,3 +391,27 @@ or request. No general calendar or tax-return engine is introduced.
 `CITIZEN_TAX_FACTS:` is a single strict allowlisted JSON source block; the
 existing cross-check hook cannot accept model-only confirmations. Summaries
 omit amounts and identifiers. Parameters stay proposed and static copy draft.
+
+
+## 18. Inheritance preparation (module API 3.11, WP-138)
+
+`bgb_193` is available through the existing civil/state holiday calendar and
+explicit local-holiday facts. Existing event/knowledge qualification contracts
+remain unchanged. Inheritance rules must distinguish knowledge of devolution
+and the ground of vocation (and testamentary notification where applicable)
+from knowledge relevant to acquisition notification. A death or letter date
+alone establishes neither trigger. Unsupported suspension, minority/incapacity,
+foreign law and conflicting facts require referral without a definitive date.
+
+ErbStG and HöfeO retain their existing stored keys (`erbstg`, `hoefev`) with
+verified publisher identities. Use canonical `HöfeO` in retrieval/citation and
+preserve the historical retrieval spelling where compatibility requires it.
+FamFG is already supported; no additional source-type migration is required.
+
+Pure module arithmetic must state its supported family/tax configurations,
+validate all required confirmations and use exact shares/decimal money and
+versioned parameters. A compulsory-share amount is conditional arithmetic;
+ordinary limitation and donee claims under §2332 BGB are different regimes.
+An information request alone does not suspend limitation. A disclaimer
+preparation sheet must explain court/notarial form and timely effective receipt;
+it must never present itself as a formally effective declaration or a will.

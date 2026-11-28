@@ -43,7 +43,6 @@ from app.modules.runtime import (
 
 _REPO = Path(__file__).resolve().parents[2]
 _STUBS = (
-    "erbrecht",
     "strafrecht",
     "andere",
 )
@@ -72,7 +71,7 @@ def _module(tmp_path: Path, module_id: str, extra: dict[str, Any]) -> Path:
 class TestInstalledModules:
     def test_sozialrecht_plus_stubs_and_debt_foundation(self) -> None:
         modules = discover_modules(default_modules_root())
-        assert set(modules) == {"sozialrecht", *_STUBS, "schuldnerrecht", "mietrecht", "arbeitsrecht", "vertragsrecht", "verkehrsrecht", "familienrecht", "aufenthaltsrecht", "steuerrecht"}
+        assert set(modules) == {"sozialrecht", *_STUBS, "schuldnerrecht", "mietrecht", "arbeitsrecht", "vertragsrecht", "verkehrsrecht", "familienrecht", "aufenthaltsrecht", "steuerrecht", "erbrecht"}
         assert modules["sozialrecht"].tier == "verified"
 
     @pytest.mark.parametrize("module_id", _STUBS)
@@ -92,7 +91,7 @@ class TestInstalledModules:
 
     def test_dev_mode_enables_stubs(self) -> None:
         registry = load_registry(default_modules_root(), "dev", None)
-        assert registry.enabled == frozenset({"sozialrecht", *_STUBS, "schuldnerrecht", "mietrecht", "arbeitsrecht", "vertragsrecht", "verkehrsrecht", "familienrecht", "aufenthaltsrecht", "steuerrecht"})
+        assert registry.enabled == frozenset({"sozialrecht", *_STUBS, "schuldnerrecht", "mietrecht", "arbeitsrecht", "vertragsrecht", "verkehrsrecht", "familienrecht", "aufenthaltsrecht", "steuerrecht", "erbrecht"})
 
     def test_schenkungsrecht_alias_declared_by_erbrecht(self) -> None:
         registry = load_registry(default_modules_root(), "dev", None)
@@ -159,7 +158,7 @@ class TestAreaTables:
         # a module claiming a key the procedural library already serves
         import shutil
 
-        for mid in ("sozialrecht", "mietrecht", "arbeitsrecht", "vertragsrecht", "verkehrsrecht", "familienrecht", "aufenthaltsrecht", "steuerrecht", *_STUBS):
+        for mid in ("sozialrecht", "mietrecht", "arbeitsrecht", "vertragsrecht", "verkehrsrecht", "familienrecht", "aufenthaltsrecht", "steuerrecht", "erbrecht", *_STUBS):
             shutil.copytree(default_modules_root() / mid, tmp_path / mid)
         raw = yaml.safe_load((tmp_path / "andere" / "module.yaml").read_text(encoding="utf-8"))
         raw["legacy_aliases"] = ["verwaltungsrecht"]
@@ -175,7 +174,7 @@ class TestAreaTables:
     def _copy_tree(tmp_path: Path) -> None:
         import shutil
 
-        for mid in ("sozialrecht", "mietrecht", "arbeitsrecht", "vertragsrecht", "verkehrsrecht", "familienrecht", "aufenthaltsrecht", "steuerrecht", *_STUBS):
+        for mid in ("sozialrecht", "mietrecht", "arbeitsrecht", "vertragsrecht", "verkehrsrecht", "familienrecht", "aufenthaltsrecht", "steuerrecht", "erbrecht", *_STUBS):
             shutil.copytree(default_modules_root() / mid, tmp_path / mid)
 
     @staticmethod
@@ -325,7 +324,7 @@ class TestRuntime:
         assert regime_banner_for(module_ids, date(2026, 7, 1)) == (None, "")
 
     def test_scoped_modules_ship_their_own_engines(self) -> None:
-        assert [mid for mid, _ in calculators_for(["sozialrecht", "mietrecht", "schuldnerrecht", "arbeitsrecht", "vertragsrecht", "verkehrsrecht", "familienrecht", "aufenthaltsrecht", "steuerrecht", *_STUBS])] == ["sozialrecht", "mietrecht", "schuldnerrecht", "arbeitsrecht", "vertragsrecht", "verkehrsrecht", "familienrecht", "aufenthaltsrecht", "steuerrecht"]
+        assert [mid for mid, _ in calculators_for(["sozialrecht", "mietrecht", "schuldnerrecht", "arbeitsrecht", "vertragsrecht", "verkehrsrecht", "familienrecht", "aufenthaltsrecht", "steuerrecht", "erbrecht", *_STUBS])] == ["sozialrecht", "mietrecht", "schuldnerrecht", "arbeitsrecht", "vertragsrecht", "verkehrsrecht", "familienrecht", "aufenthaltsrecht", "steuerrecht", "erbrecht"]
 
     def test_regime_banner(self) -> None:
         from citizen_modules.sozialrecht.regime import legal_regime, regime_banner
@@ -368,7 +367,7 @@ class TestRuntime:
         assert result.module_id == "sozialrecht"
         assert result.spec_id == "widerspruch_sgg_84"
 
-    @pytest.mark.parametrize("areas", [[], ["erbrecht"], ["verwaltungsrecht"], ["andere"]])
+    @pytest.mark.parametrize("areas", [[], ["strafrecht"], ["verwaltungsrecht"], ["andere"]])
     async def test_no_calculator_means_no_llm_call(self, areas: list[str]) -> None:
         from app.services.calculation import check_calculations
 

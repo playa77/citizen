@@ -1,0 +1,300 @@
+format: citizen-plain-goldset-v1.0
+module: erbrecht
+version: 1.0.0
+cases:
+- id: PL-ERB-001
+  kind: deadline
+  title: Inlandskenntnis
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_testament_bekanntgabe_geprueft: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_inlandsfrist: true
+    kenntnis_datum: '2026-01-05'
+  spec_id: erbrecht_ausschlagung_inland
+  expect:
+    status: computed
+    text_key: computed
+    frist_ende: '2026-02-16'
+- id: PL-ERB-002
+  kind: deadline
+  title: Ausland
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_testament_bekanntgabe_geprueft: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_auslandsfrist: true
+    kenntnis_datum: '2026-01-31'
+  spec_id: erbrecht_ausschlagung_ausland
+  expect:
+    status: computed
+    text_key: computed
+    frist_ende: '2026-07-31'
+- id: PL-ERB-003
+  kind: deadline
+  title: Erwerbsanzeige
+  facts:
+    document_type: erwerbsanzeige
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_erwerbskenntnis_bestaetigt: true
+      erbrecht_anzeigepflicht_bestaetigt: true
+      erbrecht_30_3_ausnahme_ausgeschlossen: true
+      erbrecht_keine_sonderzuwendung: true
+    kenntnis_datum: '2026-01-31'
+  spec_id: erbrecht_erwerbsanzeige
+  expect:
+    status: computed
+    text_key: computed
+    frist_ende: '2026-04-30'
+- id: PL-ERB-004
+  kind: deadline
+  title: Kenntnis fehlt
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_testament_bekanntgabe_geprueft: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_inlandsfrist: true
+  spec_id: erbrecht_ausschlagung_inland
+  expect:
+    status: missing_input
+    text_key: missing_input
+- id: PL-ERB-005
+  kind: deadline
+  title: Minderjährig
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_testament_bekanntgabe_geprueft: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_inlandsfrist: true
+      erbrecht_minderjaehrig: true
+    kenntnis_datum: '2026-01-05'
+  spec_id: erbrecht_ausschlagung_inland
+  expect:
+    status: missing_input
+    text_key: missing_input
+- id: PL-ERB-006
+  kind: deadline
+  title: Testament
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_inlandsfrist: true
+    kenntnis_datum: '2026-01-05'
+  spec_id: erbrecht_ausschlagung_inland
+  expect:
+    status: missing_input
+    text_key: missing_input
+- id: PL-ERB-007
+  kind: deadline
+  title: Streit
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_testament_bekanntgabe_geprueft: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_inlandsfrist: true
+      erbrecht_kenntnis_streitig: true
+    kenntnis_datum: '2026-01-05'
+  spec_id: erbrecht_ausschlagung_inland
+  expect:
+    status: missing_input
+    text_key: missing_input
+- id: PL-ERB-008
+  kind: deadline
+  title: Annahme
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_testament_bekanntgabe_geprueft: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_inlandsfrist: true
+      erbrecht_bereits_angenommen: true
+    kenntnis_datum: '2026-01-05'
+  spec_id: erbrecht_ausschlagung_inland
+  expect:
+    status: missing_input
+    text_key: missing_input
+- id: PL-ERB-009
+  kind: deadline
+  title: Hemmung
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_testament_bekanntgabe_geprueft: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_inlandsfrist: true
+      erbrecht_hemmung: true
+    kenntnis_datum: '2026-01-05'
+  spec_id: erbrecht_ausschlagung_inland
+  expect:
+    status: missing_input
+    text_key: missing_input
+- id: PL-ERB-016
+  kind: deadline
+  title: Monatsende Schaltjahr
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_testament_bekanntgabe_geprueft: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_auslandsfrist: true
+    kenntnis_datum: '2024-02-29'
+  spec_id: erbrecht_ausschlagung_ausland
+  expect:
+    status: computed
+    text_key: computed
+    frist_ende: '2024-08-29'
+- id: PL-ERB-017
+  kind: deadline
+  title: Wochenende
+  facts:
+    document_type: ausschlagung
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_anfall_berufungsgrund_bestaetigt: true
+      erbrecht_testament_bekanntgabe_geprueft: true
+      erbrecht_nicht_angenommen: true
+      erbrecht_inlandsfrist: true
+    kenntnis_datum: '2026-01-04'
+  spec_id: erbrecht_ausschlagung_inland
+  expect:
+    status: computed
+    text_key: computed
+    frist_ende: '2026-02-16'
+- id: PL-ERB-018
+  kind: deadline
+  title: Anzeigeausnahme
+  facts:
+    document_type: erwerbsanzeige
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      erbrecht_erwachsen_handlungsfaehig: true
+      erbrecht_keine_hemmung: true
+      erbrecht_kenntnis_unstreitig: true
+      erbrecht_deutsches_recht: true
+      erbrecht_erwerbskenntnis_bestaetigt: true
+      erbrecht_anzeigepflicht_bestaetigt: true
+      erbrecht_30_3_ausnahme_ausgeschlossen: true
+      erbrecht_keine_sonderzuwendung: true
+      erbrecht_30_3_ausnahme: true
+    kenntnis_datum: '2026-01-31'
+  spec_id: erbrecht_erwerbsanzeige
+  expect:
+    status: missing_input
+    text_key: missing_input
+- id: PL-FIND-frist_pruefen
+  kind: finding
+  expect:
+    category: frist_pruefen
+    category_source: ergebnis
+  ergebnis: 'Vorläufige Einordnung: Frist prüfen.'
+- id: PL-FIND-erbquote_pruefen
+  kind: finding
+  expect:
+    category: erbquote_pruefen
+    category_source: ergebnis
+  ergebnis: 'Vorläufige Einordnung: Erbquote prüfen.'
+- id: PL-FIND-steuer_pruefen
+  kind: finding
+  expect:
+    category: steuer_pruefen
+    category_source: ergebnis
+  ergebnis: 'Vorläufige Einordnung: Steuer prüfen.'
+- id: PL-FIND-einordnung_offen
+  kind: finding
+  expect:
+    category: einordnung_offen
+    category_source: ergebnis
+  ergebnis: 'Vorläufige Einordnung: Einordnung offen.'

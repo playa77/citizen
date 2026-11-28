@@ -1,0 +1,82 @@
+selection:
+  no_deadline: beratung_vorbereitung
+  open:
+    default: beratung_vorbereitung
+  lapsed:
+    default: beratung_vorbereitung
+slots: []
+templates:
+  pflichtteil_auskunft:
+    title: 'Pflichtteil: Auskunftsersuchen vorbereiten'
+    uses_slots: true
+    parts:
+    - text: 'Entwurf – nur für die eigene Angelegenheit, vor Verwendung prüfen lassen.
+
+        {absender}
+
+        [BITTE PRÜFEN: eigene Rolle, belegte Tatsachen, Datum und erforderliche Unterlagen.]
+
+        An [BITTE PRÜFEN: auskunftspflichtige Person und Anschrift]
+
+        §2314 BGB: [BITTE PRÜFEN: Berechtigung und Voraussetzungen; ich bitte um Auskunft zum Nachlassbestand
+        und erforderliche Wertermittlung.]
+
+        [BITTE PRÜFEN: Nachlassverzeichnis, konkret erforderliche Belege und Umfang; keine unbekannten
+        Vermögenswerte behaupten.]
+
+        Dieses Auskunftsersuchen hemmt die Verjährung nicht. Ordentliche Pflichtteilsansprüche und Ansprüche
+        gegen Beschenkte (§2332 BGB) getrennt prüfen lassen. Dieses Blatt versendet nichts und wahrt keine
+        Frist.
+
+        '
+  ausschlagung_vorbereitung:
+    title: 'Ausschlagung: Vorbereitung für Gericht oder Notariat'
+    uses_slots: true
+    parts:
+    - text: 'Entwurf – nur für die eigene Angelegenheit, vor Verwendung prüfen lassen.
+
+        {absender}
+
+        [BITTE PRÜFEN: eigene Rolle, belegte Tatsachen, Datum und erforderliche Unterlagen.]
+
+        Dies ist keine Ausschlagungserklärung. Es ist nur ein Vorbereitungsblatt für Nachlassgericht oder
+        Notariat.
+
+        [BITTE PRÜFEN: Kenntnis von Anfall und Berufungsgrund, gegebenenfalls Bekanntgabe einer Verfügung,
+        Auslandsbezug, Geschäftsfähigkeit, Annahme und Vertretung.]
+
+        Die Erklärung muss in vorgeschriebener Form gegenüber dem Nachlassgericht erfolgen: zur Niederschrift
+        oder öffentlich beglaubigt (notariell vorbereiten lassen). Zuständigkeit und rechtzeitig wirksamen
+        Eingang prüfen. Ein Termin allein wahrt die Frist nicht. Eine einfache E-Mail ersetzt die Form
+        nicht.
+
+        [BITTE PRÜFEN: Stelle, Form, Frist, Übermittlung und rechtzeitigen nachweisbaren Eingang persönlich
+        fachlich klären.]
+
+        Dieses Blatt betrifft nur eine mögliche Ausschlagung. Es ist keine Erwerbsanzeige beim Finanzamt.
+        Eine angezeigte Steuerfrist muss gesondert mit befugter Steuerberatung geklärt werden.
+
+        '
+  beratung_vorbereitung:
+    title: 'Eigene Angelegenheit: Beratung vorbereiten'
+    uses_slots: true
+    parts:
+    - text: 'Entwurf – neutrales Vorbereitungsblatt für die eigene Angelegenheit.
+
+        {absender}
+
+        [BITTE PRÜFEN: eigenes Anliegen und Rolle; zutreffendes Thema, erforderliche Unterlagen und sichere
+        zuständige Stelle.]
+
+        [BITTE PRÜFEN: getrennt belegte Kenntnisdaten, anwendbare Fristen, Form und rechtzeitigen wirksamen
+        Eingang.]
+
+        Dieses Blatt stellt keine Ansprüche fest, erklärt keine Ausschlagung und ist keine Erwerbsanzeige.
+        Ausschlagung beim Nachlassgericht und steuerliche Anzeige beim Finanzamt sind verschiedene Vorgänge
+        mit getrennten Voraussetzungen. Ein Termin allein oder dieses Blatt wahrt keine Frist. Es reicht
+        nichts ein und versendet nichts.
+
+        [BITTE PRÜFEN: rasch geeignete rechtliche, notarielle oder befugte steuerliche Hilfe wählen; Frist
+        und erforderliche Form persönlich klären.]
+
+        '

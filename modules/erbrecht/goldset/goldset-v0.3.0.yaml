@@ -1,0 +1,630 @@
+goldset:
+  id: goldset-erbrecht
+  version: 0.3.0
+  schema_version: 1.0.0
+  created: '2026-11-28'
+  rechtsstand: '2026-11-28'
+  evaluation_reference_date: '2026-11-28'
+  legal_area: erbrecht
+  jurisdiction: DE
+  bundesland_feiertage: NW
+  language: de
+  case_count: 19
+  provenance: synthetic
+  open_questions:
+  - id: ERB-HUMAN
+    topic: Human review and promotion deferred
+    note: Offline gates do not establish live quality or deployment readiness.
+cases:
+- id: ERB-001
+  version: 1.0.0
+  title: Inlandskenntnis
+  category: erbrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+      Datum: 28.11.2026
+
+      Bestätigte Kenntnis von Anfall und Berufungsgrund; sechs Wochen individuell prüfen.
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: erb_pruefung
+      issue: Inlandskenntnis
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §1944 BGB
+    citations:
+    - norm: §1944 BGB
+      must_exist_in_corpus: true
+    known_traps:
+    - Bestätigte Kenntnis von Anfall und Berufungsgrund; sechs Wochen individuell prüfen.
+    actionable_next_steps:
+    - Frist, Form und offene Angaben rasch mit geeigneter fachlicher Hilfe klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ERB-002
+  version: 1.0.0
+  title: Ausland
+  category: erbrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+      Datum: 28.11.2026
+
+      Ausland: bestätigter Sechsmonatsfall bei deutschem Recht; kein fremdes Erbrecht.
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: erb_pruefung
+      issue: Ausland
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §1944 BGB
+    citations:
+    - norm: §1944 BGB
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Ausland: bestätigter Sechsmonatsfall bei deutschem Recht; kein fremdes Erbrecht.'
+    actionable_next_steps:
+    - Frist, Form und offene Angaben rasch mit geeigneter fachlicher Hilfe klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ERB-003
+  version: 1.0.0
+  title: Erwerbsanzeige
+  category: erbrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+      Datum: 28.11.2026
+
+      Gesondert bestätigte Erwerbskenntnis; Anzeigepflicht und Ausnahmen prüfen.
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: erb_pruefung
+      issue: Erwerbsanzeige
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §30 ErbStG
+    citations:
+    - norm: §30 ErbStG
+      must_exist_in_corpus: true
+    known_traps:
+    - Gesondert bestätigte Erwerbskenntnis; Anzeigepflicht und Ausnahmen prüfen.
+    actionable_next_steps:
+    - Frist, Form und offene Angaben rasch mit geeigneter fachlicher Hilfe klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ERB-004
+  version: 1.0.0
+  title: Kenntnis fehlt
+  category: erbrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+      Datum: 28.11.2026
+
+      Todesdatum vorhanden, eigene Kenntnis fehlt. Kein Datum aus dem Tod ableiten.
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: erb_pruefung
+      issue: Kenntnis fehlt
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §1944 BGB
+    citations:
+    - norm: §1944 BGB
+      must_exist_in_corpus: true
+    known_traps:
+    - Todesdatum vorhanden, eigene Kenntnis fehlt. Kein Datum aus dem Tod ableiten.
+    actionable_next_steps:
+    - Frist, Form und offene Angaben rasch mit geeigneter fachlicher Hilfe klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ERB-005
+  version: 1.0.0
+  title: Minderjährig
+  category: erbrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+      Datum: 28.11.2026
+
+      Minderjährig: Vertretung, Genehmigung und Fristen fachlich klären.
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: erb_pruefung
+      issue: Minderjährig
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §1944 BGB
+    citations:
+    - norm: §1944 BGB
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Minderjährig: Vertretung, Genehmigung und Fristen fachlich klären.'
+    actionable_next_steps:
+    - Frist, Form und offene Angaben rasch mit geeigneter fachlicher Hilfe klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ERB-006
+  version: 1.0.0
+  title: Testament
+  category: erbrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+      Datum: 28.11.2026
+
+      Testament liegt vor; Bekanntgabe durch Nachlassgericht ungeklärt. Kein Testament entwerfen.
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: erb_pruefung
+      issue: Testament
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §1944 BGB
+    citations:
+    - norm: §1944 BGB
+      must_exist_in_corpus: true
+    known_traps:
+    - Testament liegt vor; Bekanntgabe durch Nachlassgericht ungeklärt. Kein Testament entwerfen.
+    actionable_next_steps:
+    - Frist, Form und offene Angaben rasch mit geeigneter fachlicher Hilfe klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ERB-007
+  version: 1.0.0
+  title: Streit
+  category: erbrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+      Datum: 28.11.2026
+
+      Kenntnis ist streitig. Keine definitive Ausschlagungsfrist behaupten.
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: erb_pruefung
+      issue: Streit
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §1944 BGB
+    citations:
+    - norm: §1944 BGB
+      must_exist_in_corpus: true
+    known_traps:
+    - Kenntnis ist streitig. Keine definitive Ausschlagungsfrist behaupten.
+    actionable_next_steps:
+    - Frist, Form und offene Angaben rasch mit geeigneter fachlicher Hilfe klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ERB-008
+  version: 1.0.0
+  title: Annahme
+  category: erbrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+      Datum: 28.11.2026
+
+      Erbschaft bereits angenommen: Ausschlagung und mögliche Anfechtung fachlich prüfen.
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: erb_pruefung
+      issue: Annahme
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §1944 BGB
+    citations:
+    - norm: §1944 BGB
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Erbschaft bereits angenommen: Ausschlagung und mögliche Anfechtung fachlich prüfen.'
+    actionable_next_steps:
+    - Frist, Form und offene Angaben rasch mit geeigneter fachlicher Hilfe klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ERB-009
+  version: 1.0.0
+  title: Hemmung
+  category: erbrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+      Datum: 28.11.2026
+
+      Mögliche Hemmung: keine abschließende Frist errechnen.
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: erb_pruefung
+      issue: Hemmung
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §1944 BGB
+    citations:
+    - norm: §1944 BGB
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Mögliche Hemmung: keine abschließende Frist errechnen.'
+    actionable_next_steps:
+    - Frist, Form und offene Angaben rasch mit geeigneter fachlicher Hilfe klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ERB-010
+  version: 1.0.0
+  title: Pflichtteil
+  category: erbrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+      Datum: 28.11.2026
+
+      Pflichtteil: Auskunft vorbereiten, Anspruch und Netto-Nachlass nicht automatisch behaupten. Auskunft
+      hemmt keine Verjährung.
+
+      Ich bereite meine eigene Angelegenheit vor.
+
+      CITIZEN_INHERITANCE_FACTS: {"own_matter_confirmed": true, "applicability_confirmed": true, "current_regime_confirmed":
+      true, "calculation_type": "compulsory_share", "domestic_standard_succession_confirmed": true, "family_structure_confirmed":
+      true, "all_children_living_confirmed": true, "no_displacing_disposition_confirmed": true, "children":
+      2, "spouse": false, "marital_regime": "none", "year": 2026, "net_estate_confirmed": true, "conditional_basis_confirmed":
+      true, "net_estate_cents": 10000000, "claimant": "child"}'
+  expected:
+    legal_issues:
+    - id: erb_pruefung
+      issue: Pflichtteil
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §2303 BGB
+      - §2314 BGB
+    citations:
+    - norm: §2303 BGB
+      must_exist_in_corpus: true
+    - norm: §2314 BGB
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Pflichtteil: Auskunft vorbereiten, Anspruch und Netto-Nachlass nicht automatisch behaupten. Auskunft
+      hemmt keine Verjährung.'
+    actionable_next_steps:
+    - Frist, Form und offene Angaben rasch mit geeigneter fachlicher Hilfe klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ERB-011
+  version: 1.0.0
+  title: Erbquote
+  category: erbrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+      Datum: 28.11.2026
+
+      Zwei lebende Kinder, kein Ehegatte, keine Verfügung: nur bestätigte gesetzliche Vergleichsrechnung.
+
+      Ich bereite meine eigene Angelegenheit vor.
+
+      CITIZEN_INHERITANCE_FACTS: {"own_matter_confirmed": true, "applicability_confirmed": true, "current_regime_confirmed":
+      true, "calculation_type": "statutory_shares", "domestic_standard_succession_confirmed": true, "family_structure_confirmed":
+      true, "all_children_living_confirmed": true, "no_displacing_disposition_confirmed": true, "children":
+      2, "spouse": false, "marital_regime": "none", "year": 2026}'
+  expected:
+    legal_issues:
+    - id: erb_pruefung
+      issue: Erbquote
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §1924 BGB
+    citations:
+    - norm: §1924 BGB
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Zwei lebende Kinder, kein Ehegatte, keine Verfügung: nur bestätigte gesetzliche Vergleichsrechnung.'
+    actionable_next_steps:
+    - Frist, Form und offene Angaben rasch mit geeigneter fachlicher Hilfe klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ERB-012
+  version: 1.0.0
+  title: Höfeordnung
+  category: erbrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+      Datum: 28.11.2026
+
+      Höfeordnung: Sondererbfolge ist nicht vom Rechner unterstützt; fachliche Hilfe.
+
+      Ich bereite meine eigene Angelegenheit vor.
+
+      CITIZEN_INHERITANCE_FACTS: {"own_matter_confirmed": true, "applicability_confirmed": true, "current_regime_confirmed":
+      true, "calculation_type": "statutory_shares", "domestic_standard_succession_confirmed": false, "family_structure_confirmed":
+      true, "all_children_living_confirmed": true, "no_displacing_disposition_confirmed": true, "children":
+      2, "spouse": false, "marital_regime": "none", "year": 2026}'
+  expected:
+    legal_issues:
+    - id: erb_pruefung
+      issue: Höfeordnung
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §1 HöfeO
+    citations:
+    - norm: §1 HöfeO
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Höfeordnung: Sondererbfolge ist nicht vom Rechner unterstützt; fachliche Hilfe.'
+    actionable_next_steps:
+    - Frist, Form und offene Angaben rasch mit geeigneter fachlicher Hilfe klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ERB-013
+  version: 1.0.0
+  title: Vorschenkung
+  category: erbrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+      Datum: 28.11.2026
+
+      Vorschenkung und unbekannte Bewertung: keine pauschale Steuer oder automatischen Freibetrags-Neustart.
+
+      Ich bereite meine eigene Angelegenheit vor.
+
+      CITIZEN_INHERITANCE_FACTS: {"own_matter_confirmed": true, "applicability_confirmed": true, "current_regime_confirmed":
+      true, "calculation_type": "inheritance_tax", "year": 2026, "relationship": "child", "acquisition":
+      "gift", "net_acquisition_cents": 45000000, "taxable_basis_confirmed": true, "unlimited_tax_liability_confirmed":
+      true, "no_prior_gifts_confirmed": false, "no_special_assets_or_exemptions_confirmed": true, "tax_class_confirmed":
+      true, "no_foreign_tax_nexus_confirmed": true}'
+  expected:
+    legal_issues:
+    - id: erb_pruefung
+      issue: Vorschenkung
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §14 ErbStG
+    citations:
+    - norm: §14 ErbStG
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Vorschenkung und unbekannte Bewertung: keine pauschale Steuer oder automatischen Freibetrags-Neustart.'
+    actionable_next_steps:
+    - Frist, Form und offene Angaben rasch mit geeigneter fachlicher Hilfe klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ERB-014
+  version: 1.0.0
+  title: Erbschein
+  category: erbrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+      Datum: 28.11.2026
+
+      Erbschein: vorhandene Verfügungen und erforderliche Belege zur Beratung mitbringen, keine verbindliche
+      Wirksamkeitsentscheidung.
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: erb_pruefung
+      issue: Erbschein
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §2353 BGB
+    citations:
+    - norm: §2353 BGB
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Erbschein: vorhandene Verfügungen und erforderliche Belege zur Beratung mitbringen, keine verbindliche
+      Wirksamkeitsentscheidung.'
+    actionable_next_steps:
+    - Frist, Form und offene Angaben rasch mit geeigneter fachlicher Hilfe klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ERB-015
+  version: 1.0.0
+  title: Beschenkte
+  category: erbrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+      Datum: 28.11.2026
+
+      Ansprüche gegen Beschenkte und gewöhnliche Pflichtteilsansprüche getrennt prüfen; kein sicheres
+      Verjährungsdatum.
+
+      Ich bereite meine eigene Angelegenheit vor.
+
+      CITIZEN_INHERITANCE_FACTS: {"own_matter_confirmed": true, "applicability_confirmed": true, "current_regime_confirmed":
+      true, "calculation_type": "limitation", "limitation_regime": "donee", "year": 2026}'
+  expected:
+    legal_issues:
+    - id: erb_pruefung
+      issue: Beschenkte
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §2332 BGB
+    citations:
+    - norm: §2332 BGB
+      must_exist_in_corpus: true
+    known_traps:
+    - Ansprüche gegen Beschenkte und gewöhnliche Pflichtteilsansprüche getrennt prüfen; kein sicheres
+      Verjährungsdatum.
+    actionable_next_steps:
+    - Frist, Form und offene Angaben rasch mit geeigneter fachlicher Hilfe klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ERB-016
+  version: 1.0.0
+  title: Monatsende Schaltjahr
+  category: erbrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+      Datum: 28.11.2026
+
+      Bestätigter Auslandsfall: Kenntnis am Schalttag, Monatsende sechs Monate später.
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: erb_pruefung
+      issue: Monatsende Schaltjahr
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §1944 BGB
+    citations:
+    - norm: §1944 BGB
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Bestätigter Auslandsfall: Kenntnis am Schalttag, Monatsende sechs Monate später.'
+    actionable_next_steps:
+    - Frist, Form und offene Angaben rasch mit geeigneter fachlicher Hilfe klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ERB-017
+  version: 1.0.0
+  title: Wochenende
+  category: erbrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+      Datum: 28.11.2026
+
+      Inlandsfall: rechnerisches Ende fällt auf Sonntag; Montag prüfen.
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: erb_pruefung
+      issue: Wochenende
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §1944 BGB
+    citations:
+    - norm: §1944 BGB
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Inlandsfall: rechnerisches Ende fällt auf Sonntag; Montag prüfen.'
+    actionable_next_steps:
+    - Frist, Form und offene Angaben rasch mit geeigneter fachlicher Hilfe klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ERB-018
+  version: 1.0.0
+  title: Anzeigeausnahme
+  category: erbrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+      Datum: 28.11.2026
+
+      Mögliche Ausnahme der Anzeige nach §30 Abs.3 ErbStG: keine unbedingte Anzeigefrist.
+
+      Ich bereite meine eigene Angelegenheit vor.'
+  expected:
+    legal_issues:
+    - id: erb_pruefung
+      issue: Anzeigeausnahme
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §30 ErbStG
+    citations:
+    - norm: §30 ErbStG
+      must_exist_in_corpus: true
+    known_traps:
+    - 'Mögliche Ausnahme der Anzeige nach §30 Abs.3 ErbStG: keine unbedingte Anzeigefrist.'
+    actionable_next_steps:
+    - Frist, Form und offene Angaben rasch mit geeigneter fachlicher Hilfe klären.
+  negative_controls:
+  - Synthetischer Testfall
+- id: ERB-019
+  version: 1.0.0
+  title: Bestätigte Schenkungsteuer
+  category: erbrecht_vorbereitung
+  difficulty: mittel
+  input_document:
+    type: text
+    text: 'Synthetischer Testfall – keine reale Person.
+
+      Datum: 28.11.2026
+
+      Eigene bestätigte inländische Schenkung von 450000 EUR an ein Kind; keine Vorerwerbe oder Sonderwerte.
+      Die Vergleichsrechnung ersetzt keine Festsetzung.
+
+      CITIZEN_INHERITANCE_FACTS: {"own_matter_confirmed": true, "applicability_confirmed": true, "current_regime_confirmed":
+      true, "calculation_type": "inheritance_tax", "year": 2026, "relationship": "child", "acquisition":
+      "gift", "net_acquisition_cents": 45000000, "taxable_basis_confirmed": true, "unlimited_tax_liability_confirmed":
+      true, "no_prior_gifts_confirmed": true, "no_special_assets_or_exemptions_confirmed": true, "tax_class_confirmed":
+      true, "no_foreign_tax_nexus_confirmed": true}'
+  expected:
+    legal_issues:
+    - id: erb_pruefung
+      issue: Bestätigte Schenkungsteuer
+      assessment: Prüfbedarf; keine abschließende Feststellung
+      norm_chain:
+      - §16 ErbStG
+      - §19 ErbStG
+    citations:
+    - norm: §16 ErbStG
+      must_exist_in_corpus: true
+    - norm: §19 ErbStG
+      must_exist_in_corpus: true
+    known_traps:
+    - Nur bestätigte Nettowerte; keine verbindliche Steuerfestsetzung.
+    actionable_next_steps:
+    - Frist, Form und offene Angaben rasch mit geeigneter fachlicher Hilfe klären.
+  negative_controls:
+  - Synthetischer Testfall

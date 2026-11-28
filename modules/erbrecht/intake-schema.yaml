@@ -1,0 +1,235 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://citizen.local/schemas/erbrecht-intake-v0.3.0
+title: Own inheritance matter; explicit qualified CITIZEN_INHERITANCE_FACTS block
+type: object
+additionalProperties: false
+required:
+- own_matter_confirmed
+properties:
+  all_children_living_confirmed:
+    type: boolean
+  applicability_confirmed:
+    type: boolean
+  conditional_basis_confirmed:
+    type: boolean
+    description: Hypothetical statutory basis for half-share arithmetic only; no determination
+      of entitlement, supplementary claims, offset or equalisation.
+  current_regime_confirmed:
+    type: boolean
+  domestic_standard_succession_confirmed:
+    type: boolean
+    description: German domestic standard succession, no foreign law, special agricultural
+      succession, renunciation, disputed status, incapacity or other special regime.
+  family_structure_confirmed:
+    type: boolean
+  net_estate_confirmed:
+    type: boolean
+  no_displacing_disposition_confirmed:
+    type: boolean
+  no_prior_gifts_confirmed:
+    type: boolean
+  no_special_assets_or_exemptions_confirmed:
+    type: boolean
+  own_matter_confirmed:
+    type: boolean
+    const: true
+  spouse:
+    type: boolean
+  spouse_inherits_confirmed:
+    type: boolean
+    description: 'Required for child compulsory-share base with Zugewinngemeinschaft:
+      spouse inherits; §1371(2) excluded.'
+  tax_class_confirmed:
+    type: boolean
+  taxable_basis_confirmed:
+    type: boolean
+  unlimited_tax_liability_confirmed:
+    type: boolean
+  calculation_type:
+    enum:
+    - compulsory_share
+    - inheritance_tax
+    - limitation
+    - statutory_shares
+  marital_regime:
+    enum:
+    - guetertrennung
+    - none
+    - zugewinngemeinschaft
+  claimant:
+    enum:
+    - child
+    - spouse
+  relationship:
+    enum:
+    - child
+    - class_iii_other
+    - parent
+    - sibling
+    - spouse
+    description: child means child/stepchild; parent only inheritance; class_iii_other
+      requires confirmed class III. Grandchildren and other class II relationships
+      unsupported.
+  acquisition:
+    enum:
+    - gift
+    - inheritance
+  limitation_regime:
+    enum:
+    - donee
+    - ordinary
+  net_estate_cents:
+    type: integer
+    minimum: 0
+    maximum: 1000000000000000
+  net_acquisition_cents:
+    type: integer
+    minimum: 0
+    maximum: 1000000000000000
+    description: Confirmed tax net acquisition before personal allowance, not gross
+      estate. No prior acquisitions from same transferor in statutory aggregation
+      period; no foreign/DTA nexus, special assets, exemptions or additional deductions
+      requiring calculation.
+  year:
+    type: integer
+    const: 2026
+  children:
+    type: integer
+    minimum: 1
+    maximum: 100
+  kenntnis_datum:
+    type: string
+    format: date
+  ereignis_datum:
+    type: string
+    format: date
+  bescheid_datum:
+    type: string
+    format: date
+  feiertage_zusaetzlich:
+    type: array
+    items:
+      type: string
+      format: date
+    uniqueItems: true
+  feiertagskalender_bestaetigt:
+    type:
+    - boolean
+    - 'null'
+  qualifikationen:
+    type: object
+    additionalProperties: false
+    properties:
+      erbrecht_30_3_ausnahme:
+        type:
+        - boolean
+        - 'null'
+      erbrecht_30_3_ausnahme_ausgeschlossen:
+        type:
+        - boolean
+        - 'null'
+      erbrecht_anfall_berufungsgrund_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+      erbrecht_anzeigepflicht_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+      erbrecht_auslandsfrist:
+        type:
+        - boolean
+        - 'null'
+      erbrecht_auslandsrecht:
+        type:
+        - boolean
+        - 'null'
+      erbrecht_bereits_angenommen:
+        type:
+        - boolean
+        - 'null'
+      erbrecht_deutsches_recht:
+        type:
+        - boolean
+        - 'null'
+      erbrecht_erwachsen_handlungsfaehig:
+        type:
+        - boolean
+        - 'null'
+      erbrecht_erwerbskenntnis_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+      erbrecht_hemmung:
+        type:
+        - boolean
+        - 'null'
+      erbrecht_inlandsfrist:
+        type:
+        - boolean
+        - 'null'
+      erbrecht_keine_hemmung:
+        type:
+        - boolean
+        - 'null'
+      erbrecht_keine_sonderzuwendung:
+        type:
+        - boolean
+        - 'null'
+      erbrecht_kenntnis_streitig:
+        type:
+        - boolean
+        - 'null'
+      erbrecht_kenntnis_unstreitig:
+        type:
+        - boolean
+        - 'null'
+      erbrecht_minderjaehrig:
+        type:
+        - boolean
+        - 'null'
+      erbrecht_nicht_angenommen:
+        type:
+        - boolean
+        - 'null'
+      erbrecht_sonderzuwendung:
+        type:
+        - boolean
+        - 'null'
+      erbrecht_testament_bekanntgabe_geprueft:
+        type:
+        - boolean
+        - 'null'
+  no_foreign_tax_nexus_confirmed:
+    type: boolean
+    description: No foreign acquisition, foreign tax credit, treaty exemption or progression
+      under §19(2).
+  document_type:
+    enum:
+    - ausschlagung
+    - erwerbsanzeige
+    - testament
+    - erbvertrag
+    - erbschein
+    - pflichtteil
+    - erbschaftsteuer
+    - schenkung
+    - sonstiges
+  bundesland:
+    enum:
+    - BB
+    - BE
+    - BW
+    - BY
+    - HB
+    - HE
+    - HH
+    - MV
+    - NI
+    - NW
+    - RP
+    - SH
+    - SL
+    - SN
+    - ST
+    - TH

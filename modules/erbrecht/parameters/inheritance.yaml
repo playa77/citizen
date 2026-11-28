@@ -1,0 +1,68 @@
+parameters:
+- key: inheritance_rules
+  value_json:
+    year: 2026
+    spouse_community: 1/2
+    spouse_separation: 1/4
+    compulsory_factor: 1/2
+    rounding_eur: 100
+    classes:
+      spouse: 1
+      child: 1
+      parent: 1
+      sibling: 2
+      class_iii_other: 3
+    allowances_eur:
+      spouse: 500000
+      child: 400000
+      parent: 100000
+      sibling: 20000
+      class_iii_other: 20000
+    bands:
+    - - 75000
+      - - 7
+        - 15
+        - 30
+    - - 300000
+      - - 11
+        - 20
+        - 30
+    - - 600000
+      - - 15
+        - 25
+        - 30
+    - - 6000000
+      - - 19
+        - 30
+        - 30
+    - - 13000000
+      - - 23
+        - 35
+        - 50
+    - - 26000000
+      - - 27
+        - 40
+        - 50
+    - - null
+      - - 30
+        - 43
+        - 50
+  unit: rules
+  valid_from: 2026-01-01
+  valid_to: 2026-12-31
+  review_status: proposed
+  basis: §§1924,1931,1371,2303 BGB; §§10,15,16,19 ErbStG
+  notes: '{"retrieved_on": "2026-11-28", "sources": ["https://www.gesetze-im-internet.de/bgb/__1924.html",
+    "https://www.gesetze-im-internet.de/bgb/__1931.html", "https://www.gesetze-im-internet.de/bgb/__1371.html",
+    "https://www.gesetze-im-internet.de/bgb/__2303.html", "https://www.gesetze-im-internet.de/erbstg_1974/__10.html",
+    "https://www.gesetze-im-internet.de/erbstg_1974/__14.html", "https://www.gesetze-im-internet.de/erbstg_1974/__15.html",
+    "https://www.gesetze-im-internet.de/erbstg_1974/__16.html", "https://www.gesetze-im-internet.de/erbstg_1974/__19.html"],
+    "quotes": ["Kinder erben zu gleichen Teilen.", "Hälfte des Wertes des gesetzlichen
+    Erbteils", "auf volle 100 Euro nach unten abgerundet"], "coverage": "2026 bounded
+    domestic living-child subset; no representation. No spouse compulsory share in
+    Zugewinngemeinschaft. Tax no prior gifts/special exemptions/assets; supplied net
+    tax basis before personal allowance. Parameters proposed pending human review;
+    official verification recorded in sources/. Primary statutes verified 2026-11-28;
+    see sources/verification-2026-11-28.md and sources/snapshots-2026-11-28.json.
+    No foreign treaty/progression regime.", "verification": "sources/verification-2026-11-28.md;
+    sources/snapshots-2026-11-28.json"}'

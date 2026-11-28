@@ -103,6 +103,13 @@ direction permits backend step 2 to proceed (D-069, backend continuation directi
   Limits and verification: [D-079](docs/decisions/D-079-wp137-tax-implementation.md).
   Third-party assistance, unsupported regimes/years, human promotion, deployed
   corpus population and live quality remain unsupported or pending as documented.
+- [x] WP-138 experimental backend implementation: `erbrecht` 0.3.0,
+  core 3.13.0/module API 3.11. Qualified knowledge dates, bounded domestic shares,
+  conditional compulsory-share/2026 tax arithmetic and guarded preparation with
+  `schenkungsrecht` alias retained. Ordinary/donee limitation remains information-only.
+  Limits and verification: [D-080](docs/decisions/D-080-wp138-inheritance-implementation.md).
+  Unsupported families/regimes, human promotion, deployed corpus population and
+  live quality remain unavailable or pending as documented.
 - [ ] With the backend prerequisite complete and continuation approved, implement the remaining modules in the
   [module catalog](docs/module-catalog.md). Its queue describes implementation
   sequencing, not startup defaults or preselection. Keep the existing

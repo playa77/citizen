@@ -1,12 +1,8 @@
-# Stage prompt profile of module `erbrecht` (WP-93; ARCHITECTURE.md § 3.2).
-# Rendered by the core stage templates in app/services/prompts.py.
-# Extracted verbatim from the v2.0.0 AreaProfile in that file; prompt set 3.0.0
-# added norm anchors to issue_terms (search hints for the triage stage) and
-# result_categories (docs/prompt-upgrade-proposal.md, P-03/P-04).
-
 display_name: deutsches Erbrecht und Erbschaftsteuerrecht
 statutes: insbesondere BGB (Erbrecht), ErbStG, Höfeordnung, Schenkungsrecht und FamFG für Erbschaftsverfahren
-document_examples: eines Testaments, eines Erbvertrags, eines Erbscheinsantrags, eines Finanzamtsbescheids zur Erbschaftsteuer, eines Schreibens des Nachlassgerichts oder eines Familienrechtsstreits mit erbrechtlichen Bezügen
+document_examples: eines Testaments, eines Erbvertrags, eines Erbscheinsantrags, eines Finanzamtsbescheids
+  zur Erbschaftsteuer, eines Schreibens des Nachlassgerichts oder eines Familienrechtsstreits mit erbrechtlichen
+  Bezügen
 issue_terms:
 - gesetzliche Erbfolge (§ 1924 BGB)
 - Testamentsauslegung (§ 2084 BGB)
@@ -20,13 +16,17 @@ issue_terms:
 - Höfeordnung
 - Hofübergabe (§ 17 HöfeO)
 formal_examples: Testamentsform, Eröffnungstermin, Anfechtungsfrist
-material_examples: Erbquote, Pflichtteil, Freibetrag, Steuerklasse, Bewertung landwirtschaftlicher Betriebe
-answerable_with: deutschem Erbrecht, Erbschaftsteuerrecht oder Schenkungsrecht (insbesondere BGB, ErbStG, Höfeordnung, FamFG)
+material_examples: Quellengebundene Vorbereitung anhand vorhandener Dokumente; keine Testamentserrichtung,
+  keine erfundene Erbquote oder Steuerberechnung. Unbestätigte Tatsachen als [BITTE PRÜFEN]. Rechner nur
+  mit ausdrücklich bestätigtem CITIZEN_INHERITANCE_FACTS-Block verwenden. Bei Streit, Minderjährigkeit,
+  Ausland, Höfeordnung oder fehlenden Angaben fachliche Hilfe; keine sichere Frist behaupten. Todesdatum
+  ist nicht automatisch Kenntnisdatum. Auskunft hemmt keine Verjährung. Ausschlagungsblatt ist nur Vorbereitung,
+  keine wirksame Erklärung.
+answerable_with: deutschem Erbrecht, Erbschaftsteuerrecht oder Schenkungsrecht (insbesondere BGB, ErbStG,
+  Höfeordnung, FamFG)
 hierarchy_example: BGB > § 1922
 adversary_examples: Miterben, Pflichtteilsberechtigte, das Finanzamt oder das Nachlassgericht
-# Closed vocabulary for the first sentence of "ergebnis" ("Begriff – Definition");
-# the core appends "Einordnung offen" (prompt set 3.0.0).
 result_categories:
-- Position voraussichtlich tragfähig – die Quellen stützen die Rechtsposition der betroffenen Person
-- Position teilweise tragfähig – die Quellen stützen nur einen Teil
-- Position voraussichtlich nicht tragfähig – die Quellen sprechen gegen die Rechtsposition
+- Frist prüfen – bestätigte Kenntnis, Form und rechtzeitigen Eingang prüfen
+- Erbquote prüfen – nur bestätigte unterstützte gesetzliche Familienkonstellation
+- Steuer prüfen – bestätigte Klasse und Werte; keine verbindliche Festsetzung

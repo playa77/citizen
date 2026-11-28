@@ -1,0 +1,143 @@
+{
+  "retrieved_on": "2026-11-28",
+  "snapshots": [
+    {
+      "id": "bgb1924",
+      "url": "https://www.gesetze-im-internet.de/bgb/__1924.html",
+      "sha256": "5d0dcecae4515e4302f98a0ff86c24e65d5116af5c7412284bd8c1f5de7d84ef",
+      "bytes": 3909
+    },
+    {
+      "id": "bgb1931",
+      "url": "https://www.gesetze-im-internet.de/bgb/__1931.html",
+      "sha256": "83849337101d3170ba735dd39ed347d1f2814472f2a69cd85739bfc9984c72c9",
+      "bytes": 4400
+    },
+    {
+      "id": "bgb1371",
+      "url": "https://www.gesetze-im-internet.de/bgb/__1371.html",
+      "sha256": "a47fa29ffcf37792465a382f8a9a1f90df2469eb3c21cffef687bbb1debd12f6",
+      "bytes": 4929
+    },
+    {
+      "id": "bgb2303",
+      "url": "https://www.gesetze-im-internet.de/bgb/__2303.html",
+      "sha256": "4c05e3f9d8e6a51d9046398c804b1f13e28a4456a3379bbba25f4e9d1043ceba",
+      "bytes": 3881
+    },
+    {
+      "id": "bgb2314",
+      "url": "https://www.gesetze-im-internet.de/bgb/__2314.html",
+      "sha256": "2885ffbb2a13c989a0124a31e5499a8297804103a2a630e71bd21ee5e6b3afe1",
+      "bytes": 3961
+    },
+    {
+      "id": "bgb1944",
+      "url": "https://www.gesetze-im-internet.de/bgb/__1944.html",
+      "sha256": "b1ff6c032b0fde72768f9ae0d650d51aa57efc6a6ea106d7ad97d8fba8fac993",
+      "bytes": 4080
+    },
+    {
+      "id": "bgb1945",
+      "url": "https://www.gesetze-im-internet.de/bgb/__1945.html",
+      "sha256": "b91ae203b3f63cbb1caf5bd0fdcaa077e481e562f3c697b83a0580b06e7b0f0d",
+      "bytes": 4034
+    },
+    {
+      "id": "bgb195",
+      "url": "https://www.gesetze-im-internet.de/bgb/__195.html",
+      "sha256": "db542b2a124f440ebcfad22129b7323809692e96cd4efd638dadfa6a23474ca1",
+      "bytes": 3454
+    },
+    {
+      "id": "bgb199",
+      "url": "https://www.gesetze-im-internet.de/bgb/__199.html",
+      "sha256": "1fad808afadae9631d82aa6b04ceae5bdd5bfa431b4d27470bc4b982a208c349",
+      "bytes": 5875
+    },
+    {
+      "id": "bgb2332",
+      "url": "https://www.gesetze-im-internet.de/bgb/__2332.html",
+      "sha256": "8df56b3972b7c122410201e87e47cf3877dd2ca32e9d3b55c22ed53e0ba8d7fd",
+      "bytes": 3780
+    },
+    {
+      "id": "bgb193",
+      "url": "https://www.gesetze-im-internet.de/bgb/__193.html",
+      "sha256": "12f3ef798d3860d2e0182fc9f7794ad00786109f6e83a8306dab111777d10c2d",
+      "bytes": 3751
+    },
+    {
+      "id": "erbstg14",
+      "url": "https://www.gesetze-im-internet.de/erbstg_1974/__14.html",
+      "sha256": "d3a44632d8e8dfaae19e3b1e1e778809ed3f59c1ec0f12b52fefb0b59db572c2",
+      "bytes": 5626
+    },
+    {
+      "id": "erbstg15",
+      "url": "https://www.gesetze-im-internet.de/erbstg_1974/__15.html",
+      "sha256": "0448b52b6681aaee25e700fed654f225c909402174ffda8ef45cfcf4b97d60c7",
+      "bytes": 7798
+    },
+    {
+      "id": "erbstg16",
+      "url": "https://www.gesetze-im-internet.de/erbstg_1974/__16.html",
+      "sha256": "5f569dd6266546b1dc4688eeaf03c265a3ca9eea7ce7d5ef384534cf1008fdec",
+      "bytes": 5743
+    },
+    {
+      "id": "erbstg19",
+      "url": "https://www.gesetze-im-internet.de/erbstg_1974/__19.html",
+      "sha256": "f73e7581b82713e61281caad3ee5674b588a309880992546175a71cc24a2c3a6",
+      "bytes": 9075
+    },
+    {
+      "id": "erbstg30",
+      "url": "https://www.gesetze-im-internet.de/erbstg_1974/__30.html",
+      "sha256": "931f8fc54f4cd551e1d4a762dc2cd55450ba4ccda0105fd38549399e97d006a1",
+      "bytes": 7388
+    },
+    {
+      "id": "erbstg10",
+      "url": "https://www.gesetze-im-internet.de/erbstg_1974/__10.html",
+      "sha256": "6f6228db704b399eab834fa5b444aaddc6a1c4e016c0ccd6bc6df2ed3f05bdf2",
+      "bytes": 12646
+    },
+    {
+      "id": "hoefeo",
+      "url": "https://www.gesetze-im-internet.de/h_feo/index.html",
+      "sha256": "dc4260ad3513565fb3933306d8f27b205d6bca94f295eeccca88d8f32af03259",
+      "bytes": 7872
+    },
+    {
+      "id": "hoefeo1",
+      "url": "https://www.gesetze-im-internet.de/h_feo/__1.html",
+      "sha256": "8c749ee57077f1ce67095a78e510001b2505590971ee07c466c292fe4b4bac34",
+      "bytes": 6386
+    },
+    {
+      "id": "bgb206",
+      "url": "https://www.gesetze-im-internet.de/bgb/__206.html",
+      "sha256": "17faacd87b4533752aafe62df673779e0d46d5510f2f00b3458154d1736cf4f6",
+      "bytes": 3574
+    },
+    {
+      "id": "bgb210",
+      "url": "https://www.gesetze-im-internet.de/bgb/__210.html",
+      "sha256": "d40127b87a55024af5af1b2d3360a04ea681fa16340c31d1e17a5e0c2333492f",
+      "bytes": 4073
+    },
+    {
+      "id": "ao108",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__108.html",
+      "sha256": "ce4e9dea16e026b397d192d5eea6d5734856e54b6406da60c3149b589a5bb0fc",
+      "bytes": 4614
+    },
+    {
+      "id": "bgb2353",
+      "url": "https://www.gesetze-im-internet.de/bgb/__2353.html",
+      "sha256": "d70e09e8b308d9ef59e762b8722b9717233907e03c37c5583e53bd510a55eacf",
+      "bytes": 3606
+    }
+  ]
+}

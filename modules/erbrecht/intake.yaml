@@ -1,12 +1,3 @@
-# Intake tables of module `erbrecht` (WP-93; ARCHITECTURE.md § 3.8).
-# `areas` is keyed by area key (module id or a legacy alias it owns, D-038):
-# `keywords` drive the keyword fallback of the intake interview,
-# `synonyms` map free-text LLM answers back onto the area key.
-# `order` ranks the area key in the global area-key order (WP-94: replaces
-# the former LEGAL_AREA_ALLOWED tuple; unique across all owners).
-# Extracted verbatim from the v2.0.0 hard-coded tables in
-# app/services/intake.py and app/api/routes/presets.py.
-
 areas:
   erbrecht:
     order: 20
@@ -41,7 +32,8 @@ areas:
 presets:
 - id: erbe-mit-testament
   name: Erbe mit Testament
-  description: 'Erbrecht mit letztwilliger Verfügung: Testamentsauslegung, Erbquote, Pflichtteil, Erbscheinsverfahren, Erbschaftsteuer-Freibeträge.'
+  description: 'Erbrecht mit letztwilliger Verfügung: Testamentsauslegung, Erbquote, Pflichtteil, Erbscheinsverfahren,
+    Erbschaftsteuer-Freibeträge.'
   legal_areas:
   - erbrecht
   typical_scenarios:
@@ -50,7 +42,8 @@ presets:
   - Wie berechnet sich die Erbschaftsteuer auf ein Haus?
 - id: erbe-mit-familie
   name: Erbe mit Familienkonflikt
-  description: 'Schnittstelle Erbrecht / Familienrecht: Erbfolge mit Scheidungsfolgen, Zugewinnausgleich im Nachlass, Ausgleichsansprüche zwischen Miterben.'
+  description: 'Schnittstelle Erbrecht / Familienrecht: Erbfolge mit Scheidungsfolgen, Zugewinnausgleich
+    im Nachlass, Ausgleichsansprüche zwischen Miterben.'
   legal_areas:
   - erbrecht
   - familienrecht
@@ -59,7 +52,8 @@ presets:
   - Mein Ex-Mann ist verstorben — steht mir ein Pflichtteil zu?
 - id: schenkung-zu-lebzeiten
   name: Schenkung zu Lebzeiten
-  description: 'Schenkungsrecht und Erbschaftsteuer: vorzeitige Vermögensübertragung, Freibeträge alle 10 Jahre, Anzeigepflichten beim Finanzamt, Rückforderungsrechte.'
+  description: 'Eigene Schenkung vorbereiten: bestätigte Steuerklasse, Bewertung, frühere Erwerbe und
+    Anzeigepflichten individuell prüfen; kein automatischer Zehnjahres-Neustart.'
   legal_areas:
   - schenkungsrecht
   - erbrecht
@@ -68,7 +62,8 @@ presets:
   - Welche Steuern fallen bei einer Schenkung an?
 - id: hofesuebergabe
   name: Höfeübergabe (Landwirtschaft)
-  description: 'Sondererbrecht der Höfeordnung: Hofesübergabe zu Lebzeiten, Abfindung weichender Erben, Bewertung nach Ertragswert, Zusammenhang mit Erbschaftsteuer.'
+  description: 'Sondererbrecht der Höfeordnung: Hofesübergabe zu Lebzeiten, Abfindung weichender Erben,
+    Bewertung nach Ertragswert, Zusammenhang mit Erbschaftsteuer.'
   legal_areas:
   - erbrecht
   - schenkungsrecht

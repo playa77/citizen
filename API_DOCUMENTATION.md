@@ -1376,7 +1376,7 @@ EUR-Lex ingestion preserves article identity and official provenance, and
 rejects empty/challenge/incomplete content. Offline parser fixtures and source
 inspection do not establish successful deployment ingestion, live inference
 quality or reviewed promotion. Human review remains deferred under D-071.
-Current disclaimer acknowledgement is `v3.9.0`; prompt set is `3.10.0`.
+Current disclaimer acknowledgement is `v3.10.0`; prompt set is `3.11.0`.
 
 
 
@@ -1426,7 +1426,7 @@ annex rules are versioned parameters, not a complete ingested corpus.
 Exact paragraph lookup matches hierarchy segments, so §1 cannot boost §10.
 No deployment ingestion, live inference or human promotion is established.
 
-Current disclaimer acknowledgement is `v3.9.0`; prompt set is `3.10.0`.
+Current disclaimer acknowledgement is `v3.10.0`; prompt set is `3.11.0`.
 
 ### WP-135 family implementation (core 3.10.0 / module API 3.8)
 
@@ -1483,7 +1483,7 @@ No Düsseldorfer Tabelle, income-group or self-retention data is bundled
 Drafts `pruefhinweise`, `auskunft`, `stellungnahme`, `uvg_vorbereitung` retain
 `[BITTE PRÜFEN]`, meet no deadline and send nothing automatically. Custody,
 contact and child welfare remain referral-first; minimise third-party data.
-Current disclaimer acknowledgement is `v3.9.0`; prompt set is `3.10.0`.
+Current disclaimer acknowledgement is `v3.10.0`; prompt set is `3.11.0`.
 Human review/promotion and live-inference quality remain pending (D-071).
 
 ### WP-136 residence/asylum preparation (core 3.11.0 / module API 3.9)
@@ -1554,7 +1554,7 @@ their existing `lang` parameter. Additional-language dates use ISO `YYYY-MM-DD`;
 The deterministic sentence/duty-of-care checks include these scripts and
 selected discouraging phrases; they do not replace fluent human review.
 
-Current disclaimer acknowledgement is `v3.9.0`; prompt set is `3.10.0`.
+Current disclaimer acknowledgement is `v3.10.0`; prompt set is `3.11.0`.
 
 The approved WP-136 safety supplement adds optional `excludes_confirmed` to
 module deadline specs. A true excluded fact rejects direct evaluation; dossier
@@ -1611,3 +1611,43 @@ or replace another remedy. Static copy is DE/EN/de-LS, review status draft.
 `estg`, `ao`, `solzg`, `fgo`, `stberg` are supported corpus types through guarded
 migration 023; parser tests do not establish deployment source population.
 Human review, promotion, live quality and GUI acceptance remain unverified.
+
+### WP-138 inheritance preparation (core 3.13.0 / module API 3.11)
+
+`erbrecht` remains experimental and retains `schenkungsrecht` as a legacy alias.
+Explicit selection is required; no module is preselected. Existing module-detail
+responses expose the confirmed-facts intake schema, dossier content and guarded
+preparation drafts through the existing contracts. No endpoint is added.
+
+The existing deadline library now implements `bgb_193` using the civil/state
+holiday calendar and explicitly confirmed local holidays. Inheritance rules use
+separately confirmed knowledge dates: ordinary six-week or qualified six-month
+Ausschlagung (§1944 BGB), and qualified three-month acquisition notification
+(§30 ErbStG). Document/death dates do not establish those triggers. Unsupported,
+contested, suspended, minor/incapacity and special regimes require individual
+review without a definitive date. Ordinary compulsory-share limitation and
+claims against donees (§2332 BGB) remain separate, information-only checks.
+
+The module's `inheritance_checks` calculator consumes only an explicit strict
+`CITIZEN_INHERITANCE_FACTS:` JSON block from source text for pipeline cross-checks.
+Model assertions cannot establish confirmations. It provides bounded 2026
+statutory-share checks for living children without representation, with no spouse
+or a confirmed supported marital regime; conditional compulsory-share arithmetic;
+and bounded ErbStG allowance/class/rate arithmetic. Unsupported succession,
+foreign/special assets, unresolved valuation, prior gifts or tax exceptions
+produce unavailable results rather than default assumptions. This is not a
+complete estate valuation, entitlement decision or tax assessment.
+
+Drafts cover a compulsory-share information request and a disclaimer preparation
+sheet. They retain `[BITTE PRÜFEN]`, are never sent automatically and establish
+neither a will nor an effective disclaimer. Court/notarial form, authority and
+timely effective receipt require individual verification; an information request
+does not by itself suspend limitation. Minimise third-party and financial data.
+
+ErbStG/HöfeO publisher identities and HöfeO retrieval names are corrected while
+retaining stored keys; module inheritance scope includes already-supported
+FamFG. No database migration, deployed corpus population or live inference is
+part of this change. Parameters remain proposed and DE/EN/de-LS copy remains
+draft pending human review under D-071. See D-080 and the module README for
+precise coverage and verification. Disclaimer acknowledgement is `v3.10.0`;
+prompt set is `3.11.0`.

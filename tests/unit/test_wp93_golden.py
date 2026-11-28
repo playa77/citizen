@@ -43,6 +43,9 @@ _D070_RETIRED_KEYS = {
     # Dedicated content/profile tests assert the new behavior; do not repin v2 bytes.
     "prompts:familienrecht", "prompts:erbrecht+familienrecht",
     "prompts:familienrecht+sozialrecht+schenkungsrecht",
+    # WP-138 replaces the inheritance profile; dedicated content/plain gates cover it.
+    "prompts:erbrecht", "prompts:schenkungsrecht",
+    "prompts:erbrecht+sozialrecht", "prompts:sozialrecht+erbrecht",
 }
 # These two collected keys retain exact assertions for their approved changes;
 # no other baseline key or successful unique-match scalar is relaxed.
@@ -76,15 +79,26 @@ def results() -> tuple[dict[str, Any], dict[str, Any]]:
         _fallback_areas_from_text=intake._fallback_areas_from_text,
         _normalise_area=intake._normalise_area,
     )
+    def historical_presets():
+        # Project only WP-138's corrected gift description out of the v2 comparison.
+        rows = list_presets()
+        for row in rows:
+            if row["id"] == "schenkung-zu-lebzeiten":
+                row["description"] = (
+                    "Schenkungsrecht und Erbschaftsteuer: vorzeitige Vermögensübertragung, "
+                    "Freibeträge alle 10 Jahre, Anzeigepflichten beim Finanzamt, Rückforderungsrechte."
+                )
+        return rows
+
     adapter = {
         "get_prompts": get_prompts,
         "intake": historical_intake,
         "presets_route": presets_route,
-        "list_presets": list_presets,
+        "list_presets": historical_presets,
         "area_source_types": lambda: {
             # WP-131–133 expand tenancy/employment/contract scope. Project only those
             # additions out; dedicated module tests cover their new contracts.
-            k: (("bgb",) if k in ("mietrecht", "arbeitsrecht", "vertragsrecht", "familienrecht") else v)
+            k: (("bgb",) if k in ("mietrecht", "arbeitsrecht", "vertragsrecht", "familienrecht") else tuple(t for t in v if t != "famfg") if k == "erbrecht" else v)
             for k, v in AREA_TO_SOURCE_TYPES.items() if k not in {"schuldnerrecht", "verkehrsrecht", "aufenthaltsrecht", "steuerrecht"}
         },
         "infer_bgb_area": lambda path: (

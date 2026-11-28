@@ -1,6 +1,7 @@
 # Citizen — Module Catalog
 
-<!-- Version: 1.6.0 | 2026-11-28 — WP-137 experimental tax backend; own-matter only.
+<!-- Version: 1.7.0 | 2026-11-28 — WP-138 experimental inheritance/gifts backend.
+     1.6.0 | 2026-11-28 — WP-137 experimental tax backend; own-matter only.
      1.3.0 | 2026-11-27 — WP-134 traffic backend.
      1.2.0 | 2026-11-27 — WP-133 consumer contract backend.
      1.1.0 | 2026-11-26 — M1 experimental foundation; owner directs backend continuation.
@@ -56,7 +57,7 @@ procurement) are out of scope by definition, as are lawyer-side features
 | M6 | `familienrecht` | Familienrecht (Unterhalt, Trennung, Sorge/Umgang) | experimental backend 0.3.0 (WP-135, D-077) | high stakes; Unterhalt math deterministic; crossover UVG / SGB II |
 | M7 | `aufenthaltsrecht` | Aufenthalts-, Asyl- und Staatsangehörigkeitsrecht | experimental backend 0.1.0 (WP-136, D-078) | very high necessity for M0 clientele, but very short deadlines and multilingual need → scheduled after the plain-language/i18n layer (P12) |
 | M8 | `steuerrecht` | Einkommensteuer privater Personen + AO-Verfahren | experimental backend 0.1.0 (WP-137, D-079) | Steuerbescheid Einspruch is common; StBerG constraint shapes scope (own matter only) |
-| M9 | `erbrecht` | Erbrecht (incl. Schenkung, ErbSt) | planned (legacy key experimental) | Ausschlagungsfrist; Pflichtteil math; lower urgency than M1–M7 |
+| M9 | `erbrecht` | Erbrecht (incl. Schenkung, ErbSt) | experimental backend 0.3.0 (WP-138, D-080) | Ausschlagungsfrist; Pflichtteil math; lower urgency than M1–M7 |
 | M10 | `strafrecht` | Straf- und Strafverfahrensrecht (Beschuldigte und Verletzte) | planned (legacy key experimental) | highest stakes; referral-first design; reuses M5's OWiG/StPO procedure library; last by design |
 
 **Legacy area keys (v2.0.0 `LEGAL_AREA_ALLOWED`) → modules** (D-038):
@@ -345,6 +346,16 @@ ingestion and live quality remain outside verified coverage. See
   module (manifest `third_party_assistance: false`).
 
 ### M9 — `erbrecht`
+
+**Backend implemented (WP-138, 2026-11-28):** experimental 0.3.0 on core
+3.13.0/module API 3.11. Qualified knowledge dates for disclaimer/acquisition
+notification; bounded living-child statutory-share and conditional compulsory-share
+arithmetic; bounded 2026 ErbStG checks. Ordinary/donee limitation remains
+information-only. No testament drafting or effective disclaimer declaration.
+Family representation, foreign/agricultural succession and unsupported tax regimes
+are unavailable. `schenkungsrecht` remains an alias. Primary-source identities
+are repaired without changing storage keys. Human review/promotion, deployment
+population and live quality remain pending; see [D-080](decisions/D-080-wp138-inheritance-implementation.md).
 
 - **Scope:** gesetzliche Erbfolge, Testament (reading, not drafting),
   Ausschlagung, Pflichtteil, Erbschein, Erbschaftsteuer, Schenkung.

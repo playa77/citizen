@@ -1,6 +1,13 @@
 # Changelog — module `erbrecht`
 
-Module semver (ARCHITECTURE.md § 6.2), independent of the core version.
+## 0.3.0 — 2026-11-28 (WP-138)
+
+- Experimentelle beleggebundene Erb-/Schenkungsvorbereitung mit bestätigten deterministischen Prüfungen, FamFG-Scope und minimalem Dossier.
+- Neutrales Beratungsblatt für automatische Auswahl ohne unterstelltes Anliegen.
+- Geschützte Pflichtteil-Auskunft und Ausschlagungs-Vorbereitungsblatt; keine Testamentserrichtung oder wirksame Ausschlagung.
+- DE/EN/de-LS-Entwurfstexte und synthetische Offline-Goldsets; menschliche Prüfung bleibt offen.
+- Alias, Reihenfolge und Preset-IDs bleiben erhalten; missverständlichen automatischen Zehnjahres-Neustart aus Preset-Beschreibung entfernt.
+
 
 ## 0.2.0 — 2026-11-16 (prompt set 3.0.0, D-060)
 

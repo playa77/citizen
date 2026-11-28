@@ -311,8 +311,8 @@ class TestAnalyzeTerminalEvent:
         assert_valid_provenance(final["provenance"])
         modules = final["provenance"]["modules"]
         assert [m["id"] for m in modules] == ["erbrecht", "sozialrecht"]
-        # Stub module without parameters → no parameter set.
-        assert modules[0]["parameter_set"] is None
+        # WP-138 alias resolves to its owning module and proposed parameter version.
+        assert modules[0]["parameter_set"] == "0.3.0+2026-01-01"
 
     @patch("app.api.routes.analyze.run_pipeline")
     async def test_error_event_carries_neither_object(
