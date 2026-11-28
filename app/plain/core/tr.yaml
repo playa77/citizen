@@ -1,6 +1,6 @@
 format: citizen-plain-core-copy-v1.0
 language: tr
-disclaimer_version: v3.10.0
+disclaimer_version: v3.11.0
 disclosure_version: '1.0'
 review:
   status: draft
@@ -29,10 +29,8 @@ privacy:
   storage: Mektuplar ve analizler siz silene kadar bu kurulumun veritabanında saklanır.
   deletion: Her dosyayı silebilirsiniz. Yüklenen belgeleri içeren konuşmalar ayrı silinir.
   inference:
-    eu-avv: Metinler AB içindeki yapay zekâ hizmetine gönderilir. Kimlik bilgileri önce yer tutucularla
-      değiştirilir. Teknik koruma başka hedeflere gönderimi engeller.
-    extern-openrouter: Metinler AB dışında da çalışabilen harici bir hizmete gönderilir. Adlar, adresler,
-      dosya numaraları ve banka bilgileri önce yer tutucularla değiştirilir.
+    eu-avv: "Metinler AB içindeki yapay zekâ hizmetine gönderilir. Kimlik bilgileri önce yer tutucularla değiştirilir. Teknik koruma başka hedeflere gönderimi engeller. Ceza hukuku dosyaları ve kayıtlı modül kapsamı olmayan sohbetler yalnızca yerel yapay zekâ kullanabilir. Uygun yerel profil yoksa hazırlık yapay zekâ olmadan sürer."
+    extern-openrouter: "Metinler AB dışında da çalışabilen harici bir hizmete gönderilir. Adlar, adresler, dosya numaraları ve banka bilgileri önce yer tutucularla değiştirilir. Ceza hukuku dosyaları ve kayıtlı modül kapsamı olmayan sohbetler yalnızca yerel yapay zekâ kullanabilir. Uygun yerel profil yoksa hazırlık yapay zekâ olmadan sürer."
     on-prem: Analiz bu kurulumdaki bir bilgisayarda yapılır. Metinler harici yapay zekâ hizmetine gönderilmez.
     unknown: Analiz için metinlerin nereye gönderildiğini kurulum sorumlusuna sorun.
   deployment:

@@ -30,7 +30,15 @@ _ROMAN = {
 _ROMAN_BY_NUMBER = {v: k for k, v in _ROMAN.items()}
 
 #: SGB book number → corpus source type (core catalog, app/services/corpus.py).
-_SGB_SOURCE_TYPES = {1: "sgb1", 2: "sgb2", 3: "sgb3", 9: "sgb9", 10: "sgbx", 12: "sgb12"}
+_SGB_SOURCE_TYPES = {
+    1: "sgb1",
+    2: "sgb2",
+    3: "sgb3",
+    9: "sgb9",
+    10: "sgbx",
+    12: "sgb12",
+    14: "sgb14",
+}
 
 #: Canonical abbreviation → corpus source type (None: recognised, not catalogued).
 LAWS: dict[str, str | None] = {
@@ -48,7 +56,8 @@ LAWS: dict[str, str | None] = {
     "VwGO": "vwgo",
     "ZPO": "zpo",
     "StPO": "stpo",
-    "StGB": None,
+    "StGB": "stgb",
+    "JGG": "jgg",
     "OWiG": "owig",
     "SolZG": "solzg",
     "FGO": "fgo",

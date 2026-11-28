@@ -1,6 +1,6 @@
 # Citizen — Rechtlicher Hinweis, Haftungsausschluss, Statement und KI-VO-Klassifizierung
 
-**Version:** 3.10.0 · **Stand:** 2026-11-28
+**Version:** 3.11.0 · **Stand:** 2026-11-28
 
 **Autor:** www.github.com/playa77
 
@@ -263,6 +263,12 @@ Die Software sieht insbesondere folgende Profile vor:
   einschließlich Regionen mit abweichenden Datenschutzgesetzen und
   Datenschutzstandards.
 - **on-prem** (sofern konfiguriert): keine externe Übermittlung.
+
+Für eine Auswahl mit `strafrecht` gilt ausschließlich lokale KI-Verarbeitung
+mit aktiviertem geeignetem Profil, ohne externe Fallbacks oder Einwilligungs-
+Override. Nicht zugeordnete Dokument-OCR, Intake und Vorschläge bleiben ohne
+geeignetes lokales Profil deterministisch. Diese Technik schafft keine
+Rechtsgrundlage nach Art. 10 DSGVO (D-081; Teil D.3).
 
 Die Pseudonymisierung erfasst direkte Identifikatoren nach dem dokumentierten
 Regelwerk. Restrisiken — insbesondere eine mögliche Identifizierbarkeit aus
@@ -783,9 +789,9 @@ Dokuments und damit die per `X-Disclaimer-Ack` zu bestätigende Fassung.
 
 - **Stufen.** `verified`: geprüftes Modul mit deterministischen Engines und
   einem Golden Set, an dem jede Änderung gemessen wird. `experimental`: Modul
-  ohne Fristen-Engine, ohne Berechnungen und ohne Golden Set; seine Ausgaben
-  sind allgemeine, KI-erzeugte Rechtsinformation, deren Qualität nicht
-  gemessen wird. Experimentelle Module sind im Modus `provider`
+  mit noch offener menschlicher Prüfung und Promotion. Implementierte Engines
+  und synthetische Prüffälle ergeben sich aus dem jeweiligen Modulumfang;
+  automatisierte Prüfungen allein bedeuten keine verifizierte Qualität. Experimentelle Module sind im Modus `provider`
   standardmäßig nicht aktiviert (D-037).
 - **Geltungsbereich.** Jedes Modul erklärt Umfang und Ausschlüsse in seinem
   Manifest (`scope`), abrufbar über `GET /api/v1/modules/{module_id}`.
@@ -837,27 +843,35 @@ und Prozesskostenhilfe in Betracht.
 
 ### D.3 Strafrecht (`strafrecht`, Stufe `experimental`)
 
-**Status.** Experimentelles Modul (Stufe `experimental`): keine
-Fristen-Engine, keine Berechnungen, kein Golden Set. Ausgaben sind
-ausschließlich allgemeine, KI-erzeugte Rechtsinformation zur eigenen
-Angelegenheit der betroffenen Person (beschuldigte, angeklagte oder verletzte
-Person).
+**Zuerst Hilfe suchen.** Holen Sie unverzüglich Strafverteidigung oder, als
+verletzte Person, Opferberatung. Das Modul unterstützt nur die Vorbereitung
+der eigenen Angelegenheit; es ist kein Notdienst und keine Verteidigung.
+Beschuldigte Personen dürfen zur Sache schweigen und eine Verteidigung
+befragen (§136 StPO).
 
-**Kurze Fristen.** Im Strafverfahren laufen teils sehr kurze Fristen, die
-das Modul nicht berechnet — etwa zwei Wochen für den Einspruch gegen einen
-Strafbefehl (§ 410 Abs. 1 StPO) und eine Woche für Berufung oder Revision
-(§ 314 Abs. 1, § 341 Abs. 1 StPO). Wer ein Schreiben von Polizei,
-Staatsanwaltschaft oder Gericht erhalten hat, sollte unverzüglich
-anwaltlichen Rat einholen; in Fällen notwendiger Verteidigung (§ 140 StPO)
-wird eine Pflichtverteidigung bestellt, die auch beantragt werden kann.
+**Experimenteller Umfang.** Qualifizierte kritische Fristen zu Strafbefehl,
+Berufung, Revision und den getrennten Stufen des §172 StPO verlangen bestätigte
+Auslöser, Rolle und Regelvoraussetzungen. Dokumentdatum allein genügt nicht.
+Jugendverfahren, Auslandsbezug, Streit und Sonderregime sind nicht automatisch
+berechenbar. Andere Fristen können trotzdem laufen. Form und rechtzeitigen
+Eingang persönlich klären. Ein Entwurf oder Termin wahrt keine Frist.
 
-**Zweckbindung.** Das Modul ist kein Werkzeug der Strafverfolgung (Anhang III
-Nr. 6 KI-VO): Es ist nicht dazu bestimmt, von Polizei, Staatsanwaltschaft
-oder Gerichten oder in deren Auftrag eingesetzt zu werden.
+**Bedingte Rechnungen und Entwürfe.** §40 StGB wird nur als bedingter
+Tagessatzvergleich mit bestätigten Einkommensdaten unterstützt, nicht als
+Strafzumessung. Notwendiger Lebensbedarf ist individuell zu prüfen.
+Verjährung bleibt Information ohne definitives Ablaufdatum. Der Einspruchsentwurf
+enthält keine Begründung oder Einlassung; notwendige Verteidigung wird nur
+vorbereitet, nicht zugesagt. Nichts wird automatisch eingereicht. Parameter
+bleiben vorgeschlagen, Texte Entwürfe und menschliche Prüfung offen.
 
-**Besondere Daten.** Angaben zu Straftaten und strafrechtlichen
-Verurteilungen unterliegen Art. 10 DSGVO; für die Verarbeitung gelten B.4
-und C.6.1.
+**Daten und Zweck.** Strafverfolgung und Tätigkeiten in deren Auftrag sind
+ausgeschlossen. Art.10 DSGVO bedarf gesonderter rechtlicher Prüfung; die
+technische Beschränkung schafft keine Rechtsgrundlage. Das Modul erlaubt
+nur lokale KI mit geeignetem aktiviertem lokalem Profil, auch bei gemischter
+Modulauswahl. Keine externe KI, kein Einwilligungs-Override und kein externer
+Fallback. Das Modul aktiviert kein lokales Profil. Ohne geeignete lokale KI
+bleibt deterministische Vorbereitung verfügbar. Nur nötige geschwärzte Auszüge
+verwenden, keine ausführliche Tatschilderung oder unnötigen Drittdaten.
 
 ### D.4 Weitere experimentelle Module
 
@@ -1036,6 +1050,7 @@ bleiben ungeprüft; menschliche Rechts-/Sprachprüfung und Promotion stehen aus.
 
 ## Änderungshistorie
 
+- **3.11.0 (2026-11-28):** Strafrecht: qualifizierte kritische Fristen, bedingter Tagessatzvergleich und vorbereitende Entwürfe; ausschließlich lokale KI, auch bei gemischter Auswahl. Unzugeordnete Gesprächs-/Dokumentpfade bleiben lokal. Erneute Kenntnisnahme erforderlich.
 - **3.10.0 (2026-11-28):** Erb-/Schenkungsangelegenheiten: qualifizierte Kenntnisfristen, begrenzte Erbquoten-/Steuerarithmetik und formbewusste Vorbereitung; erneute Kenntnisnahme erforderlich.
 
 

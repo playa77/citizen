@@ -1,0 +1,38 @@
+# Strafrecht 0.3.0 — experimentell
+
+WP-139 bereitet eigene Angelegenheiten beschuldigter oder verletzter Personen
+vor. Jede fachliche Ausgabe verweist zuerst auf Strafverteidigung oder
+Opferberatung. Keine Tätigkeit für Strafverfolgung, keine Verteidigungsstrategie,
+Schuldprognose oder verbindliche Rechtsmittelentscheidung.
+
+Qualifizierte Fristen betreffen Strafbefehl (§410 StPO), Berufung (§314), Revision
+(§341) und die getrennten Stufen des §172 StPO. Zustellung, Verkündung mit
+Anwesenheit und Zugang sind getrennte Ereignisse. Dokumentdatum genügt nicht.
+Jugendverfahren, Auslandsbezug, widersprüchliche Angaben und Sonderregime führen
+zu fachlicher Hilfe ohne definitive Frist. Fehlende Belehrung bei §172 darf
+keine erfundene laufende Frist erzeugen. Form und rechtzeitiger Eingang sind
+persönlich zu klären; ein Termin oder dieses Blatt wahrt keine Frist.
+
+Der Rechner verarbeitet nur einen ausdrücklich bestätigten
+`CITIZEN_CRIMINAL_FACTS:`-JSON-Block. §40 StGB erlaubt hier nur eine bedingte
+Vergleichsrechnung aus einem bestätigten Einkommenszeitraum und den gesetzlichen
+Tagessatzgrenzen. Der notwendige Lebensbedarf bleibt individuell zu prüfen.
+Kein behaupteter gesetzlicher Monatsdivisor, keine Anzahl der Tagessätze oder
+Gesamtstrafe. Verjährung bleibt Information ohne abschließendes Ablaufdatum.
+
+Das neutrale Beratungsblatt ist die automatische Dokumentauswahl. Der ausdrücklich
+wählbare Strafbefehl-Einspruch enthält keine Begründung oder Einlassung; das
+Pflichtverteidigungsblatt bereitet lediglich die individuelle Prüfung vor. Alle
+unbestätigten Aussagen bleiben mit `[BITTE PRÜFEN]` markiert. Nichts wird eingereicht.
+
+Art.10 DSGVO bleibt rechtlich zu prüfen. Die technische Modulrichtlinie erlaubt
+nur lokale KI unter einem ausdrücklich aktivierten geeigneten lokalen Profil,
+auch bei gemischter Modulauswahl. Kein Einwilligungs-Override und kein externer
+Fallback. Das lokale Profil wird nicht durch das Modul aktiviert. Ohne geeignete
+lokale KI bleibt deterministische Vorbereitung verfügbar. Rollenbezogene Intake
+fragt nur nötige Daten ab, keine ausführliche Tatschilderung.
+
+Parameter vorgeschlagen, Texte DE/EN/de-LS Entwürfe. Menschliche Rechts-/Sprachprüfung,
+Promotion, produktive Quellenbefüllung und Live-Qualität bleiben nach D-071 offen.
+Synthetische Offline-Fälle ersetzen diese Prüfungen nicht. Quellen:
+`sources/verification-2026-11-28.md`. Entscheidung: D-081.

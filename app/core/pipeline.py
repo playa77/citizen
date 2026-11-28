@@ -33,6 +33,7 @@ from sqlalchemy import func, select
 from app.core import config as cfg
 from app.db.models import LegalChunk
 from app.db.session import get_async_session
+from app.services.inference_policy import inference_bound
 from app.utils.text import normalize_text
 
 logger = logging.getLogger(__name__)
@@ -983,6 +984,7 @@ async def _collect_async_gen(
     return items
 
 
+@inference_bound("state", state=True)
 async def run_pipeline(state: PipelineState) -> AsyncGenerator[str, None]:
     """Execute the full 8-stage reasoning pipeline with timeout enforcement.
 
@@ -1112,7 +1114,11 @@ async def run_pipeline(state: PipelineState) -> AsyncGenerator[str, None]:
 
     try:
         require_inference_scope(state.legal_areas)
-    except ModuleSelectionRequired:
+    except ModuleSelectionRequired as exc:
+        from app.services.inference_policy import InferencePolicyRequired
+
+        policy_required = isinstance(exc, InferencePolicyRequired)
+        preparation_text = str(exc) if policy_required else SELECTION_REQUIRED_TEXT
         yield _sse_event(stage="normalization", status="running", payload={})
         await _stage_normalization(state)
         yield _sse_event(
@@ -1123,8 +1129,8 @@ async def run_pipeline(state: PipelineState) -> AsyncGenerator[str, None]:
         state.final_output = {
             "sachverhalt": state.normalized_text,
             "rechtliche_wuerdigung": "",
-            "ergebnis": SELECTION_REQUIRED_TEXT,
-            "handlungsempfehlung": SELECTION_REQUIRED_TEXT,
+            "ergebnis": preparation_text,
+            "handlungsempfehlung": preparation_text,
             "entwurf": "",
             "unsicherheiten": "",
         }
@@ -1139,7 +1145,12 @@ async def run_pipeline(state: PipelineState) -> AsyncGenerator[str, None]:
         yield _sse_event(
             stage="module_selection",
             status="required",
-            payload={"error": "MODULE_SELECTION_REQUIRED", "legal_areas": state.legal_areas},
+            payload={
+                "error": "INFERENCE_POLICY_REQUIRED"
+                if policy_required
+                else "MODULE_SELECTION_REQUIRED",
+                "legal_areas": state.legal_areas,
+            },
         )
         return
 

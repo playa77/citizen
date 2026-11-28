@@ -233,11 +233,47 @@ CORPUS_SOURCE_METADATA: dict[str, dict[str, object]] = {
         "checked_by_default": False,
         "source": "gesetze-im-internet.de",
     },
+    "stgb": {
+        "key": "stgb",
+        "name": "StGB",
+        "full_name": "Strafgesetzbuch",
+        "description": (
+            "Allgemeines Strafrecht; bedingte Tagessatzprüfung und Verjährungsinformation."
+        ),
+        "tooltip": "Nur nach ausdrücklicher Quellenauswahl laden; Abdeckung prüfen.",
+        "has_scraper": True,
+        "checked_by_default": False,
+        "source": "gesetze-im-internet.de",
+    },
+    "jgg": {
+        "key": "jgg",
+        "name": "JGG",
+        "full_name": "Jugendgerichtsgesetz",
+        "description": "Jugendstrafrecht; gesonderte Prüfung, keine automatische Regelanwendung.",
+        "tooltip": "Nur nach ausdrücklicher Quellenauswahl laden; Abdeckung prüfen.",
+        "has_scraper": True,
+        "checked_by_default": False,
+        "source": "gesetze-im-internet.de",
+    },
+    "sgb14": {
+        "key": "sgb14",
+        "name": "SGB XIV",
+        "full_name": "Sozialgesetzbuch Vierzehntes Buch",
+        "description": (
+            "Soziale Entschädigung; Opferberatung, keine automatische Anspruchsfeststellung."
+        ),
+        "tooltip": "Nur nach ausdrücklicher Quellenauswahl laden; Abdeckung prüfen.",
+        "has_scraper": True,
+        "checked_by_default": False,
+        "source": "gesetze-im-internet.de",
+    },
     "stpo": {
         "key": "stpo",
         "name": "StPO",
         "full_name": "StPO",
-        "description": "Strafprozessordnung; ergänzende Verfahrensregeln für OWiG.",
+        "description": (
+            "Strafprozessordnung; Strafverfahren und ergänzende Verfahrensregeln für OWiG."
+        ),
         "tooltip": "Nur nach ausdrücklicher Quellenauswahl laden; Abdeckung prüfen.",
         "has_scraper": True,
         "checked_by_default": False,
@@ -764,6 +800,9 @@ _SOURCE_TYPE_PREFIX: dict[str, str] = {
     "stag": "/stag/",
     "vwgo": "/vwgo/",
     "stpo": "/stpo/",
+    "stgb": "/stgb/",
+    "jgg": "/jgg/",
+    "sgb14": "/sgb_14/",
     "kschg": "/kschg/",
     "burlg": "/burlg/",
     "tzbfg": "/tzbfg/",
@@ -1597,6 +1636,9 @@ def _infer_law_name(element: Tag, source_type: str) -> str:
         "uvg": "UhVorschG",
         "minuhv": "MinUhV",
         "stpo": "StPO",
+        "stgb": "StGB",
+        "jgg": "JGG",
+        "sgb14": "SGB XIV",
         "kschg": "KSchG",
         "burlg": "BUrlG",
         "tzbfg": "TzBfG",

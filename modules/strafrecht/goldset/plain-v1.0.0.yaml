@@ -1,0 +1,316 @@
+format: citizen-plain-goldset-v1.0
+module: strafrecht
+version: 1.0.0
+cases:
+- id: PL-ST-001
+  kind: deadline
+  title: 'Strafbefehl: bestätigte Zustellung'
+  facts:
+    document_type: strafbefehl
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    zustellung_tatsaechlich: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      strafbefehl_bestaetigt: true
+      zustellung_wirksam_bestaetigt: true
+      einspruch_statthaft_bestaetigt: true
+  spec_id: st_einspruch
+  expect:
+    status: computed
+    text_key: computed
+    frist_ende: '2026-01-19'
+- id: PL-ST-002
+  kind: deadline
+  title: Berufung nach Verkündung
+  facts:
+    document_type: urteil
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    ereignis_datum: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      urteil_bestaetigt: true
+      berufung_statthaft_bestaetigt: true
+      verkuendung_in_anwesenheit_bestaetigt: true
+  spec_id: st_berufung_verkuendung
+  expect:
+    status: computed
+    text_key: computed
+    frist_ende: '2026-01-12'
+- id: PL-ST-003
+  kind: deadline
+  title: Revision nach Verkündung
+  facts:
+    document_type: urteil
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    ereignis_datum: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      urteil_bestaetigt: true
+      revision_statthaft_bestaetigt: true
+      verkuendung_in_anwesenheit_bestaetigt: true
+  spec_id: st_revision_verkuendung
+  expect:
+    status: computed
+    text_key: computed
+    frist_ende: '2026-01-12'
+- id: PL-ST-004
+  kind: deadline
+  title: 'Abwesenheit ohne Vertretung: Berufung'
+  facts:
+    document_type: urteil
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    zustellung_tatsaechlich: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      urteil_bestaetigt: true
+      berufung_statthaft_bestaetigt: true
+      abwesenheit_ohne_vertretung_bestaetigt: true
+      zustellung_wirksam_bestaetigt: true
+  spec_id: st_berufung_zustellung
+  expect:
+    status: computed
+    text_key: computed
+    frist_ende: '2026-01-12'
+- id: PL-ST-005
+  kind: deadline
+  title: 'Abwesenheit ohne Vertretung: Revision'
+  facts:
+    document_type: urteil
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    zustellung_tatsaechlich: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      urteil_bestaetigt: true
+      revision_statthaft_bestaetigt: true
+      abwesenheit_ohne_vertretung_bestaetigt: true
+      zustellung_wirksam_bestaetigt: true
+  spec_id: st_revision_zustellung
+  expect:
+    status: computed
+    text_key: computed
+    frist_ende: '2026-01-12'
+- id: PL-ST-006
+  kind: deadline
+  title: 'Verletzte: Beschwerde gegen Einstellung'
+  facts:
+    document_type: einstellungsbescheid
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    zugang_tatsaechlich: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      verletzten_antragstellerrolle_bestaetigt: true
+      bekanntmachung_wirksam_bestaetigt: true
+      belehrung_vollstaendig_bestaetigt: true
+      beschwerde_172_1_statthaft_bestaetigt: true
+  spec_id: st_beschwerde_einstellung
+  expect:
+    status: computed
+    text_key: computed
+    frist_ende: '2026-01-19'
+- id: PL-ST-007
+  kind: deadline
+  title: 'Gerichtlicher Antrag: eigene Stufe'
+  facts:
+    document_type: beschwerdebescheid
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    zugang_tatsaechlich: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      verletzten_antragstellerrolle_bestaetigt: true
+      bekanntmachung_wirksam_bestaetigt: true
+      belehrung_vollstaendig_bestaetigt: true
+      antrag_172_2_statthaft_bestaetigt: true
+      keine_172_2_ausschlussgruende_bestaetigt: true
+  spec_id: st_klageerzwingung
+  expect:
+    status: computed
+    text_key: computed
+    frist_ende: '2026-02-05'
+- id: PL-ST-008
+  kind: deadline
+  title: Zustellung fehlt
+  facts:
+    document_type: strafbefehl
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      strafbefehl_bestaetigt: true
+      zustellung_wirksam_bestaetigt: true
+      einspruch_statthaft_bestaetigt: true
+  spec_id: st_einspruch
+  expect:
+    status: missing_input
+    text_key: missing_input
+- id: PL-ST-009
+  kind: deadline
+  title: Jugendverfahren
+  facts:
+    document_type: strafbefehl
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    zustellung_tatsaechlich: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      strafbefehl_bestaetigt: true
+      zustellung_wirksam_bestaetigt: true
+      einspruch_statthaft_bestaetigt: true
+      strafrecht_jugendverfahren: true
+  spec_id: st_einspruch
+  expect:
+    status: missing_input
+    text_key: missing_input
+- id: PL-ST-010
+  kind: deadline
+  title: Ausland
+  facts:
+    document_type: strafbefehl
+    zustellungsart: ausland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    zustellung_tatsaechlich: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      strafbefehl_bestaetigt: true
+      zustellung_wirksam_bestaetigt: true
+      einspruch_statthaft_bestaetigt: true
+      strafrecht_auslandsbezug: true
+  spec_id: st_einspruch
+  expect:
+    status: missing_input
+    text_key: missing_input
+- id: PL-ST-011
+  kind: deadline
+  title: Belehrung fehlt
+  facts:
+    document_type: einstellungsbescheid
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    zugang_tatsaechlich: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      verletzten_antragstellerrolle_bestaetigt: true
+      bekanntmachung_wirksam_bestaetigt: true
+      beschwerde_172_1_statthaft_bestaetigt: true
+      strafrecht_belehrung_fehlt: true
+  spec_id: st_beschwerde_einstellung
+  expect:
+    status: missing_input
+    text_key: missing_input
+- id: PL-ST-012
+  kind: deadline
+  title: Vertretung ungeklärt
+  facts:
+    document_type: urteil
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    zustellung_tatsaechlich: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      urteil_bestaetigt: true
+      revision_statthaft_bestaetigt: true
+      zustellung_wirksam_bestaetigt: true
+  spec_id: st_revision_zustellung
+  expect:
+    status: missing_input
+    text_key: missing_input
+- id: PL-ST-019
+  kind: deadline
+  title: Widersprüchliche Anwesenheit
+  facts:
+    document_type: urteil
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    ereignis_datum: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      urteil_bestaetigt: true
+      berufung_statthaft_bestaetigt: true
+      verkuendung_in_anwesenheit_bestaetigt: true
+      abwesenheit_ohne_vertretung_bestaetigt: true
+  spec_id: st_berufung_verkuendung
+  expect:
+    status: missing_input
+    text_key: missing_input
+- id: PL-FIND-frist_pruefen
+  kind: finding
+  ergebnis: 'Vorläufige Einordnung: Frist prüfen.'
+  expect:
+    category: frist_pruefen
+    category_source: ergebnis
+- id: PL-FIND-rechte_klaeren
+  kind: finding
+  ergebnis: 'Vorläufige Einordnung: Rechte klären.'
+  expect:
+    category: rechte_klaeren
+    category_source: ergebnis
+- id: PL-FIND-tagessatz_pruefen
+  kind: finding
+  ergebnis: 'Vorläufige Einordnung: Tagessatz prüfen.'
+  expect:
+    category: tagessatz_pruefen
+    category_source: ergebnis
+- id: PL-FIND-einordnung_offen
+  kind: finding
+  ergebnis: 'Vorläufige Einordnung: Einordnung offen.'
+  expect:
+    category: einordnung_offen
+    category_source: ergebnis

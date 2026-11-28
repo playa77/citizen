@@ -1,0 +1,12 @@
+parameters:
+- key: criminal_rules
+  value_json:
+    year: 2026
+    daily_rate_minimum_cents: 100
+    daily_rate_maximum_cents: 3000000
+  unit: rules
+  valid_from: 2026-01-01
+  valid_to: 2026-12-31
+  review_status: proposed
+  basis: §40 Abs.2 StGB
+  notes: '{"retrieved_on":"2026-11-28","sources":["https://www.gesetze-im-internet.de/stgb/__40.html"],"quotes":["mindestens einen und höchstens dreißigtausend Euro"],"coverage":"Conditional arithmetic comparison of confirmed net income over explicit confirmed period. Statute requires personal/economic circumstances and essential subsistence minimum; no monthly/30 statutory rule, sentence prediction, total fine or legal income assessment. Adult ordinary general criminal law only. Parameters proposed pending human review.","verification":"sources/verification-2026-11-28.md; sources/snapshots-2026-11-28.json"}'

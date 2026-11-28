@@ -96,7 +96,7 @@ from typing import Any
 
 #: Version of the prompt set as a whole (every stage, shared block, endpoint
 #: and calculator prompt). Bumped on any change to prompt text.
-PROMPT_SET_VERSION = "3.11.0"
+PROMPT_SET_VERSION = "3.12.0"
 
 
 def prompt_digest(text: str) -> str:
@@ -927,8 +927,11 @@ def require_inference_scope(legal_areas: list[str] | None) -> None:
     from app.modules.runtime import resolve_request_areas
 
     resolve_request_areas(list(legal_areas or []))
+    from app.services.inference_policy import require_local_inference
+
     if not legal_areas or not _resolve_profiles(legal_areas):
         raise ModuleSelectionRequired(SELECTION_REQUIRED_TEXT)
+    require_local_inference(legal_areas)
 
 
 # ---------------------------------------------------------------------------

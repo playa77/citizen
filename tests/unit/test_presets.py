@@ -13,11 +13,11 @@ class TestPresetsCatalog:
     def test_presets_is_a_list(self) -> None:
         assert isinstance(list_presets(), list)
 
-    def test_exactly_5_presets(self) -> None:
-        assert len(list_presets()) == 5, (
-            "Plan locks in exactly 5 presets; got "
-            f"{len(list_presets())}"
-        )
+    def test_catalog_includes_six_presets_with_criminal_preparation(self) -> None:
+        presets = list_presets()
+        assert len(presets) == 6
+        criminal = next(row for row in presets if row["id"] == "strafrecht_vorbereitung")
+        assert criminal["legal_areas"] == ["strafrecht"]
 
     def test_all_presets_have_required_fields(self) -> None:
         for p in list_presets():

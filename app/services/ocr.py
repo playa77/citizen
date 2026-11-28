@@ -35,6 +35,7 @@ from fastapi import UploadFile
 from PIL import Image
 
 from app.core import config
+from app.services.inference_policy import inference_bound
 from app.utils.image import PreprocessedPair, preprocess_for_ocr, standardize_to_jpg
 from app.utils.pdf import extract_pdf_text
 from app.utils.text import normalize_text
@@ -65,6 +66,7 @@ _TESSERACT_LANG = "deu"
 _MAX_IMAGE_DIMENSION = 5000
 
 
+@inference_bound(unscoped=True)
 async def process_document(file: UploadFile, *, synthesize: bool | None = None) -> str:
     """Extract and normalize text from a scanned document, image, or plain-text file.
 
@@ -103,6 +105,13 @@ async def process_document(file: UploadFile, *, synthesize: bool | None = None) 
     # Gate LLM synthesis on config unless explicitly overridden.
     if synthesize is None:
         synthesize = cfg.ENABLE_OCR_LLM_SYNTHESIS
+
+    from app.services.inference_policy import InferencePolicyRequired, require_local_inference
+
+    try:
+        require_local_inference(None)
+    except InferencePolicyRequired:
+        synthesize = False
 
     # Enforce size limit (SpooledTemporaryFile has sync seek/tell).
     file.file.seek(0, 2)

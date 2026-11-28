@@ -1,6 +1,7 @@
 # Citizen — Roadmap v3.0.0: Free Public Path — Modular Core, Appointment Dossier, Ten Area Modules
 
-<!-- Version: 3.10.0 | 2026-11-28 — WP-138 experimental inheritance backend.
+<!-- Version: 3.11.0 | 2026-11-28 — WP-139 experimental local-only criminal backend.
+     3.10.0 | 2026-11-28 — WP-138 experimental inheritance backend.
      3.9.0 | 2026-11-28 — WP-137 experimental tax backend.
      3.6.0 | 2026-11-27 — WP-134 experimental traffic backend.
      3.5.0 | 2026-11-27 — WP-133 experimental consumer contract backend.
@@ -428,7 +429,15 @@ Each module is one WP with the same nine sub-WPs:
 | WP-136 | M7 `aufenthaltsrecht` | Experimental backend; eight-language static copy, strongest duty-of-care; GUI/RTL separate (D-078) |
 | WP-137 | M8 `steuerrecht` | Experimental backend; own-matter only, AO dates and bounded 2026 checks (D-079); no gettsim embedding (D-041) |
 | WP-138 | M9 `erbrecht` | Experimental backend; qualified knowledge dates and bounded shares/tax arithmetic (D-080); retains `schenkungsrecht` alias |
-| WP-139 | M10 `strafrecht` | Art. 10 DSGVO inference policy decision in .1 |
+| WP-139 | M10 `strafrecht` | Experimental local-only backend; qualified critical dates and bounded §40 comparison (D-081) |
+
+**WP-139 backend implementation (2026-11-28):** `strafrecht` 0.3.0 on
+core 3.14.0/module API 3.12 implements accused/injured own-matter preparation,
+qualified critical dates, bounded §40 comparison, guarded drafts and DE/EN/de-LS
+copy with synthetic cases. Mandatory local-only inference, including mixed
+scope, has no external consent override; unscoped histories/documents fail closed.
+The disabled local profile remains disabled. Limitation, youth/special regimes, deployment population, live quality and
+human promotion remain outside implemented automation; see [D-081](decisions/D-081-wp139-criminal-implementation.md).
 
 **WP-138 backend implementation (2026-11-28):** `erbrecht` 0.3.0 on
 core 3.13.0/module API 3.11 provides separately qualified knowledge deadlines,
@@ -610,7 +619,7 @@ decide promotion. Funding outcomes re-plan P12/P13 capacity by decision entry.
 | OQ-5 | NLnet generative-AI policy fit | Dan | WP-141 |
 | OQ-6 | UI repository location (D-040) — **resolved 2026-11-17 (D-067): `playa77/citizen-gui`** | Dan | WP-120 |
 | OQ-7 | Reuse terms of Düsseldorfer Tabelle and Landes-Mietrechtsverordnungen as parameter data | counsel/adopters | WP-131, WP-135 |
-| OQ-8 | Art. 10 DSGVO: may Strafrecht cases ever use external inference, even pseudonymized? | counsel | WP-139 |
+| OQ-8 | D-081 forbids external Strafrecht inference; Art. 10 lawful-basis/legal review remains open for any processing. | counsel | WP-139 / review phase |
 | OQ-9 | StBerG boundary for the Steuerrecht module's advice-center use (currently disabled) | counsel | WP-137 |
 
 ---

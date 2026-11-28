@@ -1,0 +1,80 @@
+format: citizen-plain-copy-v1.0
+module: strafrecht
+language: de-LS
+review:
+  status: draft
+  reviewer: null
+  date: null
+  note: Human legal/language review pending under D-071.
+findings:
+  frist_pruefen:
+    title: Frist prüfen
+    text: Holen Sie sofort Hilfe bei einer Strafverteidigung oder Opferberatung. Daten und Form müssen
+      stimmen.
+    next_step: Lassen Sie die richtige Frist sofort prüfen.
+  rechte_klaeren:
+    title: Rechte klären
+    text: Holen Sie sofort Hilfe bei einer Strafverteidigung oder Opferberatung. Als beschuldigte Person
+      dürfen Sie zur Sache schweigen.
+    next_step: Sie dürfen eine Verteidigung fragen. Klären Sie Ihre eigene Rolle.
+  tagessatz_pruefen:
+    title: Tagessatz prüfen
+    text: Holen Sie sofort Hilfe bei einer Strafverteidigung oder Opferberatung. Der Vergleich bestimmt
+      keine Strafe.
+    next_step: Lassen Sie Einkommen und nötigen Lebensbedarf prüfen.
+  einordnung_offen:
+    title: Angaben fehlen
+    text: Holen Sie sofort Hilfe bei einer Strafverteidigung oder Opferberatung. Es gibt noch kein sicheres
+      Ergebnis.
+    next_step: Lassen Sie offene Fragen prüfen. Ein Verjährungsdatum wird nicht berechnet.
+deadlines:
+  st_einspruch:
+    title: 'Strafbefehl: Hilfe holen'
+    action: Holen Sie sofort Hilfe bei einer Strafverteidigung oder Opferberatung. Dieses Blatt reicht
+      nichts ein. Es wahrt keine Frist.
+    referral_when_not_applicable: true
+    texts: &id001
+      computed: 'Holen Sie sofort Hilfe bei einer Strafverteidigung oder Opferberatung. Berechnetes Ende:
+        {frist_ende}. Grundlage: {basis}. Lassen Sie Daten und Form prüfen.'
+      provisional: 'Holen Sie sofort Hilfe bei einer Strafverteidigung oder Opferberatung. Vorläufiges
+        Ende: {frist_ende}. Lassen Sie fehlende Angaben prüfen.'
+      missing_input: Holen Sie sofort Hilfe bei einer Strafverteidigung oder Opferberatung. Bestätigte
+        Angaben fehlen. Es gibt kein sicheres Datum.
+      not_applicable: Holen Sie sofort Hilfe bei einer Strafverteidigung oder Opferberatung. Diese Regel
+        passt nicht. Andere Fristen können laufen.
+  st_berufung_verkuendung:
+    title: 'Urteil: Hilfe holen'
+    action: Holen Sie sofort Hilfe bei einer Strafverteidigung oder Opferberatung. Dieses Blatt reicht
+      nichts ein. Es wahrt keine Frist.
+    referral_when_not_applicable: true
+    texts: *id001
+  st_revision_verkuendung:
+    title: 'Urteil: Hilfe holen'
+    action: Holen Sie sofort Hilfe bei einer Strafverteidigung oder Opferberatung. Dieses Blatt reicht
+      nichts ein. Es wahrt keine Frist.
+    referral_when_not_applicable: true
+    texts: *id001
+  st_berufung_zustellung:
+    title: 'Zustellung: Hilfe holen'
+    action: Holen Sie sofort Hilfe bei einer Strafverteidigung oder Opferberatung. Dieses Blatt reicht
+      nichts ein. Es wahrt keine Frist.
+    referral_when_not_applicable: true
+    texts: *id001
+  st_revision_zustellung:
+    title: 'Zustellung: Hilfe holen'
+    action: Holen Sie sofort Hilfe bei einer Strafverteidigung oder Opferberatung. Dieses Blatt reicht
+      nichts ein. Es wahrt keine Frist.
+    referral_when_not_applicable: true
+    texts: *id001
+  st_beschwerde_einstellung:
+    title: 'Einstellung: Hilfe holen'
+    action: Holen Sie sofort Hilfe bei einer Strafverteidigung oder Opferberatung. Dieses Blatt reicht
+      nichts ein. Es wahrt keine Frist.
+    referral_when_not_applicable: true
+    texts: *id001
+  st_klageerzwingung:
+    title: 'Gerichtlicher Antrag: Hilfe holen'
+    action: Holen Sie sofort Hilfe bei einer Strafverteidigung oder Opferberatung. Dieses Blatt reicht
+      nichts ein. Es wahrt keine Frist.
+    referral_when_not_applicable: true
+    texts: *id001

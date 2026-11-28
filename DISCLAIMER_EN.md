@@ -1,6 +1,6 @@
 # Citizen — Legal Notice, Disclaimer, Project Statement and AI Act Classification
 
-**Version:** 3.10.0 · **Date:** 2026-11-28
+**Version:** 3.11.0 · **Date:** 2026-11-28
 
 **Author:** www.github.com/playa77
 
@@ -244,6 +244,12 @@ The software provides the following profiles in particular:
   including to servers outside your country or legal jurisdiction, including
   regions with different data protection laws and data protection standards.
 - **on-prem** (if configured): no external transmission.
+
+Any selection including `strafrecht` permits only local AI processing with a
+suitable enabled profile, without external fallbacks or a consent override.
+Unscoped document OCR, intake and suggestions remain deterministic without a
+suitable local profile. This technical policy establishes no lawful basis
+under Art. 10 GDPR (D-081; Part D.3).
 
 Pseudonymization covers direct identifiers according to the documented rule
 set. Residual risks — in particular, potential identifiability from the
@@ -734,8 +740,9 @@ and thus the version to acknowledge via `X-Disclaimer-Ack` — changes.
 
 - **Tiers.** `verified`: a reviewed module with deterministic engines and a
   golden set against which every change is measured. `experimental`: a module
-  without a deadline engine, calculations or golden set; its outputs are
-  general, AI-generated legal information whose quality is not measured.
+  with human review and promotion pending. Implemented engines and synthetic
+  tests depend on the module scope; automated checks alone do not establish
+  verified quality.
   Experimental modules are not enabled by default in `provider` mode (D-037).
 - **Scope.** Every module declares its scope and exclusions in its manifest
   (`scope`), available via `GET /api/v1/modules/{module_id}`. The modules that
@@ -785,26 +792,34 @@ may be eligible for legal-advice aid (Beratungshilfe) and legal aid
 
 ### D.3 Criminal Law (`strafrecht`, tier `experimental`)
 
-**Status.** Experimental module (tier `experimental`): no deadline engine,
-no calculations, no golden set. Outputs are exclusively general, AI-generated
-legal information on the affected person's own matter (accused, defendant or
-injured person).
+**Seek help first.** Contact defence counsel or, as an injured person, victim
+support without delay. The module only helps prepare your own matter; it is
+neither an emergency service nor your defence. Accused persons may remain silent
+about the accusation and consult defence counsel (§136 StPO).
 
-**Short deadlines.** Criminal proceedings have some very short deadlines that
-the module does not compute — for example two weeks for an objection to a
-penal order (§ 410(1) StPO) and one week for an appeal on fact and law or on
-points of law (§ 314(1), § 341(1) StPO). Anyone who has received a letter
-from the police, the public prosecutor's office or a court should seek legal
-advice without delay; where defence is mandatory (§ 140 StPO), a defence
-counsel is appointed and can also be applied for.
+**Experimental scope.** Qualified critical deadlines for penal orders, appeals,
+revision and the separate §172 StPO stages require confirmed triggers, role and
+procedural conditions. A document date alone is insufficient. Youth proceedings,
+foreign connections, disputes and special regimes are not automatically computed.
+Other deadlines may still run. Personally confirm form and timely receipt.
+A draft or appointment preserves no deadline.
 
-**Purpose limitation.** The module is not a law-enforcement tool (Annex III
-point 6 AI Act): it is not intended to be used by the police, prosecution
-services or courts, or on their behalf.
+**Conditional calculations and drafts.** §40 StGB is supported only as a
+conditional daily-rate comparison using confirmed income data, not as sentencing.
+Essential subsistence needs require individual assessment. Limitation remains
+information without a definitive expiry date. The objection draft contains no
+reasoning or statement on the accusation; mandatory defence is only prepared,
+not promised. Nothing is automatically filed. Parameters remain proposed, copy
+is draft and human review is pending.
 
-**Special categories of data.** Data relating to criminal offences and
-convictions is subject to Art. 10 GDPR; processing is governed by B.4 and
-C.6.1.
+**Data and purpose.** Law-enforcement use and acting on its behalf are excluded.
+Art.10 GDPR requires separate legal review; the technical restriction establishes
+no lawful basis. The module permits only local AI with a suitable enabled local
+profile, including mixed-module selections. No external AI, consent override or
+external fallback is available. The module enables no local profile. Without
+suitable local AI, deterministic preparation remains available. Use only needed
+redacted excerpts, without detailed offence narratives or unnecessary third-party
+data.
 
 ### D.4 Further Experimental Modules
 
@@ -973,6 +988,7 @@ and language review and promotion remain pending.
 
 ## Change History
 
+- **3.11.0 (2026-11-28):** Criminal preparation: qualified critical clocks, conditional daily-rate comparison and guarded drafts; mandatory local AI, including mixed selections. Unscoped history/document paths remain local. Renewed acknowledgement required.
 - **3.10.0 (2026-11-28):** Inheritance/gifts: qualified knowledge deadlines, bounded share/tax arithmetic and form-aware preparation; renewed acknowledgement required.
 
 

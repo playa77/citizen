@@ -3,11 +3,11 @@
 # Sprache rules as far as a draft can (short sentences, one statement per
 # sentence, explained words); needs review by a Prüfgruppe (OQ-3).
 # Pinned to DISCLAIMER 3.8.0 and disclosure 1.0 like de.yaml.
-# Semantic Version: 1.8.0 | 2026-11-27
+# Semantic Version: 1.9.0 | 2026-11-28 — WP-139 local-only privacy summary
 
 format: citizen-plain-core-copy-v1.0
 language: de-LS
-disclaimer_version: v3.10.0
+disclaimer_version: v3.11.0
 disclosure_version: "1.0"
 review:
   status: draft
@@ -43,8 +43,8 @@ privacy:
   storage: "Citizen speichert Ihre Briefe. Sie bleiben gespeichert, bis Sie sie löschen."
   deletion: "Sie können Ihre Fälle jederzeit löschen. Hochgeladene Briefe löschen Sie extra."
   inference:
-    eu-avv: "Citizen schickt Texte an eine KI in Europa. Vorher ersetzt Citizen Ihren Namen und Ihre Adresse."
-    extern-openrouter: "Citizen schickt Texte an eine fremde KI. Die KI kann auch außerhalb von Europa sein. Vorher ersetzt Citizen Ihren Namen und Ihre Adresse."
+    eu-avv: "Citizen schickt Texte an eine KI in Europa. Vorher ersetzt Citizen Ihren Namen und Ihre Adresse. Bei Straf-Recht bleiben Texte hier. Auch bei Gesprächen ohne gespeichertes Rechts-Gebiet. Ohne passende lokale KI gibt es keine KI-Auswertung."
+    extern-openrouter: "Citizen schickt Texte an eine fremde KI. Die KI kann auch außerhalb von Europa sein. Vorher ersetzt Citizen Ihren Namen und Ihre Adresse. Bei Straf-Recht bleiben Texte hier. Auch bei Gesprächen ohne gespeichertes Rechts-Gebiet. Ohne passende lokale KI gibt es keine KI-Auswertung."
     on-prem: "Die KI läuft hier auf diesem Computer. Ihre Texte bleiben hier."
     unknown: "Fragen Sie die Leute, die Citizen hier betreiben: Wohin gehen meine Texte?"
   deployment:

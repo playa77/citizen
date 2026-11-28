@@ -1,5 +1,16 @@
 # Changelog — module `strafrecht`
 
+## 0.3.0 — 2026-11-28
+
+- WP-139: experimental own-matter accused/injured preparation, referral-first
+  profile, qualified critical StPO deadlines and conditional §40 arithmetic.
+- Information-only limitation, minimised role intake/dossier, guarded form-only
+  objection and mandatory-defence preparation; neutral automatic draft selection.
+- Local-only inference declaration without consent override; source scope StGB,
+  StPO, JGG, SGB XIV and OWiG, DE/EN/de-LS draft copy and 20 synthetic cases.
+- Parameters proposed and human/legal/language review pending under D-071;
+  no live-quality, populated deployment corpus or verified-promotion claim.
+
 Module semver (ARCHITECTURE.md § 6.2), independent of the core version.
 
 ## 0.2.0 — 2026-11-16 (WP-96)

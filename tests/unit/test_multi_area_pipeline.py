@@ -131,9 +131,8 @@ class TestAreaToSourceTypes:
         assert "bgb" in AREA_TO_SOURCE_TYPES["schenkungsrecht"]
         assert "erbstg" in AREA_TO_SOURCE_TYPES["schenkungsrecht"]
 
-    def test_strafrecht_no_sources(self) -> None:
-        # No corpus source yet (placeholder).
-        assert AREA_TO_SOURCE_TYPES["strafrecht"] == ()
+    def test_strafrecht_has_criminal_and_victim_sources(self) -> None:
+        assert AREA_TO_SOURCE_TYPES["strafrecht"] == ("stgb", "stpo", "jgg", "sgb14", "owig")
 
 
 # ---------------------------------------------------------------------------

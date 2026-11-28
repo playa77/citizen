@@ -1,28 +1,53 @@
-# Strafrecht — stub module (WP-93, D-038).
-#
-# Tier `experimental`: carries the v2.0.0 behaviour of the legacy area key
-# (intake routing, corpus mapping) — no deadline specs,
-# no calculators, no goldset. Enabled in dev/self, disabled in provider (D-037).
-
-# Semantic Version: 0.2.0 | 2026-11-16 — WP-96: compliance declarations
-# (deny phrases, disclaimer addendum, special regime Art. 10 DSGVO).
-# 0.1.1 | 2026-11-16 — WP-94: intake rows declare `order`
-
 id: strafrecht
-version: 0.2.0
-core_api: ">=3.0,<4.0"
+version: 0.3.0
+core_api: '>=3.12,<4.0'
 title:
-  de: "Strafrecht"
-  en: "Criminal law"
+  de: Strafrecht
+  en: Criminal law
 tier: experimental
+inference_policy: local-only
 scope:
-  summary_de: "Anzeige, Strafbefehl, Strafverfahren aus Sicht der betroffenen Person (StGB, StPO)"
+  summary_de: Eigene Strafsache als beschuldigte oder verletzte Person verstehen und fachliche Hilfe vorbereiten.
   own_matter_only: true
+  third_party_assistance: false
+  out_of_scope:
+  - Strafverfolgung und Tätigkeiten für Behörden
+  - Verteidigungsstrategie, Schuldprognose oder verbindliche Rechtsmittelentscheidung
+  - Jugendstrafrecht und ungeklärte Sonderregime; nur Verweis an fachliche Hilfe
 corpus: corpus.yaml
 intake: intake.yaml
+prompts: prompts/profile.yaml
+legacy_aliases: []
+intake_schema: intake-schema.yaml
+dossier: dossier.yaml
+fristen: fristen.yaml
+parameters:
+  domain: strafrecht
+  files:
+  - parameters/*.yaml
+calculators: calculators:CALCULATORS
+document_templates: documents/templates.yaml
+documents:
+- strafbefehl_einspruch
+- pflichtverteidigung_vorbereitung
+- beratung_vorbereitung
+goldset:
+  path: goldset/goldset-v0.3.0.yaml
+plain_language:
+  files:
+    de: copy/de/plain.yaml
+    en: copy/en/plain.yaml
+    de-LS: copy/de-LS/plain.yaml
+  goldset: goldset/plain-v1.0.0.yaml
+errata: errata.yaml
 compliance:
   purpose_drift_deny_file: compliance/deny-phrases.json
   special_regimes:
-    - "DSGVO Art. 10 (Daten über Straftaten)"
+  - DSGVO Art. 10 (Daten über Straftaten)
+  - 'Jugendstrafrecht: keine automatische Anwendung der Erwachsenenregeln'
   disclaimer_addendum: DISCLAIMER_ADDENDUM.md
-legacy_aliases: []
+  referral:
+    required: true
+    targets:
+    - Strafverteidigung
+    - Opferberatung oder anwaltliche Hilfe für Verletzte

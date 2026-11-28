@@ -1,0 +1,143 @@
+{
+  "retrieved_on": "2026-11-28",
+  "snapshots": [
+    {
+      "id": "stgb40",
+      "url": "https://www.gesetze-im-internet.de/stgb/__40.html",
+      "sha256": "0f879cf078140f9015dd7e034234f67b52c715974c4f31c741c59afb66850b5b",
+      "bytes": 4409
+    },
+    {
+      "id": "stgb78",
+      "url": "https://www.gesetze-im-internet.de/stgb/__78.html",
+      "sha256": "677b99404503794ebfe711efd78e07c0f999004f75845b917b9c9d8859567eca",
+      "bytes": 5097
+    },
+    {
+      "id": "stgb78a",
+      "url": "https://www.gesetze-im-internet.de/stgb/__78a.html",
+      "sha256": "6848337a2f9c806a35098c84a872077df1b80b88412a0b2b609f3c46615b3d42",
+      "bytes": 3517
+    },
+    {
+      "id": "stgb78b",
+      "url": "https://www.gesetze-im-internet.de/stgb/__78b.html",
+      "sha256": "7efc4c0f8f08aaaf0eebce72b59ac57de3730df91f9ccd715dbd9b8d90850804",
+      "bytes": 8117
+    },
+    {
+      "id": "stgb78c",
+      "url": "https://www.gesetze-im-internet.de/stgb/__78c.html",
+      "sha256": "af3ce0e219ff5282f1e194583ee72440b425146bff53e64178f94a275b5b1c28",
+      "bytes": 7827
+    },
+    {
+      "id": "stpo43",
+      "url": "https://www.gesetze-im-internet.de/stpo/__43.html",
+      "sha256": "46388a200728673369f1a9d624440b0532044782305cb693184bc4cc86513274",
+      "bytes": 3885
+    },
+    {
+      "id": "stpo410",
+      "url": "https://www.gesetze-im-internet.de/stpo/__410.html",
+      "sha256": "7d04a61fbdd7ae4e448192d47f9f6ba972b634c392af0aa8353dbf6f33b09086",
+      "bytes": 3957
+    },
+    {
+      "id": "stpo314",
+      "url": "https://www.gesetze-im-internet.de/stpo/__314.html",
+      "sha256": "cc92084741cd2f0e290c247e5dc9c3ca3eca05b2febed679298696454f6e76ed",
+      "bytes": 3942
+    },
+    {
+      "id": "stpo341",
+      "url": "https://www.gesetze-im-internet.de/stpo/__341.html",
+      "sha256": "8528e5269642c2323aed6cb522a66c636a76687f2dfcb35412fc2f0371bd2f60",
+      "bytes": 3977
+    },
+    {
+      "id": "stpo172",
+      "url": "https://www.gesetze-im-internet.de/stpo/__172.html",
+      "sha256": "1dbc286fc98542278c7be353b5e295f84cbfb2ae1736f67ec49fbfc0de604b82",
+      "bytes": 5225
+    },
+    {
+      "id": "stpo136",
+      "url": "https://www.gesetze-im-internet.de/stpo/__136.html",
+      "sha256": "e4780ba04adc6025395b80098514d7aef42e3e501d5b2197d86947aae80e80ff",
+      "bytes": 5896
+    },
+    {
+      "id": "stpo140",
+      "url": "https://www.gesetze-im-internet.de/stpo/__140.html",
+      "sha256": "52c69533bd679688ff699c908dfb74d4f2201c43a2ae898143ede73b17cad88b",
+      "bytes": 6187
+    },
+    {
+      "id": "stpo141",
+      "url": "https://www.gesetze-im-internet.de/stpo/__141.html",
+      "sha256": "0e42c94c0aa50b4183d78e8778b615d8b03edfb1641c57237e2c249a18230b6a",
+      "bytes": 5855
+    },
+    {
+      "id": "jgg1",
+      "url": "https://www.gesetze-im-internet.de/jgg/__1.html",
+      "sha256": "4a31fa678f04d0f500866ceaa7e02c40fd277f95c220a0e2cec7b87b84e3b936",
+      "bytes": 3949
+    },
+    {
+      "id": "sgb14",
+      "url": "https://www.gesetze-im-internet.de/sgb_14/__1.html",
+      "sha256": "b1c258a66dc790d086dcdaf1d7a8aef07739499a26d763cc7bc7803bd493184a",
+      "bytes": 5101
+    },
+    {
+      "id": "stgb",
+      "url": "https://www.gesetze-im-internet.de/stgb/index.html",
+      "sha256": "b31c355407e9bd1738b27b1f02bcd929e4e8e7b27b450463b1e2ca23944d5b1b",
+      "bytes": 110504
+    },
+    {
+      "id": "jgg",
+      "url": "https://www.gesetze-im-internet.de/jgg/index.html",
+      "sha256": "c9dd800b78d3559722b074991f73ee3c3528514b96ef985861c8f03ff72d8bfd",
+      "bytes": 38629
+    },
+    {
+      "id": "sgb14index",
+      "url": "https://www.gesetze-im-internet.de/sgb_14/index.html",
+      "sha256": "b67ce2ce8965c18083527aecff68c037cd23d385c71fefb9d348d735d75dc081",
+      "bytes": 45833
+    },
+    {
+      "id": "stpo171",
+      "url": "https://www.gesetze-im-internet.de/stpo/__171.html",
+      "sha256": "012a3a77a06ab25d20024b5df631df596fb17ea21a9cb3c3b0cbc60714f93dff",
+      "bytes": 4106
+    },
+    {
+      "id": "stpo406i",
+      "url": "https://www.gesetze-im-internet.de/stpo/__406i.html",
+      "sha256": "ccd8b45ef7a534c6d0dce49aef00b43ab23123b0e443ed8d3bf3d0c38c054ffb",
+      "bytes": 6417
+    },
+    {
+      "id": "stpo395",
+      "url": "https://www.gesetze-im-internet.de/stpo/__395.html",
+      "sha256": "b72924e2ac7adbe7f4c26adde6167ac317a1a2401b514e3a2f9cb19e8f0020ab",
+      "bytes": 7555
+    },
+    {
+      "id": "jgg109",
+      "url": "https://www.gesetze-im-internet.de/jgg/__109.html",
+      "sha256": "b97dc0c215eecea3094b7aa89969d4f6d037c8e153ed975c906351cc5b2a422f",
+      "bytes": 5177
+    },
+    {
+      "id": "stpo411",
+      "url": "https://www.gesetze-im-internet.de/stpo/__411.html",
+      "sha256": "1fe878a0553015b289028391955f2ffc8b34dd52ed4f9bf5b16f4ef777ddf6ab",
+      "bytes": 4742
+    }
+  ]
+}

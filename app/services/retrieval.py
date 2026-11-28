@@ -30,6 +30,7 @@ from app.core.router import EmbeddingError, OpenRouterClient
 from app.db.models import LegalChunk, LegalSource
 from app.db.session import get_async_session
 from app.db.vector_backend import cosine_distance
+from app.services.inference_policy import inference_bound
 
 logger = logging.getLogger(__name__)
 
@@ -52,6 +53,9 @@ _STATUTE_TO_SOURCE_TYPE: dict[str, list[str]] = {
     "BKatV": ["bkatv"],
     "FeV": ["fev"],
     "StPO": ["stpo"],
+    "StGB": ["stgb"],
+    "JGG": ["jgg"],
+    "SGB XIV": ["sgb14"],
     "FamFG": ["famfg"],
     "EStG": ["estg"],
     "AO": ["ao"],
@@ -108,6 +112,7 @@ class RetrievalError(Exception):
     """Raised when the retrieval engine fails irrecoverably."""
 
 
+@inference_bound("legal_areas")
 async def retrieve_chunks_for_areas(
     legal_areas: list[str],
     issues: list[str],

@@ -1376,7 +1376,7 @@ EUR-Lex ingestion preserves article identity and official provenance, and
 rejects empty/challenge/incomplete content. Offline parser fixtures and source
 inspection do not establish successful deployment ingestion, live inference
 quality or reviewed promotion. Human review remains deferred under D-071.
-Current disclaimer acknowledgement is `v3.10.0`; prompt set is `3.11.0`.
+Current disclaimer acknowledgement is `v3.11.0`; prompt set is `3.12.0`.
 
 
 
@@ -1426,7 +1426,7 @@ annex rules are versioned parameters, not a complete ingested corpus.
 Exact paragraph lookup matches hierarchy segments, so §1 cannot boost §10.
 No deployment ingestion, live inference or human promotion is established.
 
-Current disclaimer acknowledgement is `v3.10.0`; prompt set is `3.11.0`.
+Current disclaimer acknowledgement is `v3.11.0`; prompt set is `3.12.0`.
 
 ### WP-135 family implementation (core 3.10.0 / module API 3.8)
 
@@ -1483,7 +1483,7 @@ No Düsseldorfer Tabelle, income-group or self-retention data is bundled
 Drafts `pruefhinweise`, `auskunft`, `stellungnahme`, `uvg_vorbereitung` retain
 `[BITTE PRÜFEN]`, meet no deadline and send nothing automatically. Custody,
 contact and child welfare remain referral-first; minimise third-party data.
-Current disclaimer acknowledgement is `v3.10.0`; prompt set is `3.11.0`.
+Current disclaimer acknowledgement is `v3.11.0`; prompt set is `3.12.0`.
 Human review/promotion and live-inference quality remain pending (D-071).
 
 ### WP-136 residence/asylum preparation (core 3.11.0 / module API 3.9)
@@ -1554,7 +1554,7 @@ their existing `lang` parameter. Additional-language dates use ISO `YYYY-MM-DD`;
 The deterministic sentence/duty-of-care checks include these scripts and
 selected discouraging phrases; they do not replace fluent human review.
 
-Current disclaimer acknowledgement is `v3.10.0`; prompt set is `3.11.0`.
+Current disclaimer acknowledgement is `v3.11.0`; prompt set is `3.12.0`.
 
 The approved WP-136 safety supplement adds optional `excludes_confirmed` to
 module deadline specs. A true excluded fact rejects direct evaluation; dossier
@@ -1649,5 +1649,52 @@ retaining stored keys; module inheritance scope includes already-supported
 FamFG. No database migration, deployed corpus population or live inference is
 part of this change. Parameters remain proposed and DE/EN/de-LS copy remains
 draft pending human review under D-071. See D-080 and the module README for
-precise coverage and verification. Disclaimer acknowledgement is `v3.10.0`;
-prompt set is `3.11.0`.
+precise coverage and verification. Disclaimer acknowledgement is `v3.11.0`;
+prompt set is `3.12.0`.
+
+
+### WP-139 criminal preparation (core 3.14.0 / module API 3.12)
+
+`strafrecht` 0.3.0 is experimental, own-matter and referral-first for accused
+and injured persons. Explicit selection is required. Supported qualified
+critical dates: penal-order objection (§410 StPO), appeal/revision with separate
+confirmed pronouncement/presence or effective service (§§314/341), and the separate
+§172(1) complaint and §172(2) judicial-application clocks. The latter requires
+confirmed admissibility and no statutory exclusion; preparing the actual
+application remains for legal assistance. Youth, foreign/special regimes, disputed triggers and missing confirmations
+produce referral without a definitive date. The local StPO §43 calendar is reused.
+§40 arithmetic is a conditional 2026 daily-rate comparison from confirmed net
+income and period days; it is neither sentencing nor a living-needs assessment.
+Limitation remains information-only. Drafts contain no merits or statement on
+an accusation; defence appointment is only prepared, not promised. Unconfirmed
+material retains `[BITTE PRÜFEN]`. Module copy/parameters remain draft/proposed.
+
+The manifest declares `inference_policy: local-only`. Any mixed selection inherits
+this restriction. Before case-derived retrieval/embeddings or inference, and at
+every outbound attempt, an enabled on-prem profile and loopback chat **and**
+embedding destinations are required. There is no external fallback or consent
+override; a configured but disabled local profile remains disabled. With local
+inference unavailable, analysis retains normalization and deterministic
+preparation in existing SSE envelopes: the existing `module_selection` event
+has `status: required` and payload error `INFERENCE_POLICY_REQUIRED`; terminal
+output explains local-only processing and referral. Conversation/case-chat done
+events retain `selection_required: true` and disclosure/provenance with explanatory
+`full_response`. Re-evaluation returns `INFERENCE_POLICY_REQUIRED` and detail.
+
+Persisted conversation history lacks authoritative module scope. Both conversation
+inference entry points therefore require local inference even when a later
+message selects another module. This prevents export of retained restricted
+content through a changed selection. Explicitly scoped new analyses and saved-case
+chat use their explicit/recorded scope. Preselection intake and preset suggestions
+also lack trustworthy scope: without suitable local inference they use existing
+deterministic fallbacks. Unscoped ingestion always retains local extraction/OCR;
+AI OCR synthesis is suppressed when local inference is unavailable. No new
+history storage, consent field or endpoint is introduced. These are technical
+egress restrictions, not a lawful-basis determination under Art. 10 GDPR.
+
+StGB (`stgb`), JGG (`jgg`) and SGB XIV (`sgb14`) join the existing federal-statute
+catalog and PostgreSQL source constraint via migration 024; StPO and OWiG are
+reused. Sources remain explicitly selected; implementation does not ingest a
+deployment corpus. Dated primary-source evidence is in the module's `sources/`.
+Human promotion/legal-language review and live inference quality remain pending.
+Current acknowledgement is `v3.11.0`, prompt set `3.12.0`; see D-081.

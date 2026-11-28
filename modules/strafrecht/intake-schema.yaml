@@ -1,0 +1,216 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://citizen.local/schemas/strafrecht-intake-v0.3.0
+title: 'Own criminal matter: minimised accused/injured preparation'
+type: object
+additionalProperties: false
+required:
+- own_matter_confirmed
+- role
+properties:
+  own_matter_confirmed:
+    const: true
+  role:
+    enum:
+    - accused
+    - injured
+  synthetic_data_confirmed:
+    type: boolean
+  document_type:
+    enum:
+    - strafbefehl
+    - urteil
+    - einstellungsbescheid
+    - beschwerdebescheid
+    - vorladung
+    - anhoerung
+    - anklageschrift
+    - sonstiges
+  zustellungsart:
+    enum:
+    - inland
+    - ausland
+    - oeffentlich
+  bundesland:
+    enum:
+    - BB
+    - BE
+    - BW
+    - BY
+    - HB
+    - HE
+    - HH
+    - MV
+    - NI
+    - NW
+    - RP
+    - SH
+    - SL
+    - SN
+    - ST
+    - TH
+  feiertagskalender_bestaetigt:
+    type: boolean
+  feiertage_zusaetzlich:
+    type: array
+    items:
+      type: string
+      format: date
+    maxItems: 366
+  calculation_type:
+    enum:
+    - day_fine_plausibility
+    - limitation_information
+    - none
+  year:
+    type: integer
+    description: Only documented 2026 arithmetic is supported.
+  imposed_daily_rate_cents:
+    type: integer
+    minimum: 1
+  applicability_confirmed:
+    type:
+    - boolean
+    - 'null'
+  current_regime_confirmed:
+    type:
+    - boolean
+    - 'null'
+  adult_general_criminal_law_confirmed:
+    type:
+    - boolean
+    - 'null'
+  income_basis_confirmed:
+    type:
+    - boolean
+    - 'null'
+  no_special_income_adjustments_confirmed:
+    type:
+    - boolean
+    - 'null'
+  bescheid_datum:
+    type:
+    - string
+    - 'null'
+    format: date
+    description: Separately confirmed event; document date never substitutes service or knowledge.
+  zustellung_tatsaechlich:
+    type:
+    - string
+    - 'null'
+    format: date
+    description: Separately confirmed event; document date never substitutes service or knowledge.
+  ereignis_datum:
+    type:
+    - string
+    - 'null'
+    format: date
+    description: Separately confirmed event; document date never substitutes service or knowledge.
+  qualifikationen:
+    type: object
+    additionalProperties: false
+    properties:
+      abwesenheit_ohne_vertretung_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+      antrag_172_2_statthaft_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+      bekanntmachung_wirksam_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+      belehrung_vollstaendig_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+      berufung_statthaft_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+      beschwerde_172_1_statthaft_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+      einspruch_statthaft_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+      keine_172_2_ausschlussgruende_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+      revision_statthaft_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+      strafbefehl_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+      strafrecht_auslandsbezug:
+        type:
+        - boolean
+        - 'null'
+      strafrecht_belehrung_fehlt:
+        type:
+        - boolean
+        - 'null'
+      strafrecht_eigene_rolle_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+      strafrecht_erwachsenenverfahren_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+      strafrecht_fristbeginn_streitig:
+        type:
+        - boolean
+        - 'null'
+      strafrecht_jugendverfahren:
+        type:
+        - boolean
+        - 'null'
+      strafrecht_regelverfahren_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+      strafrecht_sonderregime:
+        type:
+        - boolean
+        - 'null'
+      urteil_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+      verkuendung_in_anwesenheit_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+      verletzten_antragstellerrolle_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+      zustellung_wirksam_bestaetigt:
+        type:
+        - boolean
+        - 'null'
+    description: Only explicit rule confirmations; no offence narrative. Unknown stays unknown.
+  income_period_net_cents:
+    type: integer
+    minimum: 0
+  income_period_days:
+    type: integer
+    minimum: 1
+    maximum: 366
+  comparison_only_confirmed:
+    type:
+    - boolean
+    - 'null'
+  zugang_tatsaechlich:
+    type:
+    - string
+    - 'null'
+    format: date

@@ -335,7 +335,10 @@ async def test_module_plain(client: httpx.AsyncClient) -> None:
     inheritance = await client.get("/api/v1/modules/erbrecht/plain", headers=HEADERS)
     assert inheritance.status_code == 200
     assert set(inheritance.json()["available_languages"]) == {"de", "de-LS", "en"}
-    stub = await client.get("/api/v1/modules/strafrecht/plain", headers=HEADERS)
+    criminal = await client.get("/api/v1/modules/strafrecht/plain", headers=HEADERS)
+    assert criminal.status_code == 200
+    assert set(criminal.json()["available_languages"]) == {"de", "de-LS", "en"}
+    stub = await client.get("/api/v1/modules/andere/plain", headers=HEADERS)
     assert stub.status_code == 404
     assert stub.json()["detail"]["error"] == "PLAIN_LANGUAGE_UNAVAILABLE"
     unknown = await client.get("/api/v1/modules/nope/plain", headers=HEADERS)

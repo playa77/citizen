@@ -28,8 +28,8 @@ from app.core.config import settings
 from app.core.pipeline import PipelineState, run_pipeline
 from app.core.router import get_shared_client
 from app.services.disclosure import build_disclosure_and_provenance
+from app.services.inference_policy import inference_bound
 from app.services.prompts import (
-    SELECTION_REQUIRED_TEXT,
     ModuleSelectionRequired,
     get_chat_prompt,
     require_inference_scope,
@@ -50,6 +50,7 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 
 
+@inference_bound("legal_areas", unscoped=True)
 async def run_first_message_pipeline(
     document_texts: list[str],
     legal_areas: list[str] | None = None,
@@ -89,6 +90,7 @@ async def run_first_message_pipeline(
     yield f"data: {json.dumps(final_payload, ensure_ascii=False)}\n\n"
 
 
+@inference_bound("legal_areas", unscoped=True)
 async def generate_chat_response(
     messages: list[dict[str, str]],
     *,
@@ -119,12 +121,12 @@ async def generate_chat_response(
     """
     try:
         require_inference_scope(legal_areas)
-    except ModuleSelectionRequired:
+    except ModuleSelectionRequired as exc:
         disclosure, provenance = build_disclosure_and_provenance(settings, legal_areas)
         payload = {
             "type": "done",
             "conversation_id": conversation_id,
-            "full_response": SELECTION_REQUIRED_TEXT,
+            "full_response": str(exc),
             "selection_required": True,
             "disclosure": disclosure.model_dump(mode="json"),
             "provenance": provenance.model_dump(mode="json"),

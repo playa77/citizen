@@ -1,0 +1,72 @@
+format: citizen-plain-copy-v1.0
+module: strafrecht
+language: en
+review:
+  status: draft
+  reviewer: null
+  date: null
+  note: Human legal/language review pending under D-071.
+findings:
+  frist_pruefen:
+    title: Check deadline
+    text: Seek defence counsel or victim support now. Confirm service, pronouncement and receipt separately.
+    next_step: Check the correct remedy, form and timely receipt personally.
+  rechte_klaeren:
+    title: Clarify rights
+    text: Seek defence counsel or victim support now. Accused persons may remain silent about the accusation
+      and consult defence counsel.
+    next_step: Confirm your own role. Ask about suitable assistance.
+  tagessatz_pruefen:
+    title: Check daily rate
+    text: Seek defence counsel or victim support now. This conditional comparison does not determine a
+      sentence.
+    next_step: Confirm the income period and subsistence needs with counsel.
+  einordnung_offen:
+    title: More facts needed
+    text: Seek defence counsel or victim support now. No reliable result is available. No limitation expiry
+      is determined.
+    next_step: Use only necessary redacted documents for your appointment.
+deadlines:
+  st_einspruch:
+    title: 'Penal order: check objection'
+    action: Seek defence counsel or victim support now. This sheet submits nothing and preserves no deadline.
+    referral_when_not_applicable: true
+    texts: &id001
+      computed: 'Seek defence counsel or victim support now. Calculated end: {frist_ende}. Basis: {basis}.
+        Check the facts and form.'
+      provisional: 'Seek defence counsel or victim support now. Provisional end: {frist_ende}. Confirm
+        missing facts.'
+      missing_input: Seek defence counsel or victim support now. Confirmed facts are missing. No reliable
+        date is available.
+      not_applicable: Seek defence counsel or victim support now. This rule does not apply. Other deadlines
+        may still run.
+  st_berufung_verkuendung:
+    title: Check appeal after pronouncement
+    action: Seek defence counsel or victim support now. This sheet submits nothing and preserves no deadline.
+    referral_when_not_applicable: true
+    texts: *id001
+  st_revision_verkuendung:
+    title: Check revision after pronouncement
+    action: Seek defence counsel or victim support now. This sheet submits nothing and preserves no deadline.
+    referral_when_not_applicable: true
+    texts: *id001
+  st_berufung_zustellung:
+    title: Check appeal after service
+    action: Seek defence counsel or victim support now. This sheet submits nothing and preserves no deadline.
+    referral_when_not_applicable: true
+    texts: *id001
+  st_revision_zustellung:
+    title: Check revision after service
+    action: Seek defence counsel or victim support now. This sheet submits nothing and preserves no deadline.
+    referral_when_not_applicable: true
+    texts: *id001
+  st_beschwerde_einstellung:
+    title: Check complaint against dismissal
+    action: Seek defence counsel or victim support now. This sheet submits nothing and preserves no deadline.
+    referral_when_not_applicable: true
+    texts: *id001
+  st_klageerzwingung:
+    title: Check court application under §172
+    action: Seek defence counsel or victim support now. This sheet submits nothing and preserves no deadline.
+    referral_when_not_applicable: true
+    texts: *id001

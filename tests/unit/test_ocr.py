@@ -349,6 +349,7 @@ class TestProcessDocumentWithSynthesis:
             text = await process_document(upload, synthesize=False)
         assert "result" in text
 
+    @pytest.mark.usefixtures("local_inference_profile")
     async def test_synthesis_on_uses_llm(self) -> None:
         import io
         buf = io.BytesIO()

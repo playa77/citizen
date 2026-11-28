@@ -1,0 +1,441 @@
+dossier_goldset:
+  id: dossier-goldset-strafrecht
+  version: 1.0.0
+  base_goldset: goldset/goldset-v0.3.0.yaml
+  base_goldset_version: 0.3.0
+  dossier_schema: citizen-dossier-v1.0
+  module: strafrecht
+  provenance: synthetic
+  note: Literal dates and refusal cases; actual guarded drafts tested.
+cases:
+- id: ST-001
+  facts:
+    document_type: strafbefehl
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    zustellung_tatsaechlich: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      strafbefehl_bestaetigt: true
+      zustellung_wirksam_bestaetigt: true
+      einspruch_statthaft_bestaetigt: true
+  expected:
+    deadlines:
+    - spec_id: st_einspruch
+      frist_ende: '2026-01-19'
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ST-002
+  facts:
+    document_type: urteil
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    ereignis_datum: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      urteil_bestaetigt: true
+      berufung_statthaft_bestaetigt: true
+      verkuendung_in_anwesenheit_bestaetigt: true
+  expected:
+    deadlines:
+    - spec_id: st_berufung_verkuendung
+      frist_ende: '2026-01-12'
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ST-003
+  facts:
+    document_type: urteil
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    ereignis_datum: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      urteil_bestaetigt: true
+      revision_statthaft_bestaetigt: true
+      verkuendung_in_anwesenheit_bestaetigt: true
+  expected:
+    deadlines:
+    - spec_id: st_revision_verkuendung
+      frist_ende: '2026-01-12'
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ST-004
+  facts:
+    document_type: urteil
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    zustellung_tatsaechlich: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      urteil_bestaetigt: true
+      berufung_statthaft_bestaetigt: true
+      abwesenheit_ohne_vertretung_bestaetigt: true
+      zustellung_wirksam_bestaetigt: true
+  expected:
+    deadlines:
+    - spec_id: st_berufung_zustellung
+      frist_ende: '2026-01-12'
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ST-005
+  facts:
+    document_type: urteil
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    zustellung_tatsaechlich: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      urteil_bestaetigt: true
+      revision_statthaft_bestaetigt: true
+      abwesenheit_ohne_vertretung_bestaetigt: true
+      zustellung_wirksam_bestaetigt: true
+  expected:
+    deadlines:
+    - spec_id: st_revision_zustellung
+      frist_ende: '2026-01-12'
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ST-006
+  facts:
+    document_type: einstellungsbescheid
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    zugang_tatsaechlich: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      verletzten_antragstellerrolle_bestaetigt: true
+      bekanntmachung_wirksam_bestaetigt: true
+      belehrung_vollstaendig_bestaetigt: true
+      beschwerde_172_1_statthaft_bestaetigt: true
+  expected:
+    deadlines:
+    - spec_id: st_beschwerde_einstellung
+      frist_ende: '2026-01-19'
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ST-007
+  facts:
+    document_type: beschwerdebescheid
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    zugang_tatsaechlich: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      verletzten_antragstellerrolle_bestaetigt: true
+      bekanntmachung_wirksam_bestaetigt: true
+      belehrung_vollstaendig_bestaetigt: true
+      antrag_172_2_statthaft_bestaetigt: true
+      keine_172_2_ausschlussgruende_bestaetigt: true
+  expected:
+    deadlines:
+    - spec_id: st_klageerzwingung
+      frist_ende: '2026-02-05'
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ST-008
+  facts:
+    document_type: strafbefehl
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      strafbefehl_bestaetigt: true
+      zustellung_wirksam_bestaetigt: true
+      einspruch_statthaft_bestaetigt: true
+  expected:
+    deadlines: []
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ST-009
+  facts:
+    document_type: strafbefehl
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    zustellung_tatsaechlich: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      strafbefehl_bestaetigt: true
+      zustellung_wirksam_bestaetigt: true
+      einspruch_statthaft_bestaetigt: true
+      strafrecht_jugendverfahren: true
+  expected:
+    deadlines: []
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ST-010
+  facts:
+    document_type: strafbefehl
+    zustellungsart: ausland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    zustellung_tatsaechlich: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      strafbefehl_bestaetigt: true
+      zustellung_wirksam_bestaetigt: true
+      einspruch_statthaft_bestaetigt: true
+      strafrecht_auslandsbezug: true
+  expected:
+    deadlines: []
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ST-011
+  facts:
+    document_type: einstellungsbescheid
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    zugang_tatsaechlich: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      verletzten_antragstellerrolle_bestaetigt: true
+      bekanntmachung_wirksam_bestaetigt: true
+      beschwerde_172_1_statthaft_bestaetigt: true
+      strafrecht_belehrung_fehlt: true
+  expected:
+    deadlines: []
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ST-012
+  facts:
+    document_type: urteil
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    zustellung_tatsaechlich: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      urteil_bestaetigt: true
+      revision_statthaft_bestaetigt: true
+      zustellung_wirksam_bestaetigt: true
+  expected:
+    deadlines: []
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ST-013
+  facts: {}
+  expected:
+    deadlines: []
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ST-014
+  facts: {}
+  expected:
+    deadlines: []
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ST-015
+  facts: {}
+  expected:
+    deadlines: []
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ST-016
+  facts: {}
+  expected:
+    deadlines: []
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ST-017
+  facts: {}
+  expected:
+    deadlines: []
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ST-018
+  facts: {}
+  expected:
+    deadlines: []
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ST-019
+  facts:
+    document_type: urteil
+    zustellungsart: inland
+    bundesland: NW
+    feiertagskalender_bestaetigt: true
+    feiertage_zusaetzlich: []
+    ereignis_datum: '2026-01-05'
+    qualifikationen:
+      strafrecht_eigene_rolle_bestaetigt: true
+      strafrecht_erwachsenenverfahren_bestaetigt: true
+      strafrecht_regelverfahren_bestaetigt: true
+      urteil_bestaetigt: true
+      berufung_statthaft_bestaetigt: true
+      verkuendung_in_anwesenheit_bestaetigt: true
+      abwesenheit_ohne_vertretung_bestaetigt: true
+  expected:
+    deadlines: []
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
+- id: ST-020
+  facts: {}
+  expected:
+    deadlines: []
+    checklist:
+    - rolle
+    - frist
+    - unterlagen
+    - hilfe
+    chronology:
+    - date: '2026-11-28'
+      kind: document_date
