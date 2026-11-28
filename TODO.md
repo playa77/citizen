@@ -1,5 +1,8 @@
 # Implementation order
 
+**Current status (2026-11-28, D-082):** Owner-evaluated, approved and supported within the documented scope. Legal-area modules use tier `verified`; `andere` remains an approved routing-only catch-all at tier `experimental`. Earlier implementation snapshots below describe pre-approval status. This approval does not assert deployment ingestion, live-inference measurements, GUI acceptance or a processing lawful basis.
+
+
 ## 1. Blocking TODO: module selection and session restore
 
 **Backend prerequisite completed; GUI work remains separately owned.** The
@@ -53,71 +56,18 @@ or verified in this session. This checklist requires both repositories.
 The separately owned GUI and combined checks remain open; the owner's newer
 direction permits backend step 2 to proceed (D-069, backend continuation direction).
 
-## 2. Implement the remaining legal-area modules
+## 2. Legal-area modules — implemented, evaluated and approved
 
-- [x] WP-130 backend implementation: `schuldnerrecht` 0.2.0, core 3.5.0 /
-  module API 3.3. Verification and operational limits: D-072 and its linked
-  completion plan. Human reviews remain deferred until all modules are
-  implemented (D-071); no verified promotion is claimed.
-- [x] WP-131 experimental backend implementation: `mietrecht` 0.2.0,
-  core 3.6.0 / module API 3.4. Regional-source coverage remains explicitly
-  partial; unknown or expired designations return unavailable results.
-  Verification and operational limits: [D-073](docs/decisions/D-073-wp131-tenancy-implementation.md).
-  No human review/promotion, deployment corpus population or live-inference
-  quality claim (D-071).
-- [x] WP-132 experimental backend implementation: `arbeitsrecht` 0.2.0,
-  core 3.7.0 / module API 3.5. Critical dismissal warning, separate knowledge
-  facts, qualified statutory calculators and 18 synthetic cases. §38 timing
-  limits remain explicit; non-working-day backwards targets require separate
-  review. Verification and operational limits: [D-074](docs/decisions/D-074-wp132-employment-implementation.md).
-  No deployment ingestion, live-inference or human-promotion claim (D-071).
-- [x] WP-133 experimental backend implementation: `vertragsrecht` 0.2.0,
-  core 3.8.0 / module API 3.6. Qualified consumer dates and arithmetic,
-  EGBGB/EUR-Lex article identities, guarded drafts and 20 synthetic cases.
-  §477 is not a filing deadline; direct EUR-Lex ingestion remains unverified
-  because the publisher returned challenge/empty responses. Verification and
-  limits: [D-075](docs/decisions/D-075-wp133-contract-implementation.md).
-  Human review/promotion, deployment ingestion and live inference remain pending.
-- [x] WP-134 experimental backend implementation: `verkehrsrecht` 0.1.0,
-  core 3.9.0 / module API 3.7. Qualified objection dates, shared StPO rollover,
-  selected speed-table and current-regime limitation/ban/register checks,
-  guarded drafts and 20 synthetic cases. Annex/table retrieval remains partial;
-  no complete BKat coverage, live quality or human promotion is claimed.
-  Verification and limits: [D-076](docs/decisions/D-076-wp134-traffic-implementation.md).
-- [x] WP-135 experimental backend implementation: `familienrecht` 0.3.0,
-  core 3.10.0/module API 3.8. Qualified ordinary complaint, statutory 2026
-  minimum/UVG checks, conditional retroactivity, guarded drafts and 20 synthetic
-  cases. OQ-7 guideline reuse stays open; no bundled table/self-retention or
-  spousal award calculation. Limits and verification: [D-077](docs/decisions/D-077-wp135-family-implementation.md).
-  Human review/promotion, deployment ingestion and live quality remain pending.
-- [x] WP-136 experimental backend implementation: `aufenthaltsrecht` 0.1.0,
-  core 3.11.0/module API 3.9. Qualified current-law dates, separate interim
-  notification, conflict guards and referral without a date; conditional arithmetic,
-  guarded drafts, minimised dossier and eight language variants. Limits and
-  verification: [D-078](docs/decisions/D-078-wp136-residence-implementation.md).
-  State-law automation, unsupported/transition regimes, human review/promotion,
-  deployment ingestion, live quality and GUI/RTL acceptance remain pending.
-- [x] WP-137 experimental backend implementation: `steuerrecht` 0.1.0,
-  core 3.12.0/module API 3.10. Qualified domestic-post AO dates, bounded 2026
-  tariff/allowance/comparison/filing checks and guarded own-matter drafts.
-  Limits and verification: [D-079](docs/decisions/D-079-wp137-tax-implementation.md).
-  Third-party assistance, unsupported regimes/years, human promotion, deployed
-  corpus population and live quality remain unsupported or pending as documented.
-- [x] WP-138 experimental backend implementation: `erbrecht` 0.3.0,
-  core 3.13.0/module API 3.11. Qualified knowledge dates, bounded domestic shares,
-  conditional compulsory-share/2026 tax arithmetic and guarded preparation with
-  `schenkungsrecht` alias retained. Ordinary/donee limitation remains information-only.
-  Limits and verification: [D-080](docs/decisions/D-080-wp138-inheritance-implementation.md).
-  Unsupported families/regimes, human promotion, deployed corpus population and
-  live quality remain unavailable or pending as documented.
-- [x] WP-139 experimental backend implementation: `strafrecht` 0.3.0,
-  core 3.14.0/module API 3.12. Qualified critical criminal-procedure dates,
-  bounded §40 comparison, referral-first guarded drafts and mandatory local-only
-  inference including mixed scopes. Unscoped conversation/document paths fail
-  closed. Limits and verification: [D-081](docs/decisions/D-081-wp139-criminal-implementation.md).
-  Limitation remains information-only; human review/promotion,
-  deployment population, lawful-basis review and live quality remain pending.
-- [x] With the backend prerequisite complete and continuation approved, implement the remaining modules in the
-  [module catalog](docs/module-catalog.md). Its queue describes implementation
-  sequencing, not startup defaults or preselection. Keep the existing
-  authoring, legal-source review, goldset and promotion gates.
+WP-130–WP-139 are merged. The owner evaluated all modules and approved/supported
+them on 2026-11-28 ([D-082](docs/decisions/D-082-owner-module-approval.md)).
+All eleven legal-area modules use tier `verified`; `andere` is approved for its
+existing routing-only scope and retains technical tier `experimental`.
+See the [module catalog](docs/module-catalog.md) for current versions and limits.
+
+- [x] Complete implementation of all legal-area modules.
+- [x] Record owner evaluation and approval; update parameter/static-copy review metadata.
+- [x] Update supported module status and documentation.
+
+Approval preserves documented exclusions, generated-document draft status and
+Strafrecht local-only inference. It does not assert deployed corpus ingestion,
+live-inference measurements, lawful-basis review or separately owned GUI acceptance.

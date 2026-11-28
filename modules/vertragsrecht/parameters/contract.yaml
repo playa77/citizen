@@ -13,7 +13,7 @@ parameters:
   unit: rules
   valid_from: 2026-11-27
   valid_to: 2026-12-31
-  review_status: proposed
+  review_status: verified
   basis: §§355,356 BGB; Art.7 VO (EG)261/2004
   notes: '{"retrieved_on": "2026-11-27", "sources": ["https://www.gesetze-im-internet.de/bgb/__355.html",
     "https://www.gesetze-im-internet.de/bgb/__356.html", "https://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=CELEX:32004R0261:DE:HTML",
@@ -40,7 +40,7 @@ parameters:
   unit: rules
   valid_from: 2026-11-27
   valid_to: 2026-12-31
-  review_status: proposed
+  review_status: verified
   basis: §§247,288 BGB; Deutsche Bundesbank
   notes: '{"retrieved_on": "2026-11-27", "sources": ["https://www.bundesbank.de/de/bundesbank/organisation/agb-und-regelungen/basiszinssatz-607820"],
     "review": "Human review pending. Bounded snapshot, not an entitlement determination.", "quotes": ["fünf

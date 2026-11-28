@@ -1,4 +1,4 @@
-# Verkehrsrecht — experimental module
+# Verkehrsrecht — approved/supported module
 
 ## DE
 Unterstützung Ihrer eigenen Verkehrsordnungswidrigkeit und Beratungsvorbereitung.
@@ -12,7 +12,7 @@ Sanktionstabellen decken nur ausdrücklich bezeichnete gewöhnliche Geschwindigk
 Tilgung ist nicht Löschung; aus einer Punktsumme folgt keine automatische Fahrberechtigung oder Entziehung.
 Fahrverbotswirksamkeit und Beginn der Verbotsdauer unterscheiden sich. Nicht auf Grundlage dieser Ausgabe fahren.
 Unfälle, Straftaten, Alkohol/Drogen, Entziehung und internationale Fälle benötigen gesonderte Beratung.
-Entwürfe werden nicht versandt. Menschliche Prüfung und Live-Evaluation stehen aus; keine verifizierte Freigabe.
+Entwürfe werden nicht versandt. Freigabe durch den Projekteigentümer am 2026-11-28 (D-082); kein Nachweis einer Live-Evaluation wird behauptet.
 
 ## EN
 Support for your own traffic administrative-offence matter and advice appointment.
@@ -26,4 +26,4 @@ Sanction tables cover only expressly identified ordinary speeding cases.
 Retention expiry is not deletion; a points sum establishes neither driving entitlement nor automatic withdrawal.
 A driving ban taking effect differs from its duration starting. Do not drive on the basis of this output.
 Accidents, crimes, alcohol/drugs, licence withdrawal and international cases need separate advice.
-Drafts are not sent. Human review and live evaluation remain pending; no verified promotion is claimed.
+Drafts are not sent. Owner evaluation and approval completed on 2026-11-28 (D-082); no live evaluation report is asserted here.

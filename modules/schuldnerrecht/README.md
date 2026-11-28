@@ -1,7 +1,10 @@
-# Schuldnerrecht 0.2.0 — backend implementation
+# Schuldnerrecht 0.2.1 — backend implementation
 
-Experimental own-matter module; no default loading, no verified promotion.
-Human reviews are deferred under D-071. The implementation includes:
+**Status:** Approved and supported after owner evaluation on 2026-11-28; tier `verified`. See [D-082](../../docs/decisions/D-082-owner-module-approval.md).
+
+
+Approved/supported own-matter module; explicit session selection required.
+Owner evaluation and approval completed (D-082). The implementation includes:
 
 - Two domestic court-response rules based on confirmed actual service. Foreign
   and public service, missing facts and missing region require further input.

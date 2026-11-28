@@ -1,8 +1,10 @@
-# Vertragsrecht 0.2.0 (experimental)
+# Vertragsrecht 0.2.1 (approved/supported)
+
+**Status:** Approved and supported after owner evaluation on 2026-11-28; tier `verified`. See [D-082](../../docs/decisions/D-082-owner-module-approval.md).
+
 
 WP-133 supports preparation of your own consumer matter. Explicit module selection is required.
-No live inference or deployment corpus ingestion forms part of this package. All legal/language
-review metadata remains draft; no promotion or legal-quality claim follows from offline gates.
+No live inference or deployment corpus ingestion forms part of this package. Parameter and static-copy review metadata reflect owner approval (D-082).
 
 ## Supported boundaries
 The ordinary withdrawal period needs a confirmed complete trigger, timely adequate notice,

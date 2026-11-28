@@ -35,7 +35,7 @@ parameters:
   unit: cent
   valid_from: 2026-11-26
   valid_to: null
-  review_status: proposed
+  review_status: verified
   basis: §§ 13e, 13f RDG; § 13 RVG; Anlage 1 VV 2300, 7002, 7008; Anlage 2 RVG; §
     12 Abs. 1 UStG
   notes: '{"retrieved_on": "2026-11-26", "sources": ["https://www.gesetze-im-internet.de/rdg/__13e.html",

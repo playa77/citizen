@@ -1,5 +1,8 @@
 # Citizen API Documentation
 
+**Current status (2026-11-28, D-082):** Owner-evaluated, approved and supported within the documented scope. Legal-area modules use tier `verified`; `andere` remains an approved routing-only catch-all at tier `experimental`. Earlier implementation snapshots below describe pre-approval status. This approval does not assert deployment ingestion, live-inference measurements, GUI acceptance or a processing lawful basis.
+
+
 Complete reference for the Citizen HTTP API. A developer — human or agentic —
 with no prior knowledge of this repository can build a fully functional client
 against this document alone.
@@ -765,7 +768,7 @@ meant to be shown *before* the person acknowledges.
 |---|---|
 | `GET /api/v1/meta/disclaimer/version` *(no ack needed)* | `{"version": "v3.0.0"}` — `"v"` + version of `DISCLAIMER_DE.md`/`DISCLAIMER_EN.md` (3.0.0 since WP-96; was `v0.1.0`). A bump requires every client to re-acknowledge |
 | `GET /api/v1/meta/disclaimer/text` | `{"text": "<HTML disclaimer>", "version": "v3.0.0"}` — since core 3.4.0 the HTML is rendered from the German plain-language core copy pinned to the running disclaimer version (WP-125); before, it was a fixed text that wrongly said uploads are not stored permanently. For structured, multilingual content use `meta/disclaimer/plain` |
-| `GET /api/v1/meta/disclaimer/plain?lang=de,de-LS,en` | Disclaimer summary and Art. 50 notice in plain language (WP-125), default `lang=de`: `{"version": "v3.0.0", "disclosure_version": "1.0", "available_languages": ["de", "de-LS", "en"], "texts": {"de": {"language": "de", "bcp47": "de", "register": "buergersprache", "review_status": "draft", "disclaimer": {"title": "…", "points": ["…"], "ack_label": "…", "full_text_note": "…"}, "ai_notice": {"title": "…", "text": "…"}}}, "ack": {"header": "X-Disclaimer-Ack", "value": "v3.0.0", "note": "…"}, "full_text": {"de": "DISCLAIMER_DE.md", "en": "DISCLAIMER_EN.md"}}`. A summary, not a replacement: `disclosure.texts` remain what Art. 50(1) requires the client to show; `ai_notice` is the plain companion. Set the HTML `lang` attribute from `bcp47` (Leichte Sprache is German: `de`). `404 PLAIN_LANGUAGE_UNAVAILABLE`, `422 PLAIN_LANGUAGE_INVALID`, `503 plain_copy_stale` |
+| `GET /api/v1/meta/disclaimer/plain?lang=de,de-LS,en` | Disclaimer summary and Art. 50 notice in plain language (WP-125), default `lang=de`: `{"version": "v3.12.0", "disclosure_version": "1.0", "available_languages": ["de", "de-LS", "en"], "texts": {"de": {"language": "de", "bcp47": "de", "register": "buergersprache", "review_status": "draft", "disclaimer": {"title": "…", "points": ["…"], "ack_label": "…", "full_text_note": "…"}, "ai_notice": {"title": "…", "text": "…"}}}, "ack": {"header": "X-Disclaimer-Ack", "value": "v3.12.0", "note": "…"}, "full_text": {"de": "DISCLAIMER_DE.md", "en": "DISCLAIMER_EN.md"}}`. A summary, not a replacement: `disclosure.texts` remain what Art. 50(1) requires the client to show; `ai_notice` is the plain companion. Set the HTML `lang` attribute from `bcp47` (Leichte Sprache is German: `de`). `404 PLAIN_LANGUAGE_UNAVAILABLE`, `422 PLAIN_LANGUAGE_INVALID`, `503 plain_copy_stale` |
 | `GET /api/v1/meta/privacy?lang=de` | Effective privacy posture of this installation (WP-125), non-secret settings only: `{"deployment_mode": "self", "synthetic_data_only": false, "inference": {"profile": "eu-avv", "data_residency": "eu-only", "pseudonymization": "required", "avv_status": "signed", "external_hosts": ["openrouter.ai", "…"]}, "storage": {"cases_stored": true, "delete_case": "DELETE /api/v1/cases/{case_id}", "delete_conversation": "DELETE /api/v1/conversations/{conversation_id}", "note": "…"}, "texts": {"de": {"language": "de", "bcp47": "de", "register": "buergersprache", "review_status": "draft", "title": "…", "storage": "…", "deletion": "…", "inference": "<text for the active profile>", "deployment": "<text for the deployment mode>", "residual_risk": "…"}}}`. `inference` is `{"profile": "<name>", "error": "profile_unavailable"}` when the configured profile cannot be loaded. Same error codes as `disclaimer/plain` |
 | `GET /api/v1/meta/disclosure` | `{"version": "1.0", "must_display_before": "results", "texts": {"de": "Diese Analyse wurde von einem KI-System erstellt …", "en": "This analysis was produced by an AI system …"}}` — Art. 50(1) notification; cacheable, does not vary by deployment mode |
 | `GET /api/v1/meta/version` | `{"api_version": "3.1.0", "disclaimer_version": "v3.0.0", "disclosure_version": "1.0", "modules": {"andere": "0.1.1", …, "sozialrecht": "1.2.0"}}` — `modules` (WP-95) maps every **enabled** module id to its version, sorted by id |
@@ -786,13 +789,13 @@ an explicit selection or session restore (first blocking TODO, §0).
 
 #### `GET /api/v1/modules`
 
-WP-130 adds the experimental `schuldnerrecht` 0.2.0 module (core 3.5.0).
+WP-130 introduced `schuldnerrecht`; currently approved/supported at 0.2.1 (D-082) (core 3.5.0).
 It is available under the existing deployment-tier rules and must be explicitly
 selected. Its debt-specific profile, qualified deterministic calculators,
 domestic service-based deadlines, draft documents and plain copy use module
 API 3.3. The catalog supports its required statutes; ingestion and inference
 remain dependent on the installation's configured corpus and inference setup.
-The current disclaimer acknowledgement version is `v3.2.0`.
+The current disclaimer acknowledgement version is `v3.12.0`.
 
 `default_module` and `is_default` have been removed (D-070). This response
 contains no module preference. The same applies to MCP `list_modules` and
@@ -1188,7 +1191,7 @@ weekday (`Montag, 21. Dezember 2026` / `Monday, 21 December 2026`). Each
 language block carries `bcp47` (the HTML `lang` value; `de` for Leichte
 Sprache), `register` (`buergersprache`, `leichte_sprache`, `plain_en`) and
 `review_status` (`draft` until a human reviewer signed the copy off — roadmap
-OQ-3; show copy either way, it passed the offline gate). Language keys:
+OQ-3; the installed module copy is now `reviewed` under D-082). Language keys:
 `lang` query parameter, comma-separated, default `de`, at most 6.
 
 #### `GET /api/v1/cases/{case_id}/plain?lang=de,de-LS,en`
@@ -1198,14 +1201,14 @@ OQ-3; show copy either way, it passed the offline gate). Language keys:
  "finding": {"module_id": "sozialrecht", "category": "teilweise_rechtswidrig",
              "category_term": "teilweise rechtswidrig", "category_source": "ergebnis",
              "texts": {"de": {"language": "de", "bcp47": "de", "register": "buergersprache",
-                              "review_status": "draft", "title": "…", "text": "…",
+                              "review_status": "reviewed", "title": "…", "text": "…",
                               "next_step": "…"}},
              "missing_languages": []},
  "deadlines": [{"module_id": "sozialrecht", "spec_id": "widerspruch_sgg_84",
                 "severity": "critical", "status": "provisional", "frist_typ": "monat",
                 "frist_ende": "2026-08-10",
                 "texts": {"de": {"language": "de", "bcp47": "de", "register": "buergersprache",
-                                 "review_status": "draft", "title": "Frist für den Widerspruch",
+                                 "review_status": "reviewed", "title": "Frist für den Widerspruch",
                                  "text": "Ihre Frist für den Widerspruch endet voraussichtlich am Montag, 10. August 2026. …",
                                  "text_key": "provisional", "action": "…"}},
                 "missing_languages": [], "assumptions": ["…"]}],
@@ -1244,13 +1247,13 @@ The module's copy for caching/offline display; all languages when `lang` is
 omitted:
 
 ```json
-{"module_id": "sozialrecht", "module_version": "1.5.0",
+{"module_id": "sozialrecht", "module_version": "1.5.1",
  "spec_version": "citizen-plain-v1.0",
  "available_languages": ["de", "de-LS", "en"],
  "categories": [{"key": "rechtswidrig", "term": "rechtswidrig"}, "…",
                 {"key": "einordnung_offen", "term": "Einordnung offen"}],
  "copy": {"de": {"format": "citizen-plain-copy-v1.0", "module": "sozialrecht",
-                 "language": "de", "review": {"status": "draft", "…": "…"},
+                 "language": "de", "review": {"status": "reviewed", "…": "…"},
                  "findings": {"rechtswidrig": {"title": "…", "text": "…", "next_step": "…"}},
                  "deadlines": {"widerspruch_sgg_84": {"title": "…", "action": "…",
                                "texts": {"computed": "… {frist_ende} …", "…": "…"}}}}},
@@ -1310,7 +1313,7 @@ live OpenAPI schema.*
 
 ### WP-131 tenancy implementation (core 3.6.0)
 
-Experimental `mietrecht` 0.2.0 exposes its intake schema, drafts and source scope
+Approved/supported `mietrecht` 0.2.1 (D-082) exposes its intake schema, drafts and source scope
 through the existing module endpoints. Source types `betrkv`, `heizkostenv`
 and `landes_mietrecht` extend the corpus catalog. State sources have
 `has_scraper: false`; explicit source-checked normalized snapshots are supported
@@ -1318,7 +1321,7 @@ by the existing corpus service. Source excerpts and readiness counts do not
 establish complete state/municipality coverage. Module coverage records make
 unsupported areas explicit; calculators never assume a designation or default
 ceiling from missing records. No API route or SSE event is removed/renamed.
-The current disclaimer acknowledgement is `v3.7.0`.
+The current disclaimer acknowledgement is `v3.12.0`.
 
 
 ### WP-132 employment implementation (core 3.7.0 / module API 3.5)
@@ -1344,8 +1347,7 @@ existing catalog and PostgreSQL constraint (migration 018). Existing `kschg` and
 `burlg` now support official federal ingestion. None is selected automatically.
 Apply migrations before explicitly selecting and ingesting deployment corpora;
 implementation fixtures and source checks do not establish deployment readiness.
-Disclaimer acknowledgement is `v3.4.0`; prompt set is `3.5.0`. Human review and
-promotion remain deferred under D-071.
+Disclaimer acknowledgement is `v3.12.0`; prompt set is `3.5.0`. Owner evaluation and promotion completed under D-082.
 
 
 ### WP-133 contract implementation (core 3.8.0 / module API 3.6)
@@ -1366,7 +1368,7 @@ both accrual and knowledge conditions are met. Unconfirmed facts produce
 
 Calculator modes are `default_interest`, `withdrawal`, `flight_compensation`.
 The public intake schema lists their facts and qualified confirmations.
-Results remain provisional with proposed parameters. Interest uses bounded
+Results remain provisional; parameters are owner-approved (D-082). Interest uses bounded
 dated base-rate segments and exact intermediate arithmetic. Flight distance
 alone does not establish entitlement or a lawful reduction. Withdrawal outer
 limits, late notice, service-performance extinguishment and special regimes
@@ -1375,16 +1377,16 @@ need explicit qualification; unsupported cases remain unavailable/review items.
 EUR-Lex ingestion preserves article identity and official provenance, and
 rejects empty/challenge/incomplete content. Offline parser fixtures and source
 inspection do not establish successful deployment ingestion, live inference
-quality or reviewed promotion. Human review remains deferred under D-071.
-Current disclaimer acknowledgement is `v3.11.0`; prompt set is `3.12.0`.
+quality. Owner evaluation and promotion completed under D-082.
+Current disclaimer acknowledgement is `v3.12.0`; prompt set is `3.12.0`.
 
 
 
 ### WP-134 traffic implementation (core 3.9.0 / module API 3.7)
 
-`verkehrsrecht` 0.1.0 is an experimental peer module, requiring explicit
+`verkehrsrecht` 0.1.1 is an approved/supported peer module (D-082), requiring explicit
 selection. Public module detail exposes its intake schema, document types,
-versioned parameters and draft review metadata through existing endpoints.
+versioned parameters and owner-reviewed static copy through existing endpoints.
 No route, error envelope or SSE event is replaced. HTTP fact envelopes stay
 additive and unchanged.
 
@@ -1426,11 +1428,11 @@ annex rules are versioned parameters, not a complete ingested corpus.
 Exact paragraph lookup matches hierarchy segments, so §1 cannot boost §10.
 No deployment ingestion, live inference or human promotion is established.
 
-Current disclaimer acknowledgement is `v3.11.0`; prompt set is `3.12.0`.
+Current disclaimer acknowledgement is `v3.12.0`; prompt set is `3.12.0`.
 
 ### WP-135 family implementation (core 3.10.0 / module API 3.8)
 
-`familienrecht` 0.3.0 is an experimental peer module. Existing REST/MCP
+`familienrecht` 0.3.1 is an approved/supported peer module (D-082). Existing REST/MCP
 module-detail surfaces expose its intake schema, source scope, calculators,
 drafts and plain copy. No new endpoint or module-selection default is added.
 
@@ -1483,8 +1485,8 @@ No Düsseldorfer Tabelle, income-group or self-retention data is bundled
 Drafts `pruefhinweise`, `auskunft`, `stellungnahme`, `uvg_vorbereitung` retain
 `[BITTE PRÜFEN]`, meet no deadline and send nothing automatically. Custody,
 contact and child welfare remain referral-first; minimise third-party data.
-Current disclaimer acknowledgement is `v3.11.0`; prompt set is `3.12.0`.
-Human review/promotion and live-inference quality remain pending (D-071).
+Current disclaimer acknowledgement is `v3.12.0`; prompt set is `3.12.0`.
+Owner evaluation and promotion completed (D-082); live-inference measurements remain separate.
 
 ### WP-136 residence/asylum preparation (core 3.11.0 / module API 3.9)
 
@@ -1528,7 +1530,7 @@ qualification. Letter dates never replace actual confirmed service.
 
 `residence_checks` accepts `title_expiry`, `residence_period`,
 `livelihood_budget` or `none`. The public intake schema specifies exact input
-and qualification keys. `residence_rules` is proposed, valid 2026-11-27 through
+and qualification keys. `residence_rules` is owner-approved (D-082), valid 2026-11-27 through
 2026-12-31. Results are `provisional` or `unavailable`, never eligibility or
 status decisions. Title checks compare proven receipt with expiry (including
 the last valid day); future receipt, late applications and Schengen visas
@@ -1549,12 +1551,12 @@ population or complete annex/state/EU coverage is claimed.
 The module supplies `de`, `de-LS`, `en`, `ar`, `fa`, `uk`, `tr`, `ru` copy.
 Core disclaimer/AI/privacy endpoints additionally accept `ar,fa,uk,tr,ru` through
 their existing `lang` parameter. Additional-language dates use ISO `YYYY-MM-DD`;
-`bcp47` matches the language key, `register` is `plain`, and all copy has
-`review_status=draft`. No implicit translation/fallback or GUI/RTL acceptance.
+`bcp47` matches the language key and `register` is `plain`. Module copy has
+`review_status=reviewed`; core summaries retain `review_status=draft`. No implicit translation/fallback or GUI/RTL acceptance.
 The deterministic sentence/duty-of-care checks include these scripts and
 selected discouraging phrases; they do not replace fluent human review.
 
-Current disclaimer acknowledgement is `v3.11.0`; prompt set is `3.12.0`.
+Current disclaimer acknowledgement is `v3.12.0`; prompt set is `3.12.0`.
 
 The approved WP-136 safety supplement adds optional `excludes_confirmed` to
 module deadline specs. A true excluded fact rejects direct evaluation; dossier
@@ -1580,7 +1582,7 @@ This introduces no endpoint; pure calculator calls still take explicit facts.
 
 ### WP-137 tax preparation (core 3.12.0 / module API 3.10)
 
-The experimental `steuerrecht` module supports preparation of your own
+The approved/supported `steuerrecht` module supports preparation of your own
 income-tax matter. Existing REST/MCP module-detail `scope` adds optional
 `third_party_assistance`: false for this module. Other modules may omit it.
 This is supported-use metadata, not authenticated prevention of assistance
@@ -1607,14 +1609,14 @@ alone do not establish confirmations. See the module README coverage table.
 
 Draft types are `einspruch`, `aussetzung`, `aenderung`; unconfirmed assertions
 retain `[BITTE PRÜFEN]`. An objection/request alone does not suspend collection
-or replace another remedy. Static copy is DE/EN/de-LS, review status draft.
+or replace another remedy. Static copy is DE/EN/de-LS, review status `reviewed` (D-082).
 `estg`, `ao`, `solzg`, `fgo`, `stberg` are supported corpus types through guarded
 migration 023; parser tests do not establish deployment source population.
 Human review, promotion, live quality and GUI acceptance remain unverified.
 
 ### WP-138 inheritance preparation (core 3.13.0 / module API 3.11)
 
-`erbrecht` remains experimental and retains `schenkungsrecht` as a legacy alias.
+`erbrecht` is approved/supported (D-082) and retains `schenkungsrecht` as a legacy alias.
 Explicit selection is required; no module is preselected. Existing module-detail
 responses expose the confirmed-facts intake schema, dossier content and guarded
 preparation drafts through the existing contracts. No endpoint is added.
@@ -1647,15 +1649,14 @@ does not by itself suspend limitation. Minimise third-party and financial data.
 ErbStG/HöfeO publisher identities and HöfeO retrieval names are corrected while
 retaining stored keys; module inheritance scope includes already-supported
 FamFG. No database migration, deployed corpus population or live inference is
-part of this change. Parameters remain proposed and DE/EN/de-LS copy remains
-draft pending human review under D-071. See D-080 and the module README for
-precise coverage and verification. Disclaimer acknowledgement is `v3.11.0`;
+part of this change. Parameters and static DE/EN/de-LS copy are owner-approved under D-082. See D-080 and the module README for
+precise coverage and verification. Disclaimer acknowledgement is `v3.12.0`;
 prompt set is `3.12.0`.
 
 
 ### WP-139 criminal preparation (core 3.14.0 / module API 3.12)
 
-`strafrecht` 0.3.0 is experimental, own-matter and referral-first for accused
+`strafrecht` 0.3.1 is approved/supported (D-082), own-matter and referral-first for accused
 and injured persons. Explicit selection is required. Supported qualified
 critical dates: penal-order objection (§410 StPO), appeal/revision with separate
 confirmed pronouncement/presence or effective service (§§314/341), and the separate
@@ -1667,7 +1668,7 @@ produce referral without a definitive date. The local StPO §43 calendar is reus
 income and period days; it is neither sentencing nor a living-needs assessment.
 Limitation remains information-only. Drafts contain no merits or statement on
 an accusation; defence appointment is only prepared, not promised. Unconfirmed
-material retains `[BITTE PRÜFEN]`. Module copy/parameters remain draft/proposed.
+material retains `[BITTE PRÜFEN]`. Module static copy/parameters are owner-approved (D-082).
 
 The manifest declares `inference_policy: local-only`. Any mixed selection inherits
 this restriction. Before case-derived retrieval/embeddings or inference, and at
@@ -1696,5 +1697,9 @@ StGB (`stgb`), JGG (`jgg`) and SGB XIV (`sgb14`) join the existing federal-statu
 catalog and PostgreSQL source constraint via migration 024; StPO and OWiG are
 reused. Sources remain explicitly selected; implementation does not ingest a
 deployment corpus. Dated primary-source evidence is in the module's `sources/`.
-Human promotion/legal-language review and live inference quality remain pending.
-Current acknowledgement is `v3.11.0`, prompt set `3.12.0`; see D-081.
+Owner evaluation and promotion completed (D-082); live-inference measurements remain separate.
+Current acknowledgement is `v3.12.0`, prompt set `3.12.0`; see D-081.
+
+### Module approval status (D-082, 2026-11-28)
+
+All eleven legal-area modules are owner-approved/supported and return `tier: verified` through the existing catalog contract. `andere` is approved for routing only and still returns `tier: experimental`. No new status field is introduced. Provider-mode eligibility follows the existing tier policy; `ENABLED_MODULES` overrides it. Session scope remains explicit, and Strafrecht remains local-only. Current acknowledgement: `v3.12.0`.

@@ -2,7 +2,7 @@
 
 ## DE
 
-**Geltungsbereich.** Dieses experimentelle Modul unterstützt Sie bei Ihrer
+**Geltungsbereich.** Dieses freigegebene Modul unterstützt Sie bei Ihrer
 eigenen Wohnraummietsache als mietende Person. Es prüft Fristen und Beträge
 nur mit bestätigten Tatsachen und passenden versionierten Parametern.
 Briefdatum und Modellschätzungen ersetzen weder Zugang noch Zustellung.
@@ -22,7 +22,7 @@ auf den Härtewiderspruch kann gesonderte spätere Möglichkeiten eröffnen.
 
 ## EN
 
-**Scope.** This experimental module helps you prepare your own residential
+**Scope.** This approved/supported module helps you prepare your own residential
 tenancy matter as a tenant. Deadline and amount checks require confirmed
 facts and applicable versioned parameters. A letter date or model estimate
 establishes neither receipt nor court service. Local rent-brake and

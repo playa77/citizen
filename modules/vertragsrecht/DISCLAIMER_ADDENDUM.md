@@ -1,4 +1,4 @@
-# Vertragsrecht — experimental module / experimentelles Modul
+# Vertragsrecht — approved/supported module / freigegebenes Modul
 
 ## DE
 Unterstützung Ihrer eigenen Verbraucherangelegenheit. Keine Vertretung von Unternehmen.
@@ -28,4 +28,4 @@ Termination terms, older contracts and button duties need individual review.
 Interest arithmetic does not establish default; passenger compensation needs confirmed applicability,
 cause, arrival, rerouting and reduction facts. Drafts are not sent. Do not stop payments automatically.
 Seek prompt consumer or legal advice on court papers or approaching deadlines.
-Human review and live evaluation remain pending; synthetic offline checks do not replace them.
+Owner evaluation and approval completed on 2026-11-28 (D-082); no live evaluation report is asserted here.

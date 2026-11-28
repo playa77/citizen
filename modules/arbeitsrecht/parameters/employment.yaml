@@ -1,5 +1,5 @@
 parameters:
-- review_status: proposed
+- review_status: verified
   unit: rules
   valid_to: null
   key: employment_rules
@@ -40,7 +40,7 @@ parameters:
     "quotes": ["vier Wochen zum Fünfzehnten", "0,5 Monatsverdienste", "mindestens
     24 Werktage"], "review": "Human review pending; no general-rule snapshot inferred
     before retrieval. Leave below half-day remains fractional; money half-up."}'
-- review_status: proposed
+- review_status: verified
   unit: rules
   valid_to: 2025-12-31
   key: minimum_wage
@@ -50,10 +50,10 @@ parameters:
   valid_from: 2025-01-01
   basis: §1 MiLoG; MiLoV4 (2025), MiLoV5 (2026/2027)
   notes: '{"retrieved_on": "2026-11-27", "sources": ["https://www.gesetze-im-internet.de/milov4/__1.html"],
-    "quote": "12,82 Euro", "review": "Proposed; exact gross lower bound rounded upward
+    "quote": "12,82 Euro", "review": "Owner-approved (D-082); exact gross lower bound rounded upward
     to cents, coverage and remuneration confirmed separately. Future validity not
     extrapolated beyond 2027."}'
-- review_status: proposed
+- review_status: verified
   unit: rules
   valid_to: 2026-12-31
   key: minimum_wage
@@ -63,10 +63,10 @@ parameters:
   valid_from: 2026-01-01
   basis: §1 MiLoG; MiLoV4 (2025), MiLoV5 (2026/2027)
   notes: '{"retrieved_on": "2026-11-27", "sources": ["https://www.gesetze-im-internet.de/milov5/__1.html"],
-    "quote": "13,90 Euro", "review": "Proposed; exact gross lower bound rounded upward
+    "quote": "13,90 Euro", "review": "Owner-approved (D-082); exact gross lower bound rounded upward
     to cents, coverage and remuneration confirmed separately. Future validity not
     extrapolated beyond 2027."}'
-- review_status: proposed
+- review_status: verified
   unit: rules
   valid_to: 2027-12-31
   key: minimum_wage
@@ -76,6 +76,6 @@ parameters:
   valid_from: 2027-01-01
   basis: §1 MiLoG; MiLoV4 (2025), MiLoV5 (2026/2027)
   notes: '{"retrieved_on": "2026-11-27", "sources": ["https://www.gesetze-im-internet.de/milov5/__1.html"],
-    "quote": "14,60 Euro", "review": "Proposed; exact gross lower bound rounded upward
+    "quote": "14,60 Euro", "review": "Owner-approved (D-082); exact gross lower bound rounded upward
     to cents, coverage and remuneration confirmed separately. Future validity not
     extrapolated beyond 2027."}'

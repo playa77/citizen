@@ -19,9 +19,9 @@ def data(name):
     return yaml.safe_load((ROOT / name).read_text())
 
 
-def test_tax_manifest_is_experimental_own_matter_without_assistance():
+def test_tax_manifest_is_verified_own_matter_without_assistance():
     raw = data("module.yaml")
-    assert raw["tier"] == "experimental"
+    assert raw["tier"] == "verified"
     assert raw["scope"]["own_matter_only"] is True
     assert raw["scope"]["third_party_assistance"] is False
     manifest = discover_modules(Path("modules"))["steuerrecht"]
@@ -58,10 +58,10 @@ def test_guarded_tax_drafts_cover_three_requested_remedies():
     assert "§172 AO" in str(templates["aenderung"])
 
 
-def test_plain_copy_languages_remain_draft_and_keep_urgent_referral():
+def test_plain_copy_languages_are_reviewed_and_keep_urgent_referral():
     for language in ("de", "en", "de-LS"):
         doc = data(f"copy/{language}/plain.yaml")
-        assert doc["review"]["status"] == "draft"
+        assert doc["review"]["status"] == "reviewed"
         assert doc["deadlines"]["steuerrecht_einspruch"]["referral_when_not_applicable"] is True
 
 

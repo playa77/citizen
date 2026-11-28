@@ -1,5 +1,8 @@
 # Citizen Deployment Guide
 
+**Current status (2026-11-28, D-082):** Owner-evaluated, approved and supported within the documented scope. Legal-area modules use tier `verified`; `andere` remains an approved routing-only catch-all at tier `experimental`. Earlier implementation snapshots below describe pre-approval status. This approval does not assert deployment ingestion, live-inference measurements, GUI acceptance or a processing lawful basis.
+
+
 **Version: 1.3.1 | 2026-11-25** — D-069: startup/session TODO blocks further
 module implementation; deployment enablement is not session selection.
 Previous: 1.3.0 | 2026-11-17 — P12 backend: release step 7 (plain gate, GUI
@@ -87,7 +90,7 @@ OPENROUTER_API_KEY=sk-or-v1-...
 ```
 
 Leave `DISCLAIMER_VERSION` unset (or equal to the shipped default): it is the
-acknowledgment version of `DISCLAIMER_DE/EN.md` (`v3.0.0` since WP-96), and a
+acknowledgment version of `DISCLAIMER_DE/EN.md` (`v3.12.0` since WP-96), and a
 value pinned in `.env` overrides the default after an upgrade.
 
 ### 3. Create docker-compose.override.yml
@@ -290,7 +293,7 @@ When deploying a new version:
 2. Rebuild the Docker image
 3. If database schema changed, the auto-migration handles it on startup
 4. Verify health endpoint and key API routes
-5. If the release bumps `DISCLAIMER_VERSION` (e.g. WP-96: `v0.1.0` → `v3.0.0`),
+5. If the release bumps `DISCLAIMER_VERSION` (e.g. WP-96: `v0.1.0` → `v3.12.0`),
    check that `.env` does not pin the old value; clients must re-acknowledge
    (`X-Disclaimer-Ack`) — requests with the old version answer 403
 
@@ -387,8 +390,8 @@ docker exec citizen-db-1 pg_dump -U citizen_user citizen_db | gzip > citizen_db_
 
 Apply the single Alembic chain through migration 019 before using the new
 `egbgb`/`eu261` corpus source keys. Update an explicitly pinned application
-`DISCLAIMER_VERSION` to `v3.5.0`; existing acknowledgements require renewal.
-Seed the proposed module parameters using the established procedure before
+`DISCLAIMER_VERSION` to `v3.12.0`; existing acknowledgements require renewal.
+Seed the approved module parameters using the established procedure before
 calculator use; the base-rate snapshot ends on 2026-12-31 and must not be
 extrapolated. Deployment enablement never selects a module for a session.
 
@@ -397,7 +400,7 @@ explicitly; inspect publisher access and resulting corpus health before use.
 EUR-Lex direct fetching returned challenge/empty responses during implementation;
 the adapter refuses these and its raw-publisher compatibility remains unverified.
 Do not bypass publisher restrictions or treat parser fixtures as populated data.
-This package authorizes no deployment, live inference or verified promotion.
+This package authorizes no deployment or live inference. Owner promotion is recorded in D-082.
 
 
 ### WP-134 upgrade notes (core 3.9.0)
@@ -405,15 +408,12 @@ This package authorizes no deployment, live inference or verified promotion.
 Apply `alembic upgrade head` to extend the existing chain through migration
 020 (OWiG, StVG, StVO, BKatV, FeV, StPO source types). The guarded downgrade
 refuses while traffic sources remain stored. Set `DISCLAIMER_VERSION` to
-`v3.6.0` and obtain renewed acknowledgement. The new experimental peer module
-is available under existing dev/self tier rules; provider enablement and
-user selection remain separate, explicit concerns.
+`v3.12.0` and obtain renewed acknowledgement. The approved/supported peer module is now `verified` (D-082) and eligible under the existing provider tier policy; user session selection remains explicit.
 
 No corpus is populated by upgrading. Explicitly select ingestion sources when
 needed. BKatV/FeV/StVO annexes and tables are omitted by the paragraph scraper;
 source availability does not establish complete sanction/point coverage.
-Traffic parameters expire after 2026-12-31 without fallback; proposed status
-and human review remain pending. No live-inference result or deployment
+Traffic parameters expire after 2026-12-31 without fallback; owner approval is recorded under D-082. No live-inference result or deployment
 readiness claim accompanies this package.
 
 ### WP-135 upgrade notes (core 3.10.0)
@@ -421,26 +421,29 @@ readiness claim accompanies this package.
 Run `alembic upgrade head` on the existing PostgreSQL 16/pgvector database:
 migration 021 adds `famfg`, `uvg`, `minuhv`; downgrade refuses while these
 source records exist. Existing data is retained. Obtain renewed disclaimer
-acknowledgement `v3.7.0`; prompt set 3.8.0 and module API 3.8 identify the change.
-The experimental Familienrecht module follows existing deployment tier rules;
+acknowledgement `v3.12.0`; prompt set 3.8.0 and module API 3.8 identify the change.
+The approved/supported Familienrecht module follows existing deployment tier rules;
 enablement does not select or load it. Its three new federal sources plus
 BGB/ZPO require explicit source selection and deployment ingestion to support
 retrieval. No deployment population or embeddings were performed in this work.
-Bounded 2026 proposed parameters do not cover 2027 or establish entitlement.
+Bounded 2026 approved parameters do not cover 2027 or establish entitlement.
 No guideline table/self-retention data is bundled while OQ-7 remains open.
-Sorge/Umgang and Kindeswohl need individual referral; human review and live
-quality gates remain deferred, not passed. See D-077 and the module README.
+Sorge/Umgang and Kindeswohl need individual referral; owner approval is recorded in D-082; live quality measurements remain separate. See D-077 and the module README.
 
-### WP-136 experimental residence/asylum module
+### WP-136 residence/asylum module
 
 Core 3.11.0/module API 3.9 adds `aufenthaltsrecht` 0.1.0 and migration
 `022_residence_sources`. Apply the single existing migration chain; downgrade
 refuses while new source rows exist. Deployment enablement never selects or
 loads this module for a user. No corpus population is performed by this change.
-Current disclaimer acknowledgement is `v3.8.0`, requiring renewed acknowledgement.
+Current disclaimer acknowledgement is `v3.12.0`, requiring renewed acknowledgement.
 
-Static AR/FA/UK/TR/RU core notices and module copy are drafts. GUI RTL,
+Static AR/FA/UK/TR/RU module copy is owner-reviewed (D-082); core notices retain their separate draft review status. GUI RTL,
 accessibility and P12 acceptance remain separate. State-law automatic remedy
 selection, old-law and transition asylum regimes are unavailable and require
 individual advice; source/parser support does not mean complete legal coverage.
 Do not run live inference/evaluation with developer-agent credentials.
+
+### Current module approval and upgrade state (D-082)
+
+Set an explicitly pinned `DISCLAIMER_VERSION` to `v3.12.0` and obtain renewed acknowledgement. Apply the existing Alembic chain and use the established module-parameter seeding procedure to update stored review metadata. These source changes do not update an existing deployment automatically. All eleven legal-area modules now have tier `verified`, making them eligible by default in provider mode unless `ENABLED_MODULES` overrides the set. `andere` remains routing-only at technical tier `experimental`. Session selection remains explicit. Strafrecht's local-only inference and separate lawful-basis requirements remain unchanged.

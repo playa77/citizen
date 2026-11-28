@@ -168,3 +168,14 @@ def test_mcp_catalog_has_no_preference_metadata(monkeypatch: pytest.MonkeyPatch)
         assert detail["id"] == module_id
         assert "default_module" not in detail and "is_default" not in detail
         assert json.loads(detail_result["content"][0]["text"]) == detail
+
+
+def test_owner_approved_modules_are_eligible_without_selecting_a_session() -> None:
+    registry = load_registry(default_modules_root(), "provider", None)
+    legal_modules = set(registry.modules) - {"andere"}
+    assert len(legal_modules) == 11
+    assert registry.enabled == frozenset(legal_modules)
+    assert all(registry.modules[mid].tier == "verified" for mid in legal_modules)
+    assert registry.modules["andere"].tier == "experimental"
+    assert registry.modules["strafrecht"].raw["inference_policy"] == "local-only"
+    assert runtime.request_modules([]) == []

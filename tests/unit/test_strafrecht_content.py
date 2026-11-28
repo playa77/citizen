@@ -89,10 +89,10 @@ def test_synthetic_cases_are_unique_and_cover_critical_refusals():
         assert marker in text
 
 
-def test_plain_copy_refers_before_explaining_and_keeps_draft_status():
+def test_plain_copy_refers_before_explaining_and_has_owner_reviewed_status():
     for language in ("de", "en", "de-LS"):
         copy = load(f"copy/{language}/plain.yaml")
-        assert copy["review"]["status"] == "draft"
+        assert copy["review"]["status"] == "reviewed"
         for deadline in copy["deadlines"].values():
             assert deadline["referral_when_not_applicable"] is True
             assert all(

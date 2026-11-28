@@ -1,3 +1,4 @@
+# Current status: owner-approved/supported 2026-11-28 (D-082).
 # Andere Rechtsgebiete — stub module (WP-93, D-038).
 #
 # Tier `experimental`: carries the v2.0.0 behaviour of the legacy area key
@@ -10,7 +11,7 @@
 # Semantic Version: 0.1.1 | 2026-11-16 — WP-94: intake rows declare `order`
 
 id: andere
-version: 0.1.1
+version: 0.1.2
 core_api: ">=3.0,<4.0"
 title:
   de: "Andere Rechtsgebiete"

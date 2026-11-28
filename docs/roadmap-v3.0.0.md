@@ -1,6 +1,10 @@
 # Citizen — Roadmap v3.0.0: Free Public Path — Modular Core, Appointment Dossier, Ten Area Modules
 
-<!-- Version: 3.11.0 | 2026-11-28 — WP-139 experimental local-only criminal backend.
+**Current status (2026-11-28, D-082):** Owner-evaluated, approved and supported within the documented scope. Legal-area modules use tier `verified`; `andere` remains an approved routing-only catch-all at tier `experimental`. Earlier implementation snapshots below describe pre-approval status. This approval does not assert deployment ingestion, live-inference measurements, GUI acceptance or a processing lawful basis.
+
+
+<!-- Version: 3.12.0 | 2026-11-28 — D-082 owner evaluation and approval.
+     3.11.0 | 2026-11-28 — WP-139 experimental local-only criminal backend.
      3.10.0 | 2026-11-28 — WP-138 experimental inheritance backend.
      3.9.0 | 2026-11-28 — WP-137 experimental tax backend.
      3.6.0 | 2026-11-27 — WP-134 experimental traffic backend.
@@ -81,12 +85,7 @@ D-020 is widened by D-035 rather than silently stretched.
 
 ### 0.4 Governing principles for every work package
 
-- **Implementation before human approval rounds (D-071).** Implement all queued
-  modules before requesting remaining human approvals or reviews. No person's
-  name or sign-off is an implementation gate. Automated checks and source
-  verification continue; review metadata remains draft/proposed until review
-  occurs. Human review, promotion and release readiness are recorded separately
-  from completed implementation.
+- **Owner evaluation complete (D-082).** The installed module set is approved/supported. D-071 governed implementation before review; new or changed content still requires review. Automated checks continue. Deployment and release readiness remain separate.
 - **Prepares, does not advise.** D-021 invariant in every module.
 - **Explicit module selection, no default (D-069/D-070).** Only modules the
   user has selected (or explicitly restored) are in scope. An omitted or empty
@@ -518,7 +517,7 @@ missing/expired/ambiguous data refuses arithmetic rather than guessing a
 local designation. Actual deployment ingestion and live evaluation are not
 claimed. See [D-073](decisions/D-073-wp131-tenancy-implementation.md) and its
 [verification record](superpowers/plans/2026-11-26-wp131-implementation.md).
-Remain experimental; review/promotion deferred under D-071.
+Owner-evaluated and approved/supported under D-082; the implementation snapshot above records its original delivery.
 
 **WP-130 implementation (2026-11-26):** `schuldnerrecht` 0.2.0 implements
 domestic service-based deadlines, versioned qualified calculators, guarded
@@ -529,8 +528,7 @@ official attachment-table comparison evidence are included. See
 [D-072](decisions/D-072-wp130-backend-implementation.md) and the
 [completion plan](superpowers/plans/2026-11-26-wp130-completion.md).
 Actual deployment corpus ingestion and live-inference evaluation are not
-claimed. Human approval/reviews remain deferred under D-071; the module is
-experimental, not promoted or released.
+claimed. Owner evaluation and promotion completed under D-082; no deployment or release is implied.
 
 Modules may run in parallel once P11 and WP-126 exit (community stewards); the queue
 order is the maintainer's default order. A module that cannot pass its gate

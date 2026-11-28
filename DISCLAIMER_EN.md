@@ -1,6 +1,6 @@
 # Citizen — Legal Notice, Disclaimer, Project Statement and AI Act Classification
 
-**Version:** 3.11.0 · **Date:** 2026-11-28
+**Version:** 3.12.0 · **Date:** 2026-11-28
 
 **Author:** www.github.com/playa77
 
@@ -33,14 +33,7 @@ the end of this document.
 
 ### What it is
 
-Citizen today is a prototype: a domain-neutral core with legal-area modules.
-The first and so far only mature module, social-benefits law (Sozialrecht),
-reads German social-law benefit notices (Bescheide), binds every statement to
-the statutory text, recomputes benefit calculations deterministically, and
-determines deadlines to the exact day. Criminal law remains an experimental routing module. The experimental debt,
-tenancy, employment, contract, traffic, family, residence, tax and inheritance
-modules provide bounded, qualified deadline and arithmetic checks with explicit
-prerequisites and limits (Part D). There is a versioned golden set of verified test cases against
+Citizen is a domain-neutral core with eleven owner-evaluated, approved and supported legal-area modules (tier `verified`). Each supports only its documented scope and qualified deterministic checks (Part D). `andere` is approved for routing only, without legal engines. Approval is recorded in D-082; it does not establish a processing lawful basis or complete source coverage. There is a versioned golden set of verified test cases against
 which every change is measured. Known limitations exist, and they live in the
 repository rather than under the rug. That is the honest current state:
 working, unpolished, measurable — and not yet a product.
@@ -790,14 +783,14 @@ specialised in social law (Fachanwalt für Sozialrecht); people on low incomes
 may be eligible for legal-advice aid (Beratungshilfe) and legal aid
 (Prozesskostenhilfe).
 
-### D.3 Criminal Law (`strafrecht`, tier `experimental`)
+### D.3 Criminal Law (`strafrecht`, tier `verified`)
 
 **Seek help first.** Contact defence counsel or, as an injured person, victim
 support without delay. The module only helps prepare your own matter; it is
 neither an emergency service nor your defence. Accused persons may remain silent
 about the accusation and consult defence counsel (§136 StPO).
 
-**Experimental scope.** Qualified critical deadlines for penal orders, appeals,
+**Approved scope.** Qualified critical deadlines for penal orders, appeals,
 revision and the separate §172 StPO stages require confirmed triggers, role and
 procedural conditions. A document date alone is insufficient. Youth proceedings,
 foreign connections, disputes and special regimes are not automatically computed.
@@ -809,8 +802,7 @@ conditional daily-rate comparison using confirmed income data, not as sentencing
 Essential subsistence needs require individual assessment. Limitation remains
 information without a definitive expiry date. The objection draft contains no
 reasoning or statement on the accusation; mandatory defence is only prepared,
-not promised. Nothing is automatically filed. Parameters remain proposed, copy
-is draft and human review is pending.
+not promised. Nothing is automatically filed. Parameters and static copy are owner-approved (D-082); generated documents remain drafts.
 
 **Data and purpose.** Law-enforcement use and acting on its behalf are excluded.
 Art.10 GDPR requires separate legal review; the technical restriction establishes
@@ -821,7 +813,7 @@ suitable local AI, deterministic preparation remains available. Use only needed
 redacted excerpts, without detailed offence narratives or unnecessary third-party
 data.
 
-### D.4 Further Experimental Modules
+### D.4 Approved Routing Catch-All
 
 For the module `andere` (catch-all), D.1 and Parts A to C apply without an
 area-specific addendum. It computes neither deadlines nor amounts; anyone who has a deadline to meet should have
@@ -833,7 +825,7 @@ core's procedural library.
 
 ### D.5 Debt and Enforcement (`schuldnerrecht`)
 
-**Scope.** This experimental module supports preparation for your own debt
+**Scope.** This approved/supported module supports preparation for your own debt
 matter. Court response periods require confirmed domestic service and an
 unambiguous document type. The initial two-week period for a court payment
 order is not an absolute cut-off; seek prompt help even after it has passed.
@@ -850,7 +842,7 @@ Seek prompt debt-advice or legal help with court documents or an attached accoun
 
 ### D.6 Residential tenancy (`mietrecht`)
 
-**Scope.** This experimental module helps you prepare your own residential
+**Scope.** This approved/supported module helps you prepare your own residential
 tenancy matter as a tenant. Deadline and amount checks require confirmed
 facts and applicable versioned parameters. A letter date or model estimate
 establishes neither receipt nor court service. Local rent-brake and
@@ -870,7 +862,7 @@ and requires separate assessment.
 
 ### D.7 Employment law (`arbeitsrecht`)
 
-This experimental module helps you prepare your own matter as an employee.
+This approved/supported module helps you prepare your own matter as an employee.
 It does not replace individual employment-law advice. Seek immediate advice,
 your trade union, a court application office or a lawyer after dismissal.
 The three-week period can matter even with short service or a small employer.
@@ -888,7 +880,7 @@ A severance estimate never recommends letting a dismissal deadline expire.
 Special regimes need separate assessment. Termination agreements may affect
 unemployment benefits and cause a suspension period; the module decides no
 sanction and recommends no signature. Drafts need checking and are neither
-sent nor filed. Human legal and language reviews remain pending under D-071.
+sent nor filed. Owner evaluation and approval completed on 2026-11-28 (D-082).
 
 ---
 
@@ -905,7 +897,7 @@ Termination terms, older contracts and button duties need individual review.
 Interest arithmetic does not establish default; passenger compensation needs confirmed applicability,
 cause, arrival, rerouting and reduction facts. Drafts are not sent. Do not stop payments automatically.
 Seek prompt consumer or legal advice on court papers or approaching deadlines.
-Human review and live evaluation remain pending; synthetic offline checks do not replace them.
+Owner evaluation and approval completed on 2026-11-28 (D-082); no live evaluation report is asserted here.
 
 ---
 
@@ -922,7 +914,7 @@ Sanction tables cover only expressly identified ordinary speeding cases.
 Retention expiry is not deletion; a points sum establishes neither driving entitlement nor automatic withdrawal.
 A driving ban taking effect differs from its duration starting. Do not drive on the basis of this output.
 Accidents, crimes, alcohol/drugs, licence withdrawal and international cases need separate advice.
-Drafts are not sent. Human review and live evaluation remain pending; no verified promotion is claimed.
+Drafts are not sent. Owner evaluation and approval completed on 2026-11-28 (D-082); no live evaluation report is asserted here.
 
 ---
 
@@ -943,29 +935,29 @@ Düsseldorfer Tabelle or guideline values. Child welfare, custody and contact ar
 information and referral first; no parental-fitness assessment is made.
 Minimise children's and other people's data; bring necessary records securely
 to advice. Drafts meet no deadline and are not sent automatically.
-Human review and live evaluation remain pending; no verified promotion is claimed.
+Owner evaluation and approval completed on 2026-11-28 (D-082); no live evaluation report is asserted here.
 
 ---
 
 ### `aufenthaltsrecht` — Residence and asylum preparation
 
-The experimental `aufenthaltsrecht` module supports preparation of your own matter only. Asylum support is limited to information, deadline protection and urgent referral. It does not draft asylum narratives, assess credibility or predict protection outcomes. It is not intended for authority-side migration decisions.
+The approved `aufenthaltsrecht` module supports preparation of your own matter only. Asylum support is limited to information, deadline protection and urgent referral. It does not draft asylum narratives, assess credibility or predict protection outcomes. It is not intended for authority-side migration decisions.
 
 For BAMF decisions, short deadlines or threatened removal, seek qualified asylum/migration advice or legal help immediately. A lawsuit and interim application may both be needed. An unknown deadline does not mean safety. Current AsylG and transitional law require individual confirmation; do not assume older section 36 references still apply.
 
 Date and budget arithmetic does not establish residence status, continuation effects, work/travel rights, secured livelihood or naturalisation eligibility. State law, exceptions and conditions require individual review. An appointment booking is not proof of application receipt. Do not upload persecution narratives, religion, diagnoses, passport numbers or unnecessary third-party data.
 
-Drafts preserve no deadline. An extension request cannot extend statutory lawsuit/interim-application periods. Human legal/language review remains pending, including AR/FA/UK/TR/RU drafts. No complete source coverage, live-inference quality or GUI accessibility is claimed.
+Drafts preserve no deadline. An extension request cannot extend statutory lawsuit/interim-application periods. Owner evaluation and approval, including the static language variants, completed on 2026-11-28 (D-082). No complete source coverage, live-inference quality or GUI accessibility is claimed.
 
 ### `steuerrecht`
 
-This experimental module helps only with your own income-tax matter. Assistance for others and advice-center operation are unsupported (§2 StBerG). Notification and deadlines need individual verification; other delivery modes and special cases remain open. Tariff and allowance figures are bounded arithmetic, not a complete tax assessment or entitlement. An objection or request generally does not suspend collection (§361 AO). A simple amendment request does not replace an objection. Drafts retain [BITTE PRÜFEN] and are never filed automatically. Do not upload unnecessary tax identifiers, bank details or third-party data. Seek authorised tax advice or a suitable tax assistance association. Human review and promotion remain pending.
+This approved/supported module helps only with your own income-tax matter. Assistance for others and advice-center operation are unsupported (§2 StBerG). Notification and deadlines need individual verification; other delivery modes and special cases remain open. Tariff and allowance figures are bounded arithmetic, not a complete tax assessment or entitlement. An objection or request generally does not suspend collection (§361 AO). A simple amendment request does not replace an objection. Drafts retain [BITTE PRÜFEN] and are never filed automatically. Do not upload unnecessary tax identifiers, bank details or third-party data. Seek authorised tax advice or a suitable tax assistance association. Owner evaluation and approval completed on 2026-11-28 (D-082).
 
 ### D.11 Inheritance and gifts (`erbrecht`, `schenkungsrecht`)
 
-Experimental support for your own matter only. No will drafting, binding succession decision or tax assessment. Information requests do not suspend limitation. The disclaimer preparation sheet is not a declaration; obtain help with the required court/notarial form and timely effective receipt. Contested, foreign, minor-heir, agricultural and unsupported tax cases require qualified help.
+Approved support for your own matter only. No will drafting, binding succession decision or tax assessment. Information requests do not suspend limitation. The disclaimer preparation sheet is not a declaration; obtain help with the required court/notarial form and timely effective receipt. Contested, foreign, minor-heir, agricultural and unsupported tax cases require qualified help.
 
-This experimental module helps you prepare your own inheritance or gift matter.
+This approved module helps you prepare your own inheritance or gift matter.
 Each deadline needs its own confirmed knowledge trigger, qualifications and
 holiday calendar. Death or a document date alone does not establish those facts.
 Seek prompt individual advice for uncertain, foreign, minor-heir or special cases;
@@ -983,10 +975,11 @@ supported family configurations. Tax figures are bounded 2026 arithmetic, not
 estate valuation, entitlement decisions or tax assessments. Prior acquisitions,
 exemptions, special assets and foreign cases need separate review. No automatic
 allowance reset after ten years is assumed. Do not upload unnecessary third-party
-or financial identifiers. Drafts and parameters remain unreviewed; human legal
-and language review and promotion remain pending.
+or financial identifiers. Parameters and static copy are owner-approved (D-082); generated documents remain drafts.
 
 ## Change History
+
+- **3.12.0 (2026-11-28):** Owner evaluation completed; all legal-area modules approved/supported at tier `verified`; `andere` approved for routing only (D-082). Renewed acknowledgement required.
 
 - **3.11.0 (2026-11-28):** Criminal preparation: qualified critical clocks, conditional daily-rate comparison and guarded drafts; mandatory local AI, including mixed selections. Unscoped history/document paths remain local. Renewed acknowledgement required.
 - **3.10.0 (2026-11-28):** Inheritance/gifts: qualified knowledge deadlines, bounded share/tax arithmetic and form-aware preparation; renewed acknowledgement required.

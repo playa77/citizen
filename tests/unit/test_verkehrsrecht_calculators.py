@@ -294,7 +294,7 @@ async def test_parameter_loader_binds_version_and_type():
     rows, snapshot = await c.load_parameters(
         {"calculation_type": "sanction_lookup", "as_of": "2026-12-20"}, Source()
     )
-    assert rows["traffic_rules"]["review_status"] == "proposed"
+    assert rows["traffic_rules"]["review_status"] == "verified"
     assert snapshot["as_of"] == "2026-12-20"
 
 

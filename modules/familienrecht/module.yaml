@@ -1,10 +1,11 @@
+# Current status: owner-approved/supported 2026-11-28 (D-082).
 id: familienrecht
-version: 0.3.0
+version: 0.3.1
 core_api: '>=3.8,<4.0'
 title:
   de: Familienrecht
   en: Family law
-tier: experimental
+tier: verified
 scope:
   summary_de: Eigene Trennung, Unterhalt und Familienverfahren für Beratung vorbereiten; Sorge und Umgang
     nur Information und Verweisung.

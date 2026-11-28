@@ -124,7 +124,7 @@ parameters:
   unit: rules
   valid_from: 2026-11-27
   valid_to: 2026-12-31
-  review_status: proposed
+  review_status: verified
   basis: §26 Abs.3, §25 Abs.2–3, §29 StVG; §§31–33 OWiG; BKatV Anlage Nr.11.3 Tabelle
     1c; FeV Anlage 13
   notes: '{"retrieved_on": "2026-11-27", "sources": ["https://www.gesetze-im-internet.de/stvg/",

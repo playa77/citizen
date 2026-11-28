@@ -1,6 +1,10 @@
 # Citizen — Module Catalog
 
-<!-- Version: 1.8.0 | 2026-11-28 — WP-139 experimental local-only criminal preparation backend.
+**Current status (2026-11-28, D-082):** Owner-evaluated, approved and supported within the documented scope. Legal-area modules use tier `verified`; `andere` remains an approved routing-only catch-all at tier `experimental`. Earlier implementation snapshots below describe pre-approval status. This approval does not assert deployment ingestion, live-inference measurements, GUI acceptance or a processing lawful basis.
+
+
+<!-- Version: 1.9.0 | 2026-11-28 — D-082 owner evaluation and approval.
+     1.8.0 | 2026-11-28 — WP-139 experimental local-only criminal preparation backend.
      1.7.0 | 2026-11-28 — WP-138 experimental inheritance/gifts backend.
      1.6.0 | 2026-11-28 — WP-137 experimental tax backend; own-matter only.
      1.3.0 | 2026-11-27 — WP-134 traffic backend.
@@ -49,24 +53,24 @@ procurement) are out of scope by definition, as are lawyer-side features
 
 | # | Module id | Title | Status | Queue rationale (necessity hypothesis — to be revised by user-need evidence, roadmap OQ-4) |
 |---|---|---|---|---|
-| M0 | `sozialrecht` | Sozialrecht (SGB II/X, SGG) | **verified · peer module** | first implemented module (WP-97); this gives it no startup/loading priority |
-| M1 | `schuldnerrecht` | Schulden, Inkasso, Zwangsvollstreckung, Verbraucherinsolvenz | **experimental 0.2.0 · backend implemented** | Service-based court deadlines, qualified calculators, guarded drafts, intake/dossier and DE/EN/de-LS copy; deployment corpus/live evaluation pending; human review deferred (D-071) |
-| M2 | `mietrecht` | Wohnraummietrecht | backend implemented 0.2.0; experimental, review pending | housing is existential; very high volume; strong deterministic layer (Kappungsgrenze, Mietpreisbremse, Nebenkosten); crossover with § 22 SGB II |
-| M3 | `arbeitsrecht` | Individualarbeitsrecht | experimental backend 0.2.0 (WP-132, D-074) | 3-week Klagefrist is the most consequential short deadline citizens miss; crossover with SGB III Sperrzeit / SGB II |
-| M4 | `vertragsrecht` | Verbraucher- und Vertragsrecht | experimental backend 0.2.0 (WP-133, D-075) | everyday volume (Widerruf, Gewährleistung, Abo-Fallen, Fluggastrechte) |
-| M5 | `verkehrsrecht` | Bußgeld- und Verkehrsrecht | experimental backend 0.1.0 (WP-134, D-076) | high volume, compact rule set (BKatV), 2-week Einspruch; builds the OWiG procedure library reused by M10 |
-| M6 | `familienrecht` | Familienrecht (Unterhalt, Trennung, Sorge/Umgang) | experimental backend 0.3.0 (WP-135, D-077) | high stakes; Unterhalt math deterministic; crossover UVG / SGB II |
-| M7 | `aufenthaltsrecht` | Aufenthalts-, Asyl- und Staatsangehörigkeitsrecht | experimental backend 0.1.0 (WP-136, D-078) | very high necessity for M0 clientele, but very short deadlines and multilingual need → scheduled after the plain-language/i18n layer (P12) |
-| M8 | `steuerrecht` | Einkommensteuer privater Personen + AO-Verfahren | experimental backend 0.1.0 (WP-137, D-079) | Steuerbescheid Einspruch is common; StBerG constraint shapes scope (own matter only) |
-| M9 | `erbrecht` | Erbrecht (incl. Schenkung, ErbSt) | experimental backend 0.3.0 (WP-138, D-080) | Ausschlagungsfrist; Pflichtteil math; lower urgency than M1–M7 |
-| M10 | `strafrecht` | Straf- und Strafverfahrensrecht (Beschuldigte und Verletzte) | experimental backend 0.3.0 (WP-139, D-081) | highest stakes; referral-first design; reuses M5's OWiG/StPO procedure library; last by design |
+| M0 | `sozialrecht` | Sozialrecht (SGB II/X, SGG) | approved/supported 1.5.1; `verified` (D-082) | first implemented module (WP-97); this gives it no startup/loading priority |
+| M1 | `schuldnerrecht` | Schulden, Inkasso, Zwangsvollstreckung, Verbraucherinsolvenz | approved/supported 0.2.1; `verified` (D-082) | Service-based court deadlines, qualified calculators, guarded drafts, intake/dossier and DE/EN/de-LS copy; deployment corpus/live evaluation pending; owner approval completed (D-082) |
+| M2 | `mietrecht` | Wohnraummietrecht | approved/supported 0.2.1; `verified` (D-082) | housing is existential; very high volume; strong deterministic layer (Kappungsgrenze, Mietpreisbremse, Nebenkosten); crossover with § 22 SGB II |
+| M3 | `arbeitsrecht` | Individualarbeitsrecht | approved/supported 0.2.1; `verified` (D-082) | 3-week Klagefrist is the most consequential short deadline citizens miss; crossover with SGB III Sperrzeit / SGB II |
+| M4 | `vertragsrecht` | Verbraucher- und Vertragsrecht | approved/supported 0.2.1; `verified` (D-082) | everyday volume (Widerruf, Gewährleistung, Abo-Fallen, Fluggastrechte) |
+| M5 | `verkehrsrecht` | Bußgeld- und Verkehrsrecht | approved/supported 0.1.1; `verified` (D-082) | high volume, compact rule set (BKatV), 2-week Einspruch; builds the OWiG procedure library reused by M10 |
+| M6 | `familienrecht` | Familienrecht (Unterhalt, Trennung, Sorge/Umgang) | approved/supported 0.3.1; `verified` (D-082) | high stakes; Unterhalt math deterministic; crossover UVG / SGB II |
+| M7 | `aufenthaltsrecht` | Aufenthalts-, Asyl- und Staatsangehörigkeitsrecht | approved/supported 0.1.1; `verified` (D-082) | very high necessity for M0 clientele, but very short deadlines and multilingual need → scheduled after the plain-language/i18n layer (P12) |
+| M8 | `steuerrecht` | Einkommensteuer privater Personen + AO-Verfahren | approved/supported 0.1.1; `verified` (D-082) | Steuerbescheid Einspruch is common; StBerG constraint shapes scope (own matter only) |
+| M9 | `erbrecht` | Erbrecht (incl. Schenkung, ErbSt) | approved/supported 0.3.1; `verified` (D-082) | Ausschlagungsfrist; Pflichtteil math; lower urgency than M1–M7 |
+| M10 | `strafrecht` | Straf- und Strafverfahrensrecht (Beschuldigte und Verletzte) | approved/supported 0.3.1; `verified` (D-082) | highest stakes; referral-first design; reuses M5's OWiG/StPO procedure library; last by design |
 
 **Legacy area keys (v2.0.0 `LEGAL_AREA_ALLOWED`) → modules** (D-038):
 `schenkungsrecht` → alias of `erbrecht`; `vertragsrecht` → id kept for M4;
 `verwaltungsrecht` → not a module: becomes the core procedural library
 (VwVfG/VwGO Bekanntgabe, Widerspruch, Klagefrist) used by M0, M5, M7, M8;
-`andere` → retained as an unverified catch-all that runs the core without
-module engines (no deadlines asserted, no calculations), tier `experimental`.
+`andere` → approved/supported as a routing-only catch-all that runs the core without
+module engines (no deadlines asserted, no calculations), technical tier `experimental` (D-082).
 
 The backend part of [TODO.md](../TODO.md), step 1 is verified. The owner has
 directed backend continuation while GUI work remains separately owned. Their
@@ -135,7 +139,7 @@ statuses and exact unsupported coverage are recorded in
 [`sources/coverage.yaml`](../modules/mietrecht/sources/coverage.yaml).
 Unknown/expired coverage yields no amount. Twenty synthetic cases and offline
 dossier/plain reports do not establish live inference quality or deployment
-corpus population. Human review/promotion remain deferred under D-071.
+corpus population. Owner evaluation and promotion completed under D-082.
 See [D-073](decisions/D-073-wp131-tenancy-implementation.md).
 
 - **Scope:** Wohnraummiete from the tenant's side: Mieterhöhung,
@@ -202,7 +206,7 @@ and fixtures do not prove deployment ingestion; EUR-Lex publisher challenge
 prevented a raw ingestion smoke test. Twenty synthetic cases and offline
 reports are included. §477 is not a filing deadline; special regimes and
 missing qualifications require review. See [D-075](decisions/D-075-wp133-contract-implementation.md).
-Human review/promotion and live inference remain deferred under D-071.
+Owner evaluation and promotion completed under D-082; live-inference measurements remain separate.
 
 
 - **Scope:** consumer and everyday contract law: Widerruf, Gewährleistung,
@@ -228,7 +232,7 @@ Human review/promotion and live inference remain deferred under D-071.
 3.9.0/module API 3.7. Critical qualified actual-service objection, StPO
 rollover, selected speed table, current-regime limitation/ban/register checks,
 guarded drafts, intake/dossier and DE/EN/de-LS copy. Twenty synthetic cases;
-human review/promotion and live inference remain deferred. Paragraph corpus
+owner approval completed (D-082); live-inference measurements remain separate. Paragraph corpus
 support is partial: annexes/tables are not ingested; selected table entries
 are parameters. Accident settlement remains stage 2. See
 [D-076](decisions/D-076-wp134-traffic-implementation.md).
@@ -287,8 +291,8 @@ ingestion, live quality or human promotion is claimed. See [D-077](decisions/D-0
 3.11.0/module API 3.9. Qualified ordinary/current asylum dates, separate
 lawsuit/interim anchors, conflict exclusions and urgent referral without dates;
 conditional title/residence/budget arithmetic, guarded drafts and eight static
-language variants. Human review/promotion, deployed ingestion, live quality and
-GUI/RTL acceptance remain pending. All Land-law automatic remedy selection and
+language variants. Owner evaluation and promotion completed (D-082). Deployed ingestion, live quality and
+GUI/RTL acceptance are not established by that approval. All Land-law automatic remedy selection and
 old-law/transition/airport/border regimes require individual review.
 See [D-078](decisions/D-078-wp136-residence-implementation.md).
 
@@ -355,8 +359,8 @@ arithmetic; bounded 2026 ErbStG checks. Ordinary/donee limitation remains
 information-only. No testament drafting or effective disclaimer declaration.
 Family representation, foreign/agricultural succession and unsupported tax regimes
 are unavailable. `schenkungsrecht` remains an alias. Primary-source identities
-are repaired without changing storage keys. Human review/promotion, deployment
-population and live quality remain pending; see [D-080](decisions/D-080-wp138-inheritance-implementation.md).
+are repaired without changing storage keys. Owner approval completed (D-082); deployment
+population and live quality are not established by it; see [D-080](decisions/D-080-wp138-inheritance-implementation.md).
 
 - **Scope:** gesetzliche Erbfolge, Testament (reading, not drafting),
   Ausschlagung, Pflichtteil, Erbschein, Erbschaftsteuer, Schenkung.
@@ -388,8 +392,7 @@ verification does not populate a deployment corpus. Local-only inference is
 mandatory, including mixed selections, without a consent override; the local
 profile remains disabled. Unscoped OCR/intake/suggestions and conversations
 without persisted authoritative scope require local inference too. Deterministic
-fallbacks remain available. Human review, promotion and live quality remain
-pending; see [D-081](decisions/D-081-wp139-criminal-implementation.md).
+fallbacks remain available. Owner approval completed (D-082); live quality is not established by it; see [D-081](decisions/D-081-wp139-criminal-implementation.md).
 
 - **Scope:** two own-matter roles: **Beschuldigte** (Anhörung, Strafbefehl,
   Ladung) and **Verletzte** (Strafanzeige, Nebenklage information,
@@ -418,17 +421,16 @@ pending; see [D-081](decisions/D-081-wp139-criminal-implementation.md).
    against current statute text (dated).
 2. Corpus scope ingested; Rechtsstand visible via `/corpus/health`.
 3. Parameters seeded with `source_quote` and validity periods. No named-person
-   approval gate; human parameter review is deferred under D-071.
+   approval gate; the installed parameters are owner-approved (D-082).
 4. Every deadline spec has golden date tests incl. holiday/rollover edge cases.
 5. Every calculator is pure, parameter-backed, unit-tested to the cent.
 6. Every draft renders unbound assertions as `[BITTE PRÜFEN]`.
 7. Intake schema + dossier checklist + lawyer-question list.
 8. Plain-language copy (Bürgersprache DE + EN minimum; Leichte Sprache for
-   critical-deadline copy) implemented and automatically checked. Human review
-   is deferred until all modules are implemented (D-071); keep draft status.
+   critical-deadline copy) implemented and automatically checked. The installed static copy is owner-reviewed (D-082); new copy remains draft until reviewed.
 9. Goldset ≥ 15 synthetic cases, eval report published, gate thresholds met.
 10. Disclaimer addendum + deny phrases; purpose-drift lint green.
-11. Promotion recorded as a D-entry; module CHANGELOG at `1.0.0`.
+11. Promotion recorded as a D-entry with the acceptance basis and a module CHANGELOG entry; follow module SemVer. D-082 records the current owner approval without implying a new compatibility contract.
 
 ---
 

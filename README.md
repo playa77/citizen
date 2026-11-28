@@ -1,5 +1,8 @@
 # Citizen — Bescheide verstehen, Fristen halten, gut vorbereitet zum Anwaltstermin
 
+**Current status (2026-11-28, D-082):** Owner-evaluated, approved and supported within the documented scope. Legal-area modules use tier `verified`; `andere` remains an approved routing-only catch-all at tier `experimental`. Earlier implementation snapshots below describe pre-approval status. This approval does not assert deployment ingestion, live-inference measurements, GUI acceptance or a processing lawful basis.
+
+
 ## Rechtsinformation, keine Rechtsberatung — siehe [DISCLAIMER_DE.md](DISCLAIMER_DE.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
@@ -355,9 +358,9 @@ citizen/
 │   │                                     #  inference_profiles, verification,
 │   │                                     #  document_generators, retrieval
 │   └── utils/                            # image, pdf, text, tokens
-├── modules/                              # Gleichberechtigte Module: sozialrecht
+├── modules/                              # 11 gleichberechtigte freigegebene Rechtsgebietsmodule
 │                                         #  (verified: Fristen, Rechner, Parameter, Vorlagen,
-│                                         #  Goldsets) + 7 Stub-Module (experimental)
+│                                         #  Goldsets) + andere (freigegeben nur für Routing, experimental)
 ├── eval/                                 # Eval-Harness, Reports
 ├── tests/                                # 37 Testdateien (~12.600 Zeilen)
 ├── docs/                                 # Roadmap v3.0.0 (aktuell), Modul-Katalog,

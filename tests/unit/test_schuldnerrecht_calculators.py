@@ -220,7 +220,7 @@ def test_titled_claim_rejects_recurring_payments_and_rolls_calendar():
     )
 
 
-async def test_parameter_loader_uses_explicit_date_and_records_unreviewed_snapshot():
+async def test_parameter_loader_uses_explicit_date_and_records_approved_snapshot():
     class Source:
         def __init__(self):
             self.calls = []
@@ -234,7 +234,7 @@ async def test_parameter_loader_uses_explicit_date_and_records_unreviewed_snapsh
         {"calculation_type": "wage_attachment", "as_of": "2026-07-01"}, source
     )
     assert source.calls == [("attachment_monthly", date(2026, 7, 1))]
-    assert snapshot["parameters"]["attachment_monthly"]["review_status"] == "proposed"
+    assert snapshot["parameters"]["attachment_monthly"]["review_status"] == "verified"
     assert overrides["attachment_monthly"]["value"]["base_cents"] == 158740
     await calc.load_parameters({"calculation_type": "wage_attachment"}, source)
     assert len(source.calls) == 1

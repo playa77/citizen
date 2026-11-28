@@ -6,15 +6,15 @@ from app.modules.registry import default_modules_root, load_registry
 from app.modules.runtime import get_manifest, request_modules
 
 
-def test_debt_module_is_explicit_and_experimental() -> None:
+def test_debt_module_is_explicit_and_verified() -> None:
     manifest = get_manifest("schuldnerrecht")
-    assert manifest.tier == "experimental"
+    assert manifest.tier == "verified"
     assert manifest.raw["scope"]["own_matter_only"] is True
     assert request_modules([]) == []
     assert request_modules(["schuldnerrecht"]) == ["schuldnerrecht"]
     assert request_modules(["schuldnerrecht", "sozialrecht"]) == ["schuldnerrecht", "sozialrecht"]
     assert "schuldnerrecht" in load_registry(default_modules_root(), "self", None).enabled
-    assert "schuldnerrecht" not in load_registry(default_modules_root(), "provider", None).enabled
+    assert "schuldnerrecht" in load_registry(default_modules_root(), "provider", None).enabled
 
 
 def test_explicit_debt_scope_uses_its_own_persona_and_sources() -> None:

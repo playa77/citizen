@@ -1,8 +1,10 @@
 # Arbeitsrecht backend package (WP-132)
 
-Module 0.2.0 / core 3.7.0 / module API 3.5. Experimental employee-side
-individual employment law for your own matter. Human legal and language
-review remain deferred under D-071. No sending, filing, deployment ingestion
+**Status:** Approved and supported after owner evaluation on 2026-11-28; tier `verified`. See [D-082](../../docs/decisions/D-082-owner-module-approval.md).
+
+
+Module 0.2.1 / core 3.7.0 / module API 3.5. Approved/supported employee-side
+individual employment law for your own matter. Owner evaluation and approval completed (D-082). No sending, filing, deployment ingestion
 or live inference quality claim.
 
 The dismissal rule needs confirmed actual receipt, a written employer

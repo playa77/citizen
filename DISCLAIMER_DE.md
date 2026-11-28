@@ -1,6 +1,6 @@
 # Citizen — Rechtlicher Hinweis, Haftungsausschluss, Statement und KI-VO-Klassifizierung
 
-**Version:** 3.11.0 · **Stand:** 2026-11-28
+**Version:** 3.12.0 · **Stand:** 2026-11-28
 
 **Autor:** www.github.com/playa77
 
@@ -35,15 +35,7 @@ Vorschriften.
 
 ### Was ist
 
-Citizen ist heute ein Prototyp: ein rechtsgebietsneutraler Kern mit
-Rechtsgebiets-Modulen. Das erste und bislang einzige ausgereifte Modul,
-Sozialrecht, liest deutsche Sozialrechts-Bescheide ein, bindet jede Aussage an
-den Gesetzestext, rechnet Berechnungen deterministisch nach und bestimmt
-Fristen auf den Tag genau. Strafrecht liegt noch als experimentelles Routing-Modul vor. Die experimentellen
-Module Schuldnerrecht, Mietrecht, Arbeitsrecht, Vertragsrecht, Verkehrsrecht,
-Familienrecht, Aufenthaltsrecht, Steuerrecht und Erbrecht bieten begrenzte,
-qualifizierte Frist- und Rechenprüfungen mit ausdrücklichen Voraussetzungen und
-Grenzen (Teil D). Es gibt ein versioniertes Golden Set mit verifizierten Prüffällen,
+Citizen besteht aus einem rechtsgebietsneutralen Kern und elf durch den Projekteigentümer geprüften, freigegebenen und unterstützten Rechtsgebietsmodulen (Stufe `verified`). Es gelten die jeweiligen Grenzen und Voraussetzungen (Teil D). `andere` ist nur als Routing-Auffangbereich ohne Rechtsengines freigegeben. D-082 dokumentiert die Freigabe; sie schafft weder eine Rechtsgrundlage für Datenverarbeitung noch vollständige Quellenabdeckung. Es gibt ein versioniertes Golden Set mit verifizierten Prüffällen,
 an dem jede Änderung gemessen wird. Es gibt bekannte Grenzen, und sie stehen
 im Repo statt unter dem Teppich. Das ist der ehrliche Ist-Zustand:
 funktionierend, ungeschliffen, messbar — und noch kein Produkt.
@@ -841,7 +833,7 @@ Sozialberatungsstellen, Sozialverbände sowie Fachanwältinnen und
 Fachanwälte für Sozialrecht; bei geringem Einkommen kommen Beratungshilfe
 und Prozesskostenhilfe in Betracht.
 
-### D.3 Strafrecht (`strafrecht`, Stufe `experimental`)
+### D.3 Strafrecht (`strafrecht`, Stufe `verified`)
 
 **Zuerst Hilfe suchen.** Holen Sie unverzüglich Strafverteidigung oder, als
 verletzte Person, Opferberatung. Das Modul unterstützt nur die Vorbereitung
@@ -849,7 +841,7 @@ der eigenen Angelegenheit; es ist kein Notdienst und keine Verteidigung.
 Beschuldigte Personen dürfen zur Sache schweigen und eine Verteidigung
 befragen (§136 StPO).
 
-**Experimenteller Umfang.** Qualifizierte kritische Fristen zu Strafbefehl,
+**Freigegebener Umfang.** Qualifizierte kritische Fristen zu Strafbefehl,
 Berufung, Revision und den getrennten Stufen des §172 StPO verlangen bestätigte
 Auslöser, Rolle und Regelvoraussetzungen. Dokumentdatum allein genügt nicht.
 Jugendverfahren, Auslandsbezug, Streit und Sonderregime sind nicht automatisch
@@ -862,7 +854,7 @@ Strafzumessung. Notwendiger Lebensbedarf ist individuell zu prüfen.
 Verjährung bleibt Information ohne definitives Ablaufdatum. Der Einspruchsentwurf
 enthält keine Begründung oder Einlassung; notwendige Verteidigung wird nur
 vorbereitet, nicht zugesagt. Nichts wird automatisch eingereicht. Parameter
-bleiben vorgeschlagen, Texte Entwürfe und menschliche Prüfung offen.
+und statische Texte sind durch den Projekteigentümer freigegeben (D-082); erzeugte Dokumente bleiben Entwürfe.
 
 **Daten und Zweck.** Strafverfolgung und Tätigkeiten in deren Auftrag sind
 ausgeschlossen. Art.10 DSGVO bedarf gesonderter rechtlicher Prüfung; die
@@ -873,7 +865,7 @@ Fallback. Das Modul aktiviert kein lokales Profil. Ohne geeignete lokale KI
 bleibt deterministische Vorbereitung verfügbar. Nur nötige geschwärzte Auszüge
 verwenden, keine ausführliche Tatschilderung oder unnötigen Drittdaten.
 
-### D.4 Weitere experimentelle Module
+### D.4 Freigegebener Routing-Auffangbereich
 
 Für das Modul `andere` (Auffangbereich) gelten D.1 und die Teile A bis C ohne
 gebietsspezifische Ergänzung. Es berechnet weder Fristen noch Beträge; wer
@@ -886,7 +878,7 @@ Verfahrensbibliothek des Kerns.
 
 ### D.5 Schulden und Vollstreckung (`schuldnerrecht`)
 
-**Geltungsbereich.** Dieses experimentelle Modul unterstützt Sie in Ihrer
+**Geltungsbereich.** Dieses freigegebene Modul unterstützt Sie in Ihrer
 eigenen Schuldenangelegenheit. Es berechnet gerichtliche Reaktionszeiträume
 nur bei bestätigter Inlandszustellung und eindeutigem Dokumenttyp. Der
 Zwei-Wochen-Zeitraum beim Mahnbescheid ist keine absolute Ausschlussfrist;
@@ -906,7 +898,7 @@ Schuldnerberatung oder anwaltliche Beratung auf.
 
 ### D.6 Wohnraummiete (`mietrecht`)
 
-**Geltungsbereich.** Dieses experimentelle Modul unterstützt Sie bei Ihrer
+**Geltungsbereich.** Dieses freigegebene Modul unterstützt Sie bei Ihrer
 eigenen Wohnraummietsache als mietende Person. Es prüft Fristen und Beträge
 nur mit bestätigten Tatsachen und passenden versionierten Parametern.
 Briefdatum und Modellschätzungen ersetzen weder Zugang noch Zustellung.
@@ -926,7 +918,7 @@ auf den Härtewiderspruch kann gesonderte spätere Möglichkeiten eröffnen.
 
 ### D.7 Arbeitsrecht (`arbeitsrecht`)
 
-Dieses experimentelle Modul unterstützt Sie bei Ihrer eigenen Angelegenheit
+Dieses freigegebene Modul unterstützt Sie bei Ihrer eigenen Angelegenheit
 als beschäftigte Person. Es ersetzt keine individuelle arbeitsrechtliche
 Prüfung. Bei Kündigung suchen Sie unverzüglich Beratung, Gewerkschaft,
 Rechtsantragstelle oder anwaltliche Hilfe. Die Dreiwochenfrist kann auch bei
@@ -983,7 +975,7 @@ Sanktionstabellen decken nur ausdrücklich bezeichnete gewöhnliche Geschwindigk
 Tilgung ist nicht Löschung; aus einer Punktsumme folgt keine automatische Fahrberechtigung oder Entziehung.
 Fahrverbotswirksamkeit und Beginn der Verbotsdauer unterscheiden sich. Nicht auf Grundlage dieser Ausgabe fahren.
 Unfälle, Straftaten, Alkohol/Drogen, Entziehung und internationale Fälle benötigen gesonderte Beratung.
-Entwürfe werden nicht versandt. Menschliche Prüfung und Live-Evaluation stehen aus; keine verifizierte Freigabe.
+Entwürfe werden nicht versandt. Freigabe durch den Projekteigentümer am 2026-11-28 (D-082); kein Nachweis einer Live-Evaluation wird behauptet.
 
 ---
 
@@ -1004,29 +996,29 @@ Düsseldorfer Tabelle oder Leitlinienwerte. Kindeswohl, Sorge und Umgang sind
 Information und Verweisung an qualifizierte Hilfe, keine Elternbewertung.
 Minimieren Sie Daten von Kindern und anderen Personen; sichere Unterlagen erst
 zur Beratung mitbringen. Entwürfe wahren keine Frist und werden nicht versandt.
-Menschliche Prüfung und Live-Evaluation stehen aus; keine verifizierte Freigabe.
+Freigabe durch den Projekteigentümer am 2026-11-28 (D-082); kein Nachweis einer Live-Evaluation wird behauptet.
 
 ---
 
 ### `aufenthaltsrecht` — Aufenthaltsrecht
 
-Das experimentelle Modul `aufenthaltsrecht` dient ausschließlich der Vorbereitung Ihrer eigenen Angelegenheit. Asylverfahren werden nur mit Information, Fristschutz und dringender Verweisung begleitet. Es erstellt keine Asylbegründung, Glaubwürdigkeitsbewertung oder Schutzprognose und unterstützt keine Migrationsentscheidungen der Behörden.
+Das freigegebene Modul `aufenthaltsrecht` dient ausschließlich der Vorbereitung Ihrer eigenen Angelegenheit. Asylverfahren werden nur mit Information, Fristschutz und dringender Verweisung begleitet. Es erstellt keine Asylbegründung, Glaubwürdigkeitsbewertung oder Schutzprognose und unterstützt keine Migrationsentscheidungen der Behörden.
 
 Bei BAMF-Bescheiden, kurzen Fristen oder drohender Abschiebung suchen Sie sofort qualifizierte Asyl-/Migrationsberatung oder anwaltliche Hilfe. Klage und Eilantrag können getrennt nötig sein. Unbekannte Fristen bedeuten keine Sicherheit. Die aktuelle AsylG-Fassung und das Übergangsrecht müssen individuell bestätigt werden; alte §36-Verweise nicht ungeprüft übernehmen.
 
 Datums- und Budgetarithmetik stellt weder Aufenthaltsstatus noch Fiktionswirkung, Arbeits-/Reiserecht, gesicherten Lebensunterhalt oder Einbürgerungsberechtigung fest. Landesrecht, Ausnahmen und Voraussetzungen bleiben individuell zu prüfen. Terminbuchung ist kein belegter Antragseingang. Keine Verfolgungsnarrative, Religion, Diagnosen, Passnummern oder unnötigen Daten Dritter hochladen.
 
-Entwürfe wahren keine Frist. Eine Fristverlängerungsbitte verlängert keine gesetzliche Klage-/Eilantragsfrist. Menschliche Rechts- und Sprachprüfung stehen aus; auch AR/FA/UK/TR/RU-Texte sind Entwürfe. Keine Aussage über vollständige Quellenabdeckung, Live-Inferenzqualität oder GUI-Zugänglichkeit.
+Entwürfe wahren keine Frist. Eine Fristverlängerungsbitte verlängert keine gesetzliche Klage-/Eilantragsfrist. Die statischen Sprachfassungen einschließlich AR/FA/UK/TR/RU wurden am 2026-11-28 durch den Projekteigentümer freigegeben (D-082). Keine Aussage über vollständige Quellenabdeckung, Live-Inferenzqualität oder GUI-Zugänglichkeit.
 
 ### `steuerrecht`
 
-Dieses experimentelle Modul hilft Ihnen nur bei Ihrer eigenen Einkommensteuerangelegenheit. Es unterstützt keine Hilfeleistung für andere oder Beratungsstellenarbeit (§2 StBerG). Bestätigte Bekanntgabe und Frist müssen individuell geprüft werden; andere Versandarten und Sonderfälle bleiben offen. Tarif- und Pauschbetragswerte sind begrenzte Rechenprüfungen, keine vollständige Steuerfestsetzung oder Anspruchszusage. Ein Einspruch oder Antrag hemmt die Zahlung grundsätzlich nicht (§361 AO). Schlichte Änderung ersetzt keinen Einspruch. Entwürfe enthalten [BITTE PRÜFEN] und werden nicht automatisch eingereicht. Laden Sie keine unnötigen Steuerkennzeichen, Bank- oder Drittdaten hoch. Befugte Steuerberatung oder geeignete Lohnsteuerhilfe kann Sie beraten. Menschliche Prüfung und Freigabe stehen aus.
+Dieses freigegebene Modul hilft Ihnen nur bei Ihrer eigenen Einkommensteuerangelegenheit. Es unterstützt keine Hilfeleistung für andere oder Beratungsstellenarbeit (§2 StBerG). Bestätigte Bekanntgabe und Frist müssen individuell geprüft werden; andere Versandarten und Sonderfälle bleiben offen. Tarif- und Pauschbetragswerte sind begrenzte Rechenprüfungen, keine vollständige Steuerfestsetzung oder Anspruchszusage. Ein Einspruch oder Antrag hemmt die Zahlung grundsätzlich nicht (§361 AO). Schlichte Änderung ersetzt keinen Einspruch. Entwürfe enthalten [BITTE PRÜFEN] und werden nicht automatisch eingereicht. Laden Sie keine unnötigen Steuerkennzeichen, Bank- oder Drittdaten hoch. Befugte Steuerberatung oder geeignete Lohnsteuerhilfe kann Sie beraten. Prüfung und Freigabe durch den Projekteigentümer erfolgten am 2026-11-28 (D-082).
 
 ### D.11 Erbrecht und Schenkungsrecht (`erbrecht`, `schenkungsrecht`)
 
 Nur Vorbereitung der eigenen Angelegenheit. Keine Testamentserrichtung, verbindliche Erbfolgeentscheidung oder Steuerfestsetzung. Auskunft hemmt keine Verjährung. Das Ausschlagungsblatt ist keine Erklärung; gerichtliche/notarielle Form und rechtzeitiger wirksamer Eingang sind gesondert zu klären. Streit, Ausland, Minderjährigkeit, Höfeordnung und nicht unterstützte Steuersachverhalte benötigen fachliche Hilfe.
 
-Dieses experimentelle Modul unterstützt Sie bei der Vorbereitung Ihrer eigenen
+Dieses freigegebene Modul unterstützt Sie bei der Vorbereitung Ihrer eigenen
 Erb- oder Schenkungsangelegenheit. Fristen brauchen jeweils bestätigte Kenntnis,
 passende Voraussetzungen und einen bestätigten Feiertagskalender. Der Todestag
 oder das Datum eines Schreibens allein ersetzt diese Angaben nicht. Bei
@@ -1045,10 +1037,12 @@ unterstützte Familienkonstellationen. Steuerwerte sind begrenzte Arithmetik fü
 2026, keine Nachlassbewertung, Anspruchsentscheidung oder Steuerfestsetzung.
 Frühere Erwerbe, Befreiungen, Sondervermögen und Ausland erfordern gesonderte
 Prüfung. Kein automatischer Freibetragsneustart nach zehn Jahren. Unnötige Daten
-anderer Personen und Finanzkennzeichen nicht hochladen. Entwürfe und Parameter
-bleiben ungeprüft; menschliche Rechts-/Sprachprüfung und Promotion stehen aus.
+anderer Personen und Finanzkennzeichen nicht hochladen. Parameter und statische Texte sind nach Eigentümerprüfung freigegeben (D-082);
+erzeugte Dokumente bleiben prüfbedürftige Entwürfe.
 
 ## Änderungshistorie
+
+- **3.12.0 (2026-11-28):** Alle Rechtsgebietsmodule nach Eigentümerprüfung freigegeben/unterstützt (`verified`); `andere` nur für Routing freigegeben (D-082). Erneute Bestätigung erforderlich.
 
 - **3.11.0 (2026-11-28):** Strafrecht: qualifizierte kritische Fristen, bedingter Tagessatzvergleich und vorbereitende Entwürfe; ausschließlich lokale KI, auch bei gemischter Auswahl. Unzugeordnete Gesprächs-/Dokumentpfade bleiben lokal. Erneute Kenntnisnahme erforderlich.
 - **3.10.0 (2026-11-28):** Erb-/Schenkungsangelegenheiten: qualifizierte Kenntnisfristen, begrenzte Erbquoten-/Steuerarithmetik und formbewusste Vorbereitung; erneute Kenntnisnahme erforderlich.

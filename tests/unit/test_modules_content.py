@@ -84,7 +84,9 @@ class TestInstalledModules:
 
     def test_provider_mode_enables_only_verified(self) -> None:
         registry = load_registry(default_modules_root(), "provider", None)
-        assert registry.enabled == frozenset({"sozialrecht"})
+        assert registry.enabled == frozenset(
+            mid for mid in registry.modules if mid != "andere"
+        )
 
     def test_dev_mode_enables_stubs(self) -> None:
         registry = load_registry(default_modules_root(), "dev", None)

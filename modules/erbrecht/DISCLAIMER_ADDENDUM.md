@@ -1,4 +1,4 @@
-# Erbrecht / Schenkungsrecht — experimentell
+# Erbrecht / Schenkungsrecht — freigegeben
 
 ## DE
 
@@ -6,4 +6,4 @@ Nur Vorbereitung der eigenen Angelegenheit. Keine Testamentserrichtung, verbindl
 
 ## EN
 
-Experimental support for your own matter only. No will drafting, binding succession decision or tax assessment. Information requests do not suspend limitation. The disclaimer preparation sheet is not a declaration; obtain help with the required court/notarial form and timely effective receipt. Contested, foreign, minor-heir, agricultural and unsupported tax cases require qualified help.
+Approved support for your own matter only. No will drafting, binding succession decision or tax assessment. Information requests do not suspend limitation. The disclaimer preparation sheet is not a declaration; obtain help with the required court/notarial form and timely effective receipt. Contested, foreign, minor-heir, agricultural and unsupported tax cases require qualified help.

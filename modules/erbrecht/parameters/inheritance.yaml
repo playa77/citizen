@@ -50,7 +50,7 @@ parameters:
   unit: rules
   valid_from: 2026-01-01
   valid_to: 2026-12-31
-  review_status: proposed
+  review_status: verified
   basis: §§1924,1931,1371,2303 BGB; §§10,15,16,19 ErbStG
   notes: '{"retrieved_on": "2026-11-28", "sources": ["https://www.gesetze-im-internet.de/bgb/__1924.html",
     "https://www.gesetze-im-internet.de/bgb/__1931.html", "https://www.gesetze-im-internet.de/bgb/__1371.html",
@@ -61,7 +61,7 @@ parameters:
     Erbteils", "auf volle 100 Euro nach unten abgerundet"], "coverage": "2026 bounded
     domestic living-child subset; no representation. No spouse compulsory share in
     Zugewinngemeinschaft. Tax no prior gifts/special exemptions/assets; supplied net
-    tax basis before personal allowance. Parameters proposed pending human review;
+    tax basis before personal allowance. Parameters owner-approved 2026-11-28 (D-082);
     official verification recorded in sources/. Primary statutes verified 2026-11-28;
     see sources/verification-2026-11-28.md and sources/snapshots-2026-11-28.json.
     No foreign treaty/progression regime.", "verification": "sources/verification-2026-11-28.md;

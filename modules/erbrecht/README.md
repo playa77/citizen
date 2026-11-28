@@ -1,4 +1,7 @@
-# Erbrecht 0.3.0 — experimentell
+# Erbrecht 0.3.1 — freigegeben/unterstützt
+
+**Status:** Approved and supported after owner evaluation on 2026-11-28; tier `verified`. See [D-082](../../docs/decisions/D-082-owner-module-approval.md).
+
 
 WP-138 unterstützt eigene Erb- und Schenkungsangelegenheiten mit beleggebundener Vorbereitung. `schenkungsrecht` bleibt Alias mit eigenen Intake-/Corpus-Zeilen; keine automatische Modulauswahl.
 
@@ -6,7 +9,7 @@ Bestätigte inländische gesetzliche Erbfolge ist auf lebende Kinder ohne Reprä
 
 Ausschlagungs- und Erwerbsanzeigefristen brauchen jeweils gesondert bestätigte Kenntnis und Regelqualifikationen; Tod allein reicht nicht. Gerichtliche/notarielle Form und rechtzeitiger Eingang bleiben persönlich zu klären. Vorbereitungsblätter reichen nichts ein. Keine Testamentserrichtung oder verbindliche Testamentsauslegung; Erbschein nur als beleggebundene Beratungsvorbereitung.
 
-Parameter sind vorgeschlagen, alle DE/EN/de-LS-Texte Entwürfe. Menschliche Prüfung, Promotion, Corpus-Befüllung und Live-Qualität bleiben nach D-071 offen. Synthetische Offline-Fälle ersetzen diese Prüfungen nicht. Quellenprüfung: `sources/verification-2026-11-28.md`.
+Parameter und statische DE/EN/de-LS-Texte sind nach Eigentümerprüfung freigegeben (D-082). Corpus-Befüllung und Live-Qualität werden dadurch nicht nachgewiesen. Quellenprüfung: `sources/verification-2026-11-28.md`.
 
 Die automatische Dokumentauswahl liefert ein neutrales Beratungsblatt, da der bestehende generische Selektor das Anliegen nicht sicher unterscheiden kann. Auskunftsentwurf und Ausschlagungsblatt bleiben ausdrücklich wählbar; steuerliche Anzeige ist ein getrenntes Thema.
 

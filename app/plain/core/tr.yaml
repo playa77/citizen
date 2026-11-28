@@ -1,6 +1,6 @@
 format: citizen-plain-core-copy-v1.0
 language: tr
-disclaimer_version: v3.11.0
+disclaimer_version: v3.12.0
 disclosure_version: '1.0'
 review:
   status: draft
