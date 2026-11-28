@@ -1,10 +1,11 @@
+# Current status: owner-approved/supported 2026-11-28 (D-082).
 id: strafrecht
-version: 0.3.0
+version: 0.3.1
 core_api: '>=3.12,<4.0'
 title:
   de: Strafrecht
   en: Criminal law
-tier: experimental
+tier: verified
 inference_policy: local-only
 scope:
   summary_de: Eigene Strafsache als beschuldigte oder verletzte Person verstehen und fachliche Hilfe vorbereiten.

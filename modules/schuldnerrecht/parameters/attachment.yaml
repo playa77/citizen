@@ -17,7 +17,7 @@ parameters:
   unit: cent
   valid_from: 2025-07-01
   valid_to: 2026-06-30
-  review_status: proposed
+  review_status: verified
   basis: § 850c Abs. 1–5 ZPO; Pfändungsfreigrenzenbekanntmachung 2025; §§ 899, 902
     ZPO
   notes: '{"retrieved_on": "2026-11-26", "sources": ["https://www.gesetze-im-internet.de/pf_ndfreigrbek_2025/",
@@ -43,7 +43,7 @@ parameters:
   unit: cent
   valid_from: 2026-07-01
   valid_to: 2027-06-30
-  review_status: proposed
+  review_status: verified
   basis: § 850c Abs. 1–5 ZPO; Pfändungsfreigrenzenbekanntmachung 2026; §§ 899, 902
     ZPO
   notes: '{"retrieved_on": "2026-11-26", "sources": ["https://www.gesetze-im-internet.de/pf_ndfreigrbek_2026/",

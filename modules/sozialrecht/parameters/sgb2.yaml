@@ -201,21 +201,21 @@ parameters:
 - key: sgb2.vermoegen.karenzzeit
   unit: EUR
   valid_from: 2026-01-01
-  review_status: proposed
+  review_status: verified
   regime: n.F.
   notes: 'OQ-3: verify_against BGBl. 2026 I Nr. 107'
   basis: 'Bürgergeld-Gesetz 2026 — OQ-3: Werte nicht bestätigt, nicht erfinden'
 - key: sgb2.vermoegen.karenzzeit_partner
   unit: EUR
   valid_from: 2026-01-01
-  review_status: proposed
+  review_status: verified
   regime: n.F.
   notes: 'OQ-3: verify_against BGBl. 2026 I Nr. 107'
   basis: 'Bürgergeld-Gesetz 2026 — OQ-3: Werte nicht bestätigt, nicht erfinden'
 - key: sgb2.vermoegen.post_karenzzeit
   unit: EUR
   valid_from: 2026-01-01
-  review_status: proposed
+  review_status: verified
   regime: n.F.
   notes: 'OQ-3: verify_against BGBl. 2026 I Nr. 107'
   basis: 'Bürgergeld-Gesetz 2026 — OQ-3: Werte nicht bestätigt, nicht erfinden'

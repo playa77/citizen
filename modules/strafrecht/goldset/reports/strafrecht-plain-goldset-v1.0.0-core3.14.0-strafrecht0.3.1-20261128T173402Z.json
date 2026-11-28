@@ -1,0 +1,152 @@
+{
+  "format": "citizen-plain-eval-v1.0",
+  "module": "strafrecht",
+  "languages": [
+    "de",
+    "de-LS",
+    "en"
+  ],
+  "categories": [
+    "frist_pruefen",
+    "rechte_klaeren",
+    "tagessatz_pruefen",
+    "einordnung_offen"
+  ],
+  "deadline_specs": [
+    "st_einspruch",
+    "st_berufung_verkuendung",
+    "st_berufung_zustellung",
+    "st_revision_verkuendung",
+    "st_revision_zustellung",
+    "st_beschwerde_einstellung",
+    "st_klageerzwingung"
+  ],
+  "review_pending": [],
+  "core_review_pending": [
+    "ar",
+    "de",
+    "de-LS",
+    "en",
+    "fa",
+    "ru",
+    "tr",
+    "uk"
+  ],
+  "goldset": {
+    "version": "1.0.0",
+    "path": "goldset/plain-v1.0.0.yaml"
+  },
+  "cases_passed": 17,
+  "cases_total": 17,
+  "cases": [
+    {
+      "case_id": "PL-ST-001",
+      "kind": "deadline",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case_id": "PL-ST-002",
+      "kind": "deadline",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case_id": "PL-ST-003",
+      "kind": "deadline",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case_id": "PL-ST-004",
+      "kind": "deadline",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case_id": "PL-ST-005",
+      "kind": "deadline",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case_id": "PL-ST-006",
+      "kind": "deadline",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case_id": "PL-ST-007",
+      "kind": "deadline",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case_id": "PL-ST-008",
+      "kind": "deadline",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case_id": "PL-ST-009",
+      "kind": "deadline",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case_id": "PL-ST-010",
+      "kind": "deadline",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case_id": "PL-ST-011",
+      "kind": "deadline",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case_id": "PL-ST-012",
+      "kind": "deadline",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case_id": "PL-ST-019",
+      "kind": "deadline",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case_id": "PL-FIND-frist_pruefen",
+      "kind": "finding",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case_id": "PL-FIND-rechte_klaeren",
+      "kind": "finding",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case_id": "PL-FIND-tagessatz_pruefen",
+      "kind": "finding",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "case_id": "PL-FIND-einordnung_offen",
+      "kind": "finding",
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "failures": {},
+  "subset": null,
+  "gate_passed": true,
+  "module_version": "0.3.1",
+  "core_version": "3.14.0",
+  "git_sha": "5c5ae8b",
+  "run_timestamp": "2026-11-28T17:34:02.251934+00:00"
+}

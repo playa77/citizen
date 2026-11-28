@@ -11,7 +11,7 @@ der eigenen Angelegenheit; es ist kein Notdienst und keine Verteidigung.
 Beschuldigte Personen dürfen zur Sache schweigen und eine Verteidigung
 befragen (§136 StPO).
 
-**Experimenteller Umfang.** Qualifizierte kritische Fristen zu Strafbefehl,
+**Freigegebener Umfang.** Qualifizierte kritische Fristen zu Strafbefehl,
 Berufung, Revision und den getrennten Stufen des §172 StPO verlangen bestätigte
 Auslöser, Rolle und Regelvoraussetzungen. Dokumentdatum allein genügt nicht.
 Jugendverfahren, Auslandsbezug, Streit und Sonderregime sind nicht automatisch
@@ -24,7 +24,7 @@ Strafzumessung. Notwendiger Lebensbedarf ist individuell zu prüfen.
 Verjährung bleibt Information ohne definitives Ablaufdatum. Der Einspruchsentwurf
 enthält keine Begründung oder Einlassung; notwendige Verteidigung wird nur
 vorbereitet, nicht zugesagt. Nichts wird automatisch eingereicht. Parameter
-bleiben vorgeschlagen, Texte Entwürfe und menschliche Prüfung offen.
+und statische Texte sind durch den Projekteigentümer freigegeben (D-082); erzeugte Dokumente bleiben Entwürfe.
 
 **Daten und Zweck.** Strafverfolgung und Tätigkeiten in deren Auftrag sind
 ausgeschlossen. Art.10 DSGVO bedarf gesonderter rechtlicher Prüfung; die
@@ -42,7 +42,7 @@ support without delay. The module only helps prepare your own matter; it is
 neither an emergency service nor your defence. Accused persons may remain silent
 about the accusation and consult defence counsel (§136 StPO).
 
-**Experimental scope.** Qualified critical deadlines for penal orders, appeals,
+**Approved scope.** Qualified critical deadlines for penal orders, appeals,
 revision and the separate §172 StPO stages require confirmed triggers, role and
 procedural conditions. A document date alone is insufficient. Youth proceedings,
 foreign connections, disputes and special regimes are not automatically computed.
@@ -54,8 +54,7 @@ conditional daily-rate comparison using confirmed income data, not as sentencing
 Essential subsistence needs require individual assessment. Limitation remains
 information without a definitive expiry date. The objection draft contains no
 reasoning or statement on the accusation; mandatory defence is only prepared,
-not promised. Nothing is automatically filed. Parameters remain proposed, copy
-is draft and human review is pending.
+not promised. Nothing is automatically filed. Parameters and static copy are owner-approved (D-082); generated documents remain drafts.
 
 **Data and purpose.** Law-enforcement use and acting on its behalf are excluded.
 Art.10 GDPR requires separate legal review; the technical restriction establishes

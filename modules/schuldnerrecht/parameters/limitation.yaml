@@ -7,7 +7,7 @@ parameters:
   unit: years
   valid_from: 2026-11-26
   valid_to: null
-  review_status: proposed
+  review_status: verified
   basis: §§ 195, 197, 199, 201, 204, 212 BGB; §§ 187, 188 BGB; § 193 BGB
   notes: '{"retrieved_on": "2026-11-26", "sources": ["https://www.gesetze-im-internet.de/bgb/__195.html",
     "https://www.gesetze-im-internet.de/bgb/__197.html", "https://www.gesetze-im-internet.de/bgb/__199.html",

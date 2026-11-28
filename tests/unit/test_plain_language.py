@@ -172,7 +172,7 @@ def test_gate_passes_for_sozialrecht() -> None:
     assert report["gate_passed"] is True
     assert report["cases_passed"] == report["cases_total"] >= 13
     # OQ-3: review is reported, not gated.
-    assert report["review_pending"] == ["de", "de-LS", "en"]
+    assert report["review_pending"] == []
 
 
 def test_gate_fails_without_leichte_sprache_for_critical_deadline(

@@ -1,4 +1,7 @@
-# Strafrecht 0.3.0 — experimentell
+# Strafrecht 0.3.1 — freigegeben/unterstützt
+
+**Status:** Approved and supported after owner evaluation on 2026-11-28; tier `verified`. See [D-082](../../docs/decisions/D-082-owner-module-approval.md).
+
 
 WP-139 bereitet eigene Angelegenheiten beschuldigter oder verletzter Personen
 vor. Jede fachliche Ausgabe verweist zuerst auf Strafverteidigung oder
@@ -32,7 +35,6 @@ Fallback. Das lokale Profil wird nicht durch das Modul aktiviert. Ohne geeignete
 lokale KI bleibt deterministische Vorbereitung verfügbar. Rollenbezogene Intake
 fragt nur nötige Daten ab, keine ausführliche Tatschilderung.
 
-Parameter vorgeschlagen, Texte DE/EN/de-LS Entwürfe. Menschliche Rechts-/Sprachprüfung,
-Promotion, produktive Quellenbefüllung und Live-Qualität bleiben nach D-071 offen.
-Synthetische Offline-Fälle ersetzen diese Prüfungen nicht. Quellen:
+Parameter und statische DE/EN/de-LS-Texte sind nach Eigentümerprüfung freigegeben (D-082).
+Produktive Quellenbefüllung und Live-Qualität werden dadurch nicht nachgewiesen. Quellen:
 `sources/verification-2026-11-28.md`. Entscheidung: D-081.

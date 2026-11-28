@@ -1,6 +1,9 @@
-# Familienrecht — experimental backend (WP-135)
+# Familienrecht — approved/supported backend (WP-135)
 
-Version 0.3.0, core 3.10.0/module API 3.8; D-077. Supports people preparing
+**Status:** Approved and supported after owner evaluation on 2026-11-28; tier `verified`. See [D-082](../../docs/decisions/D-082-owner-module-approval.md).
+
+
+Version 0.3.1, core 3.10.0/module API 3.8; D-077. Supports people preparing
 their own family matter and advice appointment. No frontend or automatic filing.
 
 - Qualified ordinary complaint dates only after confirmed formal domestic
@@ -27,5 +30,5 @@ parental-fitness or custody recommendation. Do not upload unnecessary children's
 or former partners' names, birth dates, addresses, diagnoses or narratives.
 Bring necessary records securely to the advice appointment.
 
-Parameter and copy review remain proposed/draft under D-071. Deployment ingestion,
-live inference, human review and promotion have not been performed or claimed.
+Parameter and static-copy review are owner-approved (D-082). Deployment ingestion
+and live-inference measurements are not asserted by this approval.

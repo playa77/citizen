@@ -1,11 +1,12 @@
-# Sozialrecht — the first Citizen module and DEFAULT_MODULE (D-036).
+# Current status: owner-approved/supported 2026-11-28 (D-082).
+# Sozialrecht — the first Citizen module and a peer with explicit session selection (D-069).
 #
 # WP-91 shipped the manifest, WP-92 the deadline specs (fristen.yaml); WP-93
 # moved every Sozialrecht-specific piece of the v2.0.0 core into this
 # directory (ARCHITECTURE.md § 8): corpus scope, intake tables and presets,
 # stage prompt profile, versioned parameters, the SGB II calculator and
 # rules engine, the 2026-07-01 regime provider, the action-draft templates
-# and the goldsets. Behaviour is unchanged for requests that name no module.
+# and the goldsets. Requests must explicitly select their module scope (D-070).
 
 # Semantic Version: 1.5.0 | 2026-11-17 — P12/WP-122: plain-language copy (de, de-LS,
 # en) and plain goldset v1.0.0 (`plain_language`); core_api >=3.2.
@@ -24,7 +25,7 @@
 # 1.0.0
 
 id: sozialrecht
-version: 1.5.0
+version: 1.5.1
 core_api: ">=3.2,<4.0"
 title:
   de: "Sozialrecht"

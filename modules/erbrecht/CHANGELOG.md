@@ -1,5 +1,11 @@
 # Changelog — module `erbrecht`
 
+## 0.3.1 — 2026-11-28
+
+- Owner evaluation completed: approved and supported within existing scope (D-082).
+- Tier `verified`; parameter and static-copy review metadata reflect owner approval.
+- Provider-mode default eligibility follows the existing tier policy; explicit session selection remains required.
+
 ## 0.3.0 — 2026-11-28 (WP-138)
 
 - Experimentelle beleggebundene Erb-/Schenkungsvorbereitung mit bestätigten deterministischen Prüfungen, FamFG-Scope und minimalem Dossier.

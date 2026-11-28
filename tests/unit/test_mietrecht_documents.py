@@ -85,7 +85,7 @@ def test_plain_copy_safe_missing_dates_and_readability(language):
     copy = yaml.safe_load((ROOT / "copy" / language / "plain.yaml").read_text())
     schema = json.loads((ROOT.parents[1] / "app/plain/copy.schema.json").read_text())
     assert not list(Draft202012Validator(schema).iter_errors(copy))
-    assert copy["review"]["status"] == "draft"
+    assert copy["review"]["status"] == "reviewed"
     assert set(copy["findings"]) == {
         "miete_pruefen",
         "kosten_pruefen",

@@ -165,7 +165,7 @@ def test_rights_and_access_request_do_not_promise_deadline_suspension():
     text = " ".join(p["text"] for p in t["anhoerung"]["parts"])
     assert "Personalien" in text and "Zeugen" in text and "§ 111" in text
     for lang in ("de", "en", "de-LS"):
-        assert data(f"copy/{lang}/plain.yaml")["review"]["status"] == "draft"
+        assert data(f"copy/{lang}/plain.yaml")["review"]["status"] == "reviewed"
 
 
 def test_weekly_objection_provenance_and_role_specific_goldset_anchors():

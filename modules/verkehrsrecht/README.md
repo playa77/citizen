@@ -1,8 +1,11 @@
-# Verkehrsrecht 0.1.0 (experimental)
+# Verkehrsrecht 0.1.1 (approved/supported)
+
+**Status:** Approved and supported after owner evaluation on 2026-11-28; tier `verified`. See [D-082](../../docs/decisions/D-082-owner-module-approval.md).
+
 
 WP-134 supports your own traffic administrative-offence preparation. Explicit selection is required.
 No accident settlement, criminal proceedings, alcohol/drug sanctions or licence-withdrawal determination.
-No deployment corpus population or live inference was performed. Review remains draft/proposed (D-071).
+No deployment corpus population or live inference was performed. Owner evaluation and approval completed (D-082).
 
 ## Supported boundaries
 Objection: actual valid domestic service of a fine notice, confirmed ordinary procedure and local

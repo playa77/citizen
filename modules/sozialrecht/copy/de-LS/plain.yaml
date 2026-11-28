@@ -7,10 +7,10 @@ format: citizen-plain-copy-v1.0
 module: sozialrecht
 language: de-LS
 review:
-  status: draft
-  reviewer: null
-  date: null
-  note: "Prüfung durch eine Prüfgruppe für Leichte Sprache offen (OQ-3)."
+  status: reviewed
+  reviewer: project owner
+  date: '2026-11-28'
+  note: "Owner evaluation and approval, 2026-11-28; D-082."
 
 findings:
   rechtswidrig:

@@ -1,5 +1,7 @@
 # D-071 — Module implementation first; human review deferred
 
+**Review-status update:** [D-082](D-082-owner-module-approval.md) records owner evaluation and approval of the installed module set on 2026-11-28. The deferral below is historical for that set.
+
 - **Date:** 2026-11-26
 - **Status:** Accepted by owner in this Codex chat.
 - **Reversibility:** Reversible; no release or deployment is authorized.

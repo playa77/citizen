@@ -2,7 +2,7 @@
 
 ## DE
 
-Dieses experimentelle Modul unterstützt Sie bei Ihrer eigenen Angelegenheit
+Dieses freigegebene Modul unterstützt Sie bei Ihrer eigenen Angelegenheit
 als beschäftigte Person. Es ersetzt keine individuelle arbeitsrechtliche
 Prüfung. Bei Kündigung suchen Sie unverzüglich Beratung, Gewerkschaft,
 Rechtsantragstelle oder anwaltliche Hilfe. Die Dreiwochenfrist kann auch bei
@@ -27,7 +27,7 @@ sprachliche menschliche Prüfung steht unter D-071 noch aus.
 
 ## EN
 
-This experimental module helps you prepare your own matter as an employee.
+This approved/supported module helps you prepare your own matter as an employee.
 It does not replace individual employment-law advice. Seek immediate advice,
 your trade union, a court application office or a lawyer after dismissal.
 The three-week period can matter even with short service or a small employer.
@@ -45,4 +45,4 @@ A severance estimate never recommends letting a dismissal deadline expire.
 Special regimes need separate assessment. Termination agreements may affect
 unemployment benefits and cause a suspension period; the module decides no
 sanction and recommends no signature. Drafts need checking and are neither
-sent nor filed. Human legal and language reviews remain pending under D-071.
+sent nor filed. Owner evaluation and approval completed on 2026-11-28 (D-082).

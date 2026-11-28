@@ -17,7 +17,7 @@ parameters:
   unit: rules
   valid_from: 2026-11-26
   valid_to: null
-  review_status: proposed
+  review_status: verified
   basis: BGB §§ 551, 556d–556f, 558, 573c; BetrKV §1; HeizkostenV §§7,8,11
   notes: '{"retrieved_on": "2026-11-26", "sources": ["https://www.gesetze-im-internet.de/bgb/__558.html",
     "https://www.gesetze-im-internet.de/bgb/__556d.html", "https://www.gesetze-im-internet.de/bgb/__556e.html",

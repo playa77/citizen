@@ -1,7 +1,10 @@
-# Steuerrecht — experimental own-matter preparation
+# Steuerrecht — approved/supported own-matter preparation
 
-Version 0.1.0, source inspection 2026-11-28. Core 3.12.0 / module API 3.10.
-Human legal/language review and promotion remain pending under D-071.
+**Status:** Approved and supported after owner evaluation on 2026-11-28; tier `verified`. See [D-082](../../docs/decisions/D-082-owner-module-approval.md).
+
+
+Version 0.1.1, source inspection 2026-11-28. Core 3.12.0 / module API 3.10.
+Owner evaluation and approval completed (D-082).
 No assistance for others or advice-center mode; metadata is not authenticated
 role enforcement. No gettsim/AGPL embedding, filing, ingestion or live inference.
 

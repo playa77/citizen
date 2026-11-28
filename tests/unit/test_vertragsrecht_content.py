@@ -66,7 +66,7 @@ def test_drafts_and_presumption_never_claim_automatic_action():
         assert "Keine automatische Versendung oder gerichtliche Einreichung." in text
     for language in ("de", "en", "de-LS"):
         copy = _data(f"copy/{language}/plain.yaml")
-        assert copy["review"]["status"] == "draft"
+        assert copy["review"]["status"] == "reviewed"
         assert ("not a filing deadline" if language == "en" else "keine Klagefrist") in copy[
             "deadlines"
         ]["vr_vermutung"]["action"]

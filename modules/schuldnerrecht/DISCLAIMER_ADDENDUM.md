@@ -2,7 +2,7 @@
 
 ## DE
 
-**Geltungsbereich.** Dieses experimentelle Modul unterstützt Sie in Ihrer
+**Geltungsbereich.** Dieses freigegebene Modul unterstützt Sie in Ihrer
 eigenen Schuldenangelegenheit. Es berechnet gerichtliche Reaktionszeiträume
 nur bei bestätigter Inlandszustellung und eindeutigem Dokumenttyp. Der
 Zwei-Wochen-Zeitraum beim Mahnbescheid ist keine absolute Ausschlussfrist;
@@ -20,7 +20,7 @@ Schuldnerberatung oder anwaltliche Beratung auf.
 
 ## EN
 
-**Scope.** This experimental module supports preparation for your own debt
+**Scope.** This approved/supported module supports preparation for your own debt
 matter. Court response periods require confirmed domestic service and an
 unambiguous document type. The initial two-week period for a court payment
 order is not an absolute cut-off; seek prompt help even after it has passed.

@@ -1,9 +1,10 @@
-# WP-131 backend implementation; experimental, human reviews deferred (D-071).
+# Current status: owner-approved/supported 2026-11-28 (D-082).
+# WP-131 backend implementation; approved under D-082.
 id: mietrecht
-version: 0.2.0
+version: 0.2.1
 core_api: ">=3.4,<4.0"
 title: {de: Mietrecht, en: Tenancy law}
-tier: experimental
+tier: verified
 scope:
   summary_de: "Eigene Wohnraummiete: qualifizierte Frist- und Rechenprüfungen, Entwürfe und Vorbereitung Ihrer Mieterberatung."
   own_matter_only: true

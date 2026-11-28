@@ -13,10 +13,10 @@ def load(path):
     return yaml.safe_load((ROOT / path).read_text())
 
 
-def test_manifest_preserves_alias_and_experimental_scope():
+def test_manifest_preserves_alias_and_approved_scope():
     manifest = load("module.yaml")
-    assert manifest["version"] == "0.3.0"
-    assert manifest["tier"] == "experimental"
+    assert manifest["version"] == "0.3.1"
+    assert manifest["tier"] == "verified"
     assert manifest["core_api"] == ">=3.11,<4.0"
     assert manifest["legacy_aliases"] == ["schenkungsrecht"]
     assert manifest["scope"]["third_party_assistance"] is False
@@ -51,9 +51,9 @@ def test_guarded_documents_do_not_claim_disclaimer_effect():
 
 
 @pytest.mark.parametrize("language", ["de", "en", "de-LS"])
-def test_plain_copy_remains_draft_and_has_closed_categories(language):
+def test_plain_copy_is_reviewed_and_has_closed_categories(language):
     copy = load(f"copy/{language}/plain.yaml")
-    assert copy["review"]["status"] == "draft"
+    assert copy["review"]["status"] == "reviewed"
     assert set(copy["findings"]) == {
         "frist_pruefen",
         "erbquote_pruefen",
@@ -191,7 +191,7 @@ async def test_public_module_detail_exposes_supported_capabilities_and_alias():
     finally:
         await engine.dispose()
     assert detail["legacy_aliases"] == ["schenkungsrecht"]
-    assert detail["parameter_set"] == "0.3.0+2026-01-01"
+    assert detail["parameter_set"] == "0.3.1+2026-01-01"
     assert detail["scope"]["own_matter_only"] is True
     assert detail["intake_schema"]["properties"]["own_matter_confirmed"]["const"] is True
     for capability in (

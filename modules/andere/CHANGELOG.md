@@ -1,5 +1,10 @@
 # Changelog — module `andere`
 
+## 0.1.2 — 2026-11-28
+
+- Owner evaluation completed: approved and supported within existing scope (D-082).
+- Routing only; technical tier remains `experimental`; no legal engines added.
+
 Module semver (ARCHITECTURE.md § 6.2), independent of the core version.
 
 ## 0.1.1 — 2026-11-16 (WP-94)

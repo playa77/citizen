@@ -1,6 +1,10 @@
 # Writing a Citizen module
 
-<!-- Version: 1.11.0 | 2026-11-28 — WP-139 local-only inference and criminal sources.
+**Current status (2026-11-28, D-082):** Owner-evaluated, approved and supported within the documented scope. Legal-area modules use tier `verified`; `andere` remains an approved routing-only catch-all at tier `experimental`. Earlier implementation snapshots below describe pre-approval status. This approval does not assert deployment ingestion, live-inference measurements, GUI acceptance or a processing lawful basis.
+
+
+<!-- Version: 1.12.0 | 2026-11-28 — D-082 owner evaluation and approval.
+     1.11.0 | 2026-11-28 — WP-139 local-only inference and criminal sources.
      1.10.0 | 2026-11-28 — WP-138 BGB civil rollover and inheritance source identities.
      1.9.0 | 2026-11-28 — WP-137 AO safeguards and assistance scope metadata.
      1.6.0 | 2026-11-27 — WP-134: traffic/procedural sources and StPO rollover.
@@ -126,8 +130,7 @@ parameters, never from model output. A deadline is data:
 The Fristen core owns calendars, fictions and rollover rules; a module
 picks from its libraries. Each spec needs golden date tests before
 promotion. Amounts: every constant lives in `parameters/` with `valid_from`,
-`basis` and honest `review_status` metadata; human parameter review is deferred
-until all modules are implemented (D-071). Calculators are
+`basis` and honest `review_status` metadata; the installed module set is owner-approved under D-082. New or changed parameters still require review. Calculators are
 pure functions of (extraction, parameters).
 
 ## 5. In-tree vs. out-of-tree
@@ -211,6 +214,8 @@ goldset gate after the first ingestion.
 
 ## 9. Goldset and promotion
 
+The installed set was owner-evaluated and promoted under [D-082](decisions/D-082-owner-module-approval.md). Its approval basis does not assert a newly run live report; the ordinary gates below govern future promotions.
+
 Goldset cases are **synthetic** — invented people, invented letters. A
 module moves from `experimental` to `verified` only with ≥ 15 cases, a
 published eval report and a decision-ledger entry (roadmap § 7); it is never
@@ -240,8 +245,7 @@ plain_language:
 - Never discourage (`docs/duty-of-care-checklist.md`); sentences ≤ 22 words
   (Leichte Sprache ≤ 14).
 - `review.status: draft` until human review occurs. No reviewer-name approval
-  gate blocks implementation; human reviews are deferred until all modules
-  are implemented (D-071).
+  gate blocks implementation. The installed module set was owner-reviewed under D-082.
 - Gate: `python -m eval.plain_eval --module <id>`. Model `goldset/plain-*.yaml`
   on `modules/sozialrecht/goldset/plain-v1.0.0.yaml`: deadline cases give
   `facts` and run through the Fristen core; finding cases give an `ergebnis`
@@ -250,8 +254,7 @@ plain_language:
 ## 10. Review checklist
 
 - [ ] `python -m scripts.validate_module <dir>` passes; warnings understood
-- [ ] every parameter has a `basis`, validity and honest review status; human
-      review is deferred under D-071
+- [ ] every parameter has a `basis`, validity and honest review status; review completed for the installed set under D-082
 - [ ] every deadline spec has golden date tests
 - [ ] `python -m eval.plain_eval --module <id>` passes (verified modules)
 - [ ] copy speaks to the person, in their own matter; purpose-drift lint green
@@ -361,8 +364,7 @@ must also be confirmed. Do not silently copy one anchor into the other.
 
 M7 static copy includes `ar`, `fa`, `uk`, `tr`, `ru` and matching core
 AI/privacy/disclaimer summaries. Dates retain the existing ISO fallback.
-All are drafts pending human review; automated script-aware sentence and selected
-discouragement checks do not verify translation quality or GUI/RTL behavior.
+Module static copy is owner-reviewed under D-082; core summaries retain their separate review status. Automated checks do not verify translation quality or GUI/RTL behavior.
 
 M7 calculator processing remains pure on explicit inputs. In the LLM-driven
 path its existing `cross_check` hook accepts only a single explicit
@@ -439,4 +441,4 @@ confirmed admissibility and absence of statutory exclusions, and is referred
 for legal assistance. §40 comparison uses confirmed net cents and actual period days, not an
 unqualified monthly/30 sentencing rule. Limitation has no computed expiry date.
 StGB/JGG/SGB XIV use existing federal paragraph/source adapters and migration024.
-Keep every static output referral-first and all review metadata draft/proposed.
+Keep every static output referral-first; update review metadata only after actual review.

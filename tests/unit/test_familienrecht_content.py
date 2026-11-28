@@ -153,7 +153,7 @@ def test_actual_drafts_preserve_review_and_never_insert_unconfirmed_claims(monke
 
 def test_referral_and_reuse_limits_remain_explicit():
     for lang in ("de", "en", "de-LS"):
-        assert data(f"copy/{lang}/plain.yaml")["review"]["status"] == "draft"
+        assert data(f"copy/{lang}/plain.yaml")["review"]["status"] == "reviewed"
     text = (ROOT / "prompts/profile.yaml").read_text()
     assert "§113" in text and "§114" in text and "Kindeswohl" in text
     assert "Düsseldorfer Tabelle" in text

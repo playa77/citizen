@@ -1,5 +1,11 @@
 # Changelog — module `sozialrecht`
 
+## 1.5.1 — 2026-11-28
+
+- Owner evaluation completed: approved and supported within existing scope (D-082).
+- Tier `verified`; parameter and static-copy review metadata reflect owner approval.
+- Provider-mode default eligibility follows the existing tier policy; explicit session selection remains required.
+
 **Current loading policy (D-069, 2026-11-25):** Sozialrecht is a peer module,
 with no default or automatic-loading role. Complete the first blocking
 [TODO](../../TODO.md) (startup selection and explicit **Restore last session**)

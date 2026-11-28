@@ -70,7 +70,8 @@ class TestSync:
             assert row.manifest_sha256 == manifest_sha256(manifest)
             assert row.enabled is registry.is_enabled(module_id)
         # provider mode: verified only (D-037)
-        assert rows["sozialrecht"].enabled and not rows["mietrecht"].enabled
+        assert rows["sozialrecht"].enabled and rows["mietrecht"].enabled
+        assert not rows["andere"].enabled
         # second run is a no-op
         again = await sync_legal_modules(session, registry)
         assert again.inserted == again.updated == ()

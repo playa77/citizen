@@ -1,5 +1,11 @@
 # Changelog — module `familienrecht`
 
+## 0.3.1 — 2026-11-28
+
+- Owner evaluation completed: approved and supported within existing scope (D-082).
+- Tier `verified`; parameter and static-copy review metadata reflect owner approval.
+- Provider-mode default eligibility follows the existing tier policy; explicit session selection remains required.
+
 ## 0.3.0 — 2026-11-27
 
 - WP-135 experimental statutory checks, qualified ordinary complaint dates, guarded drafts, intake/dossier and DE/EN/de-LS copy.

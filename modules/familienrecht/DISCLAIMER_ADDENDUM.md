@@ -1,4 +1,4 @@
-# Familienrecht — experimental module
+# Familienrecht — approved/supported module
 
 ## DE
 Unterstützung Ihrer eigenen Familienangelegenheit und Beratungsvorbereitung.
@@ -16,7 +16,7 @@ Düsseldorfer Tabelle oder Leitlinienwerte. Kindeswohl, Sorge und Umgang sind
 Information und Verweisung an qualifizierte Hilfe, keine Elternbewertung.
 Minimieren Sie Daten von Kindern und anderen Personen; sichere Unterlagen erst
 zur Beratung mitbringen. Entwürfe wahren keine Frist und werden nicht versandt.
-Menschliche Prüfung und Live-Evaluation stehen aus; keine verifizierte Freigabe.
+Freigabe durch den Projekteigentümer am 2026-11-28 (D-082); kein Nachweis einer Live-Evaluation wird behauptet.
 
 ## EN
 Support for your own family matter and advice appointment preparation.
@@ -34,4 +34,4 @@ Düsseldorfer Tabelle or guideline values. Child welfare, custody and contact ar
 information and referral first; no parental-fitness assessment is made.
 Minimise children's and other people's data; bring necessary records securely
 to advice. Drafts meet no deadline and are not sent automatically.
-Human review and live evaluation remain pending; no verified promotion is claimed.
+Owner evaluation and approval completed on 2026-11-28 (D-082); no live evaluation report is asserted here.

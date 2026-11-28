@@ -1,4 +1,7 @@
-# Aufenthaltsrecht — experimental 0.1.0
+# Aufenthaltsrecht — approved/supported 0.1.1
+
+**Status:** Approved and supported after owner evaluation on 2026-11-28; tier `verified`. See [D-082](../../docs/decisions/D-082-owner-module-approval.md).
+
 
 For preparing your own residence/asylum/naturalisation appointment. This is not legal advice or an authority-side assessment. No asylum narratives, credibility scores or outcome predictions.
 
@@ -10,7 +13,7 @@ As verified on 2026-11-27, §36 interim relief is in paragraph 2 and §34a in pa
 
 Calculators perform conditional title/application date comparison, five-year residence anniversary arithmetic or confirmed individual cent-budget differences. They grant no status, work/travel rights, fiction effect, secured livelihood or naturalisation entitlement. No implicit Sozialrecht load or guessed statutory need values. Parameter validity is deliberately bounded to 2026-11-27 through 2026-12-31; other periods require review.
 
-DE/EN/de-LS/AR/FA/UK/TR/RU static copy and core safety summaries are draft pending human review. ISO dates remain unambiguous for the additional languages. GUI/RTL/accessibility acceptance is separately owned. Do not upload sensitive narratives or unnecessary identifiers.
+DE/EN/de-LS/AR/FA/UK/TR/RU static module copy is owner-reviewed (D-082). Core safety summaries retain their separate review status. ISO dates remain unambiguous for the additional languages. GUI/RTL/accessibility acceptance is separately owned. Do not upload sensitive narratives or unnecessary identifiers.
 
 Offline gates: `python -m scripts.validate_module modules/aufenthaltsrecht`, `python -m eval.dossier_eval --module aufenthaltsrecht`, `python -m eval.plain_eval --module aufenthaltsrecht`. These do not prove live-inference quality or deployment corpus ingestion.
 

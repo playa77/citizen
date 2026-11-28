@@ -15,7 +15,7 @@ parameters:
   unit: rules
   valid_from: 2026-01-01
   valid_to: 2026-12-31
-  review_status: proposed
+  review_status: verified
   basis: §1 MinUhV; §§1612a,1612b,1613 BGB; §§1,2 UhVorschG; §66 EStG
   notes: '{"retrieved_on": "2026-11-27", "sources": ["https://www.gesetze-im-internet.de/minuhv/__1.html",
     "https://www.gesetze-im-internet.de/bgb/__1612a.html", "https://www.gesetze-im-internet.de/bgb/__1612b.html",

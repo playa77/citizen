@@ -1,7 +1,9 @@
 # Mietrecht backend package (WP-131)
 
-Module 0.2.0 / core 3.6.0 / module API 3.4. Experimental, human legal and
-plain-language review deferred under D-071. Intended only for your own matter
+**Status:** Approved and supported after owner evaluation on 2026-11-28; tier `verified`. See [D-082](../../docs/decisions/D-082-owner-module-approval.md).
+
+
+Module 0.2.1 / core 3.6.0 / module API 3.4. Approved/supported after owner evaluation (D-082). Intended only for your own matter
 as a residential tenant. No landlord representation, automatic rent reduction,
 consent, sending, court filing or claim that a termination has been cured.
 
@@ -29,7 +31,7 @@ consent, sending, court filing or claim that a termination has been cured.
 
 ## Sources and coverage
 
-`parameters/` stores proposed, date-selected legal values. `sources/coverage.yaml`
+`parameters/` stores owner-approved, date-selected legal values. `sources/coverage.yaml`
 records all 16 Länder, including unsupported/blocked/unresolved coverage;
 `regional-designations.yaml` contains positive verified-source subsets only.
 A source hash proves integrity of the recorded excerpt, not legal review.
@@ -64,5 +66,5 @@ Populate the deployment corpus only through independently authorized ingestion
 and embedding configuration. No deployment ingestion/embedding or live
 inference was performed during implementation. The 20 synthetic pipeline cases
 and deterministic dossier/plain reports do not prove live inference quality.
-Keep `review_status: proposed` and copy review `draft` until actual review.
+Current parameter and copy review reflect owner approval (D-082). Future changes need review.
 The disclaimer acknowledgement changes to `v3.3.0`.

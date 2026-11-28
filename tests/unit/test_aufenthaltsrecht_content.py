@@ -124,7 +124,7 @@ def test_minimised_intake_excludes_sensitive_narratives():
 @pytest.mark.parametrize("lang", LANGUAGES)
 def test_each_language_provides_warning_and_all_deadline_statuses(lang):
     doc = data(f"copy/{lang}/plain.yaml")
-    assert doc["review"]["status"] == "draft"
+    assert doc["review"]["status"] == "reviewed"
     for spec in load_specs(ROOT / "fristen.yaml"):
         entry = doc["deadlines"][spec.id]
         assert entry["action"]
